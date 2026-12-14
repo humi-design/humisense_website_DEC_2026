@@ -66,7 +66,7 @@ _DUMMY_HASH = generate_password_hash('humisense-dummy-password-for-timing')
 
 def save_json_data(filename, data):
     """Save data to JSON file."""
-    with open(os.path.join('data', f'{filename}.json'), 'w') as f:
+    with open(os.path.join('data', f'{filename}.json'), 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
 
 
@@ -212,9 +212,14 @@ register_humi_admin(app, admin_required)
 
 # Load data files
 def load_data(filename):
-    """Load JSON data from data directory."""
+    """Load JSON data from data directory.
+
+    The encoding is explicit: Passenger runs this app under an ASCII locale, so
+    the default text encoding is not UTF-8 and a single em dash in the JSON
+    aborts startup with UnicodeDecodeError.
+    """
     try:
-        with open(os.path.join('data', f'{filename}.json'), 'r') as f:
+        with open(os.path.join('data', f'{filename}.json'), 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
         return []
@@ -1926,7 +1931,7 @@ def admin_testimonial_delete(testimonial_id):
 # Load team data (hardcoded in about page, we'll create a JSON file)
 def load_team_data():
     try:
-        with open('data/team.json', 'r') as f:
+        with open('data/team.json', 'r', encoding='utf-8') as f:
             return json.load(f)
     except FileNotFoundError:
         return [
