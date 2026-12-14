@@ -1,0 +1,125 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Conversation #{{ conversation.id }} - HUMISENSE Admin{% endblock %}
+
+{% block page_title %}Conversation #{{ conversation.id }}{% endblock %}
+{% block page_subtitle %}
+Started {{ conversation.created_at.strftime('%d %b %Y, %H:%M') if conversation.created_at else '' }}
+&middot; {{ conversation.message_count or 0 }} visitor messages
+&middot; {{ conversation.llm_calls or 0 }} model calls
+{% endblock %}
+
+{% block header_actions %}
+<a href="{{ url_for('admin_humi') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+    <i class="fas fa-arrow-left mr-2"></i>Back
+</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 flex flex-col" style="max-height: 70vh">
+        <div class="px-5 py-3 border-b border-gray-100">
+            <h3 class="text-sm font-semibold text-gray-700">Transcript</h3>
+        </div>
+        <div class="p-5 overflow-y-auto space-y-3 flex-1">
+            {% for m in messages %}
+            <div class="flex {% if m.role == 'user' %}justify-end{% else %}justify-start{% endif %}">
+                <div class="max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm whitespace-pre-wrap
+                    {% if m.role == 'user' %}bg-indigo-600 text-white{% else %}bg-gray-100 text-gray-800{% endif %}">
+                    {{ m.content }}
+                </div>
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-400">No messages stored.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="space-y-6">
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+            <h3 class="text-sm font-semibold text-gray-700 mb-3">Discovery state</h3>
+            {% if state %}
+            <dl class="space-y-2">
+                {% for key, value in state.items() %}
+                <div class="flex justify-between gap-3">
+                    <dt class="text-xs uppercase tracking-wide text-gray-400">{{ key.replace('_', ' ') }}</dt>
+                    <dd class="text-xs text-gray-800 text-right">{{ value }}</dd>
+                </div>
+                {% endfor %}
+            </dl>
+            {% else %}
+            <p class="text-sm text-gray-400">Nothing captured yet.</p>
+            {% endif %}
+            {% if conversation.conversation_summary %}
+            <div class="mt-4 pt-4 border-t border-gray-100">
+                <p class="text-xs uppercase tracking-wide text-gray-400 mb-1">Summary</p>
+                <p class="text-xs text-gray-600 leading-relaxed">{{ conversation.conversation_summary }}</p>
+            </div>
+            {% endif %}
+            <div class="mt-4 pt-4 border-t border-gray-100 grid grid-cols-2 gap-3">
+                <div>
+                    <p class="text-xs text-gray-400">Input tokens</p>
+                    <p class="text-sm font-semibold text-gray-800">{{ '{:,}'.format(conversation.prompt_tokens or 0) }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-400">Output tokens</p>
+                    <p class="text-sm font-semibold text-gray-800">{{ '{:,}'.format(conversation.completion_tokens or 0) }}</p>
+                </div>
+            </div>
+        </div>
+
+        {% if leads %}
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+            <h3 class="text-sm font-semibold text-gray-700 mb-3">Enquiries</h3>
+            {% for lead in leads %}
+            <div class="{% if not loop.first %}mt-4 pt-4 border-t border-gray-100{% endif %}">
+                <p class="text-sm font-medium text-gray-900">{{ lead.name }}</p>
+                <p class="text-xs text-gray-500">{{ lead.email }}</p>
+                {% if lead.company %}<p class="text-xs text-gray-500">{{ lead.company }}</p>{% endif %}
+                {% if lead.phone %}<p class="text-xs text-gray-500">{{ lead.phone }}</p>{% endif %}
+                {% if lead.requirements %}
+                <p class="text-xs text-gray-600 mt-2 bg-gray-50 rounded p-2">{{ lead.requirements }}</p>
+                {% endif %}
+                <p class="text-xs mt-2 {% if lead.email_sent %}text-green-600{% else %}text-amber-600{% endif %}">
+                    {% if lead.email_sent %}
+                    <i class="fas fa-check mr-1"></i>Notification emailed
+                    {% else %}
+                    <i class="fas fa-triangle-exclamation mr-1"></i>{{ lead.email_error or 'Notification not sent' }}
+                    {% endif %}
+                </p>
+                <form action="{{ url_for('admin_humi_lead_status', lead_id=lead.id) }}" method="POST" class="mt-2 flex gap-2">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <select name="status" class="text-xs border border-gray-300 rounded px-2 py-1">
+                        {% for s in statuses %}
+                        <option value="{{ s }}" {% if lead.status == s %}selected{% endif %}>{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="text-xs bg-gray-800 text-white px-2.5 py-1 rounded hover:bg-gray-900">
+                        Update
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if briefs %}
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+            <h3 class="text-sm font-semibold text-gray-700 mb-3">Briefs</h3>
+            {% for brief in briefs %}
+            <div class="{% if not loop.first %}mt-4 pt-4 border-t border-gray-100{% endif %}">
+                <p class="text-xs font-medium text-gray-800">{{ brief.project_title }}</p>
+                <p class="text-xs text-gray-400">{{ brief.created_at.strftime('%d %b %Y, %H:%M') if brief.created_at else '' }}</p>
+                <pre class="mt-2 text-xs text-gray-600 whitespace-pre-wrap bg-gray-50 rounded p-2 max-h-64 overflow-y-auto">{{ brief.brief_content }}</pre>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

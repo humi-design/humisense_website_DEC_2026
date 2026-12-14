@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='signal',
+    eyebrow='500',
+    title='Something ~broke on our side.~',
+    lead='This is a server error, not a problem with your request. Reloading may work; if it keeps happening, tell us what you were doing.',
+    primary_text='Try again', primary_url=request.url,
+    secondary_text='Report the problem', secondary_url=url_for('contact')
+) }}
+{% endblock %}

@@ -1,0 +1,64 @@
+<footer class="footer">
+    <div class="shell">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <div class="footer__wordmark">Humisense</div>
+                <p class="footer__tagline">
+                    An AI technology company building intelligent products, automation
+                    systems and research. Make it happen.
+                </p>
+                <div class="pill-row">
+                    <span class="pill">Global delivery</span>
+                    <span class="pill">Remote-first</span>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Services</h2>
+                <ul>
+                    <li><a href="{{ url_for('ai_automation') }}">AI automation</a></li>
+                    <li><a href="{{ url_for('ai_workflow_automation') }}">Workflow automation</a></li>
+                    <li><a href="{{ url_for('ai_agents') }}">AI agents</a></li>
+                    <li><a href="{{ url_for('document_automation') }}">Document automation</a></li>
+                    <li><a href="{{ url_for('rfq_automation') }}">RFQ automation</a></li>
+                    <li><a href="{{ url_for('services') }}">All services</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Industries</h2>
+                <ul>
+                    <li><a href="{{ url_for('industry_page', slug='manufacturing') }}">Manufacturing</a></li>
+                    <li><a href="{{ url_for('industry_page', slug='industrial-distribution') }}">Industrial distribution</a></li>
+                    <li><a href="{{ url_for('industry_page', slug='wholesale') }}">Wholesale &amp; B2B</a></li>
+                    <li><a href="{{ url_for('industry_page', slug='professional-services') }}">Professional services</a></li>
+                    <li><a href="{{ url_for('industries') }}">All industries</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="footer-heading">Company</h2>
+                <ul>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('products') }}">Products</a></li>
+                    <li><a href="{{ url_for('courses') }}">Academy</a></li>
+                    <li><a href="{{ url_for('research') }}">Research</a></li>
+                    <li><a href="{{ url_for('case_studies') }}">Case studies</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer__bar">
+            <span>&copy; {{ current_year }} Humisense. All rights reserved.</span>
+            <nav aria-label="Legal">
+                <a href="{{ url_for('privacy') }}">Privacy</a>
+                <a href="{{ url_for('terms') }}">Terms</a>
+                <a href="{{ url_for('cookies') }}">Cookies</a>
+                <a href="mailto:info@humisense.com">info@humisense.com</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="footer__bleed" aria-hidden="true">HUMISENSE</div>
+</footer>

@@ -1,0 +1,73 @@
+{# =========================================================================
+   Delivery methodology — four engineering stages.
+
+   No invented timelines: stages describe what is produced, not how long it
+   takes, because duration depends on scope and cannot be promised generically.
+   ========================================================================= #}
+<section class="section xp-delivery" id="delivery" aria-labelledby="delivery-heading">
+    <div class="shell">
+        <header class="section-head xp-delivery__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                How we deliver
+            </p>
+            <h2 id="delivery-heading">From first conversation to a system in production.</h2>
+            <p class="lede muted">
+                Four stages, each with something concrete at the end of it. Select a
+                stage to see what it produces.
+            </p>
+        </header>
+
+        <div class="xp-delivery__grid" data-delivery>
+            {% set stages = [
+                ('01', 'Discovery & Strategy',
+                 'Understand the work before proposing software.',
+                 ['Business requirements captured in writing', 'Process assessment of the current workflow', 'AI opportunity identification', 'Feasibility and risk review', 'Technical roadmap with sequenced milestones'],
+                 ['Requirements document', 'Process map', 'Opportunity shortlist', 'Technical roadmap']),
+                ('02', 'Architecture & Engineering',
+                 'Design the system, then build it in reviewable increments.',
+                 ['System architecture and component boundaries', 'Data pipelines and storage design', 'Model selection and evaluation plan', 'Agent workflow definition', 'API and integration design'],
+                 ['Architecture diagram', 'Data flow specification', 'Model evaluation plan', 'Integration contracts']),
+                ('03', 'Evaluation & Validation',
+                 'Prove it works on your data before it reaches production.',
+                 ['Test scenarios built from real cases', 'Accuracy evaluation against a held-out set', 'Guardrails and failure handling', 'Human approval checkpoints', 'Performance and cost checks'],
+                 ['Evaluation report', 'Guardrail specification', 'Approval workflow', 'Performance baseline']),
+                ('04', 'Deployment & Optimisation',
+                 'Ship it, watch it, and keep improving it.',
+                 ['Deployment to your environment', 'Monitoring and alerting', 'Observability and step logging', 'Performance optimisation', 'Ongoing maintenance and iteration'],
+                 ['Deployment runbook', 'Monitoring dashboard', 'Observability setup', 'Maintenance plan'])
+            ] %}
+            {% for num, title, summary, points, outputs in stages %}
+            <div class="xp-delivery__stage{% if loop.first %} is-active{% endif %}"
+                 data-stage-index="{{ loop.index0 }}"
+                 data-stage-title="{{ title }}"
+                 data-stage-summary="{{ summary }}"
+                 data-stage-points="{{ points|join('|') }}"
+                 data-stage-outputs="{{ outputs|join('|') }}">
+                <button type="button" class="xp-delivery__btn"
+                        aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                    <span class="xp-delivery__num">{{ num }}</span>
+                    <span class="xp-delivery__label">
+                        <span class="xp-delivery__name">{{ title }}</span>
+                        <span class="xp-delivery__sum">{{ summary }}</span>
+                    </span>
+                    <span class="xp-delivery__chev" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                    </span>
+                </button>
+                <div class="xp-delivery__panel">
+                    <ul class="xp-delivery__points">
+                        {% for p in points %}<li>{{ p }}</li>{% endfor %}
+                    </ul>
+                    <div class="xp-delivery__outputs">
+                        <span class="xp-showcase__label">Deliverables</span>
+                        <ul class="xp-showcase__chips">
+                            {% for o in outputs %}<li class="xp-chip">{{ o }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>

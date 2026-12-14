@@ -1,0 +1,68 @@
+{# =========================================================================
+   Technology ecosystem — the stack, grouped by layer.
+
+   Only technologies the practice actually uses appear here. No logo walls of
+   tools we do not touch.
+   ========================================================================= #}
+<section class="section xp-tech" id="technology" aria-labelledby="tech-heading">
+    <div class="shell">
+        <header class="section-head xp-tech__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Technology
+            </p>
+            <h2 id="tech-heading">Built on tools your team already trusts.</h2>
+            <p class="lede muted">
+                We work inside the stack you have, and add only what the solution
+                needs. Filter by layer to see where each piece sits.
+            </p>
+        </header>
+
+        <div class="xp-tech__filters" role="group" aria-label="Filter technologies">
+            <button type="button" class="xp-tech__filter is-active" data-tech-filter="all">All</button>
+            <button type="button" class="xp-tech__filter" data-tech-filter="language">Languages</button>
+            <button type="button" class="xp-tech__filter" data-tech-filter="ai">AI and data</button>
+            <button type="button" class="xp-tech__filter" data-tech-filter="infra">Infrastructure</button>
+            <button type="button" class="xp-tech__filter" data-tech-filter="business">Business systems</button>
+        </div>
+
+        <div class="xp-tech__grid" data-tech-grid>
+            {% set techs = [
+                ('Python', 'language', 'Backend services, data pipelines and ML'),
+                ('JavaScript', 'language', 'Frontend interfaces and integrations'),
+                ('TypeScript', 'language', 'Typed frontend and API clients'),
+                ('SQL', 'language', 'Relational queries and reporting'),
+                ('Flask', 'language', 'Web services and internal tools'),
+                ('FastAPI', 'language', 'High-throughput API services'),
+                ('LLM APIs', 'ai', 'Reasoning, drafting and classification'),
+                ('Embeddings', 'ai', 'Semantic search over your documents'),
+                ('pgvector', 'ai', 'Vector search inside PostgreSQL'),
+                ('scikit-learn', 'ai', 'Classical models and feature pipelines'),
+                ('Evaluation harnesses', 'ai', 'Accuracy testing before release'),
+                ('Docker', 'infra', 'Reproducible deployment'),
+                ('PostgreSQL', 'infra', 'Primary application data store'),
+                ('Redis', 'infra', 'Queues, caching and rate limiting'),
+                ('Object storage', 'infra', 'Documents, models and artefacts'),
+                ('GitHub Actions', 'infra', 'Build and deployment automation'),
+                ('CRM systems', 'business', 'Customer and opportunity records'),
+                ('ERP systems', 'business', 'Orders, inventory and finance'),
+                ('SharePoint', 'business', 'Document storage and workflows'),
+                ('Email and SMTP', 'business', 'Intake and outbound communication'),
+                ('Webhooks', 'business', 'Event-driven integration')
+            ] %}
+            {% for name, cat, use in techs %}
+            <div class="xp-tech__item" data-tech-item data-tech-cat="{{ cat }}">
+                <span class="xp-tech__name">{{ name }}</span>
+                <span class="xp-tech__use">{{ use }}</span>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="xp-tech__marquee" aria-hidden="true">
+            <div class="xp-tech__track" data-tech-track>
+                {% for name, cat, use in techs %}<span class="xp-tech__pill">{{ name }}</span>{% endfor %}
+                {% for name, cat, use in techs %}<span class="xp-tech__pill">{{ name }}</span>{% endfor %}
+            </div>
+        </div>
+    </div>
+</section>

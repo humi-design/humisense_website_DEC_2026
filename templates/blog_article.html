@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='slate',
+    eyebrow=article.category,
+    title=article.h1,
+    lead=article.description,
+    breadcrumbs=[{'label': 'Blog', 'url': url_for('blog')}, {'label': article.category}],
+    note='By the Humisense implementation team &middot; Published ' ~ article.published ~
+         (' &middot; Updated ' ~ article.updated if article.updated and article.updated != article.published else '') ~
+         ' &middot; ' ~ article.reading_time ~ ' min read'
+) }}
+
+<section class="section">
+    <div class="section-container">
+        <div class="seo-layout">
+            <article class="seo-main seo-article">
+                <p class="seo-lede">{{ article.intro }}</p>
+
+                {# Build the section list first so the contents panel and the
+                   headings it links to cannot drift apart. #}
+                {% set ns = namespace(headings=[]) %}
+                {% for block in article.blocks %}
+                    {% if block[0] == 'h2' %}
+                        {% set ns.headings = ns.headings + [block[1]] %}
+                    {% endif %}
+                {% endfor %}
+                {% if ns.headings | length > 2 %}
+                <nav class="pg-toc" aria-label="On this page" data-pg-toc>
+                    <p class="pg-toc__title">On this page</p>
+                    <ol class="pg-toc__list">
+                        {% for heading in ns.headings %}
+                        <li><a href="#section-{{ loop.index }}"
+                               data-pg-toc-link="{{ loop.index }}">{{ heading }}</a></li>
+                        {% endfor %}
+                    </ol>
+                </nav>
+                {% endif %}
+
+                {% set counter = namespace(n=0) %}
+                {% for block in article.blocks %}
+                    {% if block[0] == 'h2' %}
+                        {% set counter.n = counter.n + 1 %}
+                        <h2 id="section-{{ counter.n }}">{{ block[1] }}</h2>
+                    {% elif block[0] == 'h3' %}
+                        <h3>{{ block[1] }}</h3>
+                    {% elif block[0] == 'p' %}
+                        <p>{{ block[1] }}</p>
+                    {% elif block[0] == 'ul' %}
+                        <ul class="seo-list">
+                            {% for item in block[1] %}<li>{{ item }}</li>{% endfor %}
+                        </ul>
+                    {% elif block[0] == 'ol' %}
+                        <ol class="seo-list">
+                            {% for item in block[1] %}<li>{{ item }}</li>{% endfor %}
+                        </ol>
+                    {% elif block[0] == 'callout' %}
+                        <div class="seo-callout">{{ block[1] }}</div>
+                    {% elif block[0] == 'table' %}
+                        <div class="seo-table-wrap">
+                            <table class="seo-table">
+                                <thead>
+                                    <tr>{% for header in block[1].headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr>
+                                </thead>
+                                <tbody>
+                                    {% for row in block[1].rows %}
+                                    <tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                {% if article.related_articles %}
+                <h2>Related reading</h2>
+                <ul class="seo-inline-links">
+                    {% for slug in article.related_articles %}
+                        {% set related = related_articles[slug] %}
+                        {% if related %}
+                        <li><a href="{{ url_for('blog_article', slug=related.slug) }}">{{ related.title }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </article>
+
+            <aside class="seo-aside">
+                <div class="seo-aside-card">
+                    <h2>Related services</h2>
+                    <ul class="seo-aside-links">
+                        {% for label, url in article.related_services %}
+                        <li><a href="{{ url }}">{{ label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="seo-aside-card">
+                    <h2>Discuss your process</h2>
+                    <p>Tell us what you are trying to automate and we will reply with a practical assessment.</p>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary w-full justify-center" data-cta="article-aside">Get in touch</a>
+                </div>
+                <div class="seo-aside-card">
+                    <h2>More guides</h2>
+                    <ul class="seo-aside-links">
+                        <li><a href="{{ url_for('blog') }}">All articles</a></li>
+                        <li><a href="{{ url_for('faqs') }}">AI automation FAQs</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resource centre</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

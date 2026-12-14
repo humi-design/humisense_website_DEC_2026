@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="{{ seo.lang if seo is defined and seo.lang else 'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#fbfaf8">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- Theme applied before paint to avoid a flash of the wrong mode -->
+    <script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+            try {
+                /* Light is the default on a first visit. Dark is applied only
+                   when the visitor has chosen it and that choice was saved.
+                   The operating-system preference is deliberately not
+                   consulted: this site designs its own light identity and
+                   should not silently override it. */
+                var saved = localStorage.getItem('humi-theme');
+                var dark = saved === 'dark';
+                if (dark) {
+                    root.classList.add('dark');
+                    root.style.colorScheme = 'dark';
+                } else {
+                    root.style.colorScheme = 'light';
+                }
+            } catch (e) {}
+        })();
+    </script>
+
+    <!-- Google Consent Mode defaults: analytics denied until the visitor chooses -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('humi-consent'); } catch (e) {}
+            var granted = stored === 'granted';
+            gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: granted ? 'granted' : 'denied',
+                functionality_storage: 'granted',
+                security_storage: 'granted'
+            });
+            gtag('set', 'ads_data_redaction', true);
+            gtag('set', 'url_passthrough', true);
+        })();
+    </script>
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WJKSCNR3');</script>
+    <!-- End Google Tag Manager -->
+
+    <title>{% block title %}{{ seo.title if seo is defined else 'Humisense | AI Automation & Intelligent Business Solutions' }}{% endblock %}</title>
+    <meta name="description" content="{% if seo is defined %}{{ seo.description }}{% else %}Humisense is a global AI automation company delivering AI workflow automation, custom AI agents, document processing and RFQ automation for businesses worldwide.{% endif %}">
+    <meta name="author" content="Humisense">
+    <meta name="robots" content="{{ seo.robots if seo is defined else 'index, follow' }}">
+    {% if seo is defined %}<link rel="canonical" href="{{ seo.canonical }}">{% endif %}
+    {% block extra_meta %}{% endblock %}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content="Humisense">
+    <meta property="og:locale" content="en">
+    <meta property="og:type" content="{{ seo.type if seo is defined else 'website' }}">
+    <meta property="og:title" content="{{ seo.title if seo is defined else 'Humisense | AI Automation & Intelligent Business Solutions' }}">
+    <meta property="og:description" content="{% if seo is defined %}{{ seo.description }}{% else %}Global AI automation, AI agents and document processing for business operations.{% endif %}">
+    <meta property="og:url" content="{% if seo is defined %}{{ seo.canonical }}{% else %}{{ request.url }}{% endif %}">
+    <meta property="og:image" content="{{ seo.image if seo is defined else 'https://humisense.com/static/images/og-image.png' }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Humisense - AI automation and intelligent business solutions">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% if seo is defined %}{{ seo.title }}{% else %}Humisense | AI Automation{% endif %}">
+    <meta name="twitter:description" content="{% if seo is defined %}{{ seo.description }}{% else %}Global AI automation, AI agents and document processing for business operations.{% endif %}">
+    <meta name="twitter:image" content="{{ seo.image if seo is defined else 'https://humisense.com/static/images/og-image.png' }}">
+
+    {% if seo is defined and seo.jsonld %}
+    <script type="application/ld+json">{{ seo.jsonld | tojson }}</script>
+    {% endif %}
+
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo-120.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo-120.png') }}">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/humi.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/legacy.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hero-system.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/environments.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/hero.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/intelligence.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/xp.css') }}">
+
+    {%- if request.endpoint != 'home' %}
+    {# Page experience layer. The homepage is locked and must render exactly as
+       it does today, so nothing is emitted for it: this condition adds no
+       markup, no request and no bytes to the homepage response. The comment
+       sits inside the branch because a Jinja comment still emits its
+       surrounding newlines, which would alter the homepage's bytes. #}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/neno.css') }}">
+    {%- endif %}
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WJKSCNR3"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    {% include 'components/navbar.html' %}
+
+    <main id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'components/footer.html' %}
+
+    {% include 'components/masterclass_promotion.html' %}
+
+    <div class="consent" id="consent-banner" role="dialog" aria-live="polite"
+         aria-label="Cookie and analytics preferences" hidden>
+        <p class="consent__text">
+            We use analytics cookies to understand how the site is used. Nothing is set until you choose.
+            <a href="{{ url_for('cookies') }}">Cookie policy</a>
+        </p>
+        <div class="consent__actions">
+            <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">Decline</button>
+            <button type="button" class="btn btn--primary btn--sm" data-consent="granted">Accept</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='vendor/lenis.min.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/humi.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/intelligence.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/hero-system.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/analytics.js') }}" defer></script>
+
+    {# Interactive experience layer. core.js must load before the modules that
+       register with it. #}
+    <script src="{{ url_for('static', filename='js/xp/core.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/mesh.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/showcase.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/products.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/solutions.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/tech.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/xp/standards.js') }}" defer></script>
+
+    {# The 3D hero loads only where it is used, and only after the page is
+       interactive. Three.js is vendored so a CDN outage cannot break the
+       first screen. #}
+    {% block hero_scripts %}{% endblock %}
+
+    {%- if request.endpoint != 'home' %}
+    <script src="{{ url_for('static', filename='js/pages.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/neno.js') }}" defer></script>
+    {%- endif %}
+
+    {% block extra_scripts %}{% endblock %}
+
+    {# Humi, the AI Business Concierge. Present on every page, including the
+       homepage. The markup is inert until a visitor opens the panel; its
+       stylesheet loads on first open and the API is only touched when a
+       message is actually sent. #}
+    {%- if config.HUMI_ENABLED %}
+    {% include 'components/humi_widget.html' %}
+    <script src="{{ url_for('static', filename='js/humi-widget.js') }}" defer></script>
+    {%- endif %}
+    <script>
+        /* Read by page scripts that POST with fetch; CSRFProtect requires the
+           token on every unsafe method, not just on regular form submits. */
+        var csrfToken = document.querySelector('meta[name="csrf-token"]').content;
+    </script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='story',
+    eyebrow='About',
+    title='A technology partner, ~not a tool vendor.~',
+    lead='Humisense is a global AI automation and intelligent business solutions company. We implement the systems, integrate them with existing platforms and hand them over running.',
+    primary_text='Work with us', primary_url=url_for('contact'),
+    secondary_text='What we do', secondary_url=url_for('services'),
+    items=[
+        {'label': 'What we do', 'text': 'AI automation, agents, document processing and custom software'},
+        {'label': 'How we work', 'text': 'Discovery, narrow scope, production delivery, then measured expansion'},
+        {'label': 'Who we serve', 'text': 'Manufacturing, distribution, B2B and professional services'},
+        {'label': 'Where', 'text': 'Remote-first, working with clients in any timezone'},
+    ]
+) }}
+
+<!-- Mission & Vision -->
+<section class="neno-section env env--cream">
+    <div class="section-container">
+        <div class="neno-rows">
+            <div class="neno-row" data-neno-reveal>
+                <div class="neno-row__text">
+                    <p class="neno-eyebrow">Our mission</p>
+                    <h2 class="neno-row__title">Make AI useful in real operations</h2>
+                    <p class="neno-row__body">
+                        Most businesses do not need another AI demonstration. They need the
+                        repetitive document and coordination work around their core systems to
+                        stop consuming skilled people's time. That is the work we take on.
+                    </p>
+                    <p class="neno-row__body">
+                        We are a technology implementation partner: we map the process, build the
+                        automation against your existing systems, and hand it over with
+                        documentation, monitoring and a defined human review point.
+                    </p>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-plate">
+                        <span class="neno-plate__label">01 &middot; Mission</span>
+                        <p class="neno-plate__text">Technology implementation, not tool resale.</p>
+                        <ul class="neno-plate__list">
+                            <li>Map the process</li>
+                            <li>Build against existing systems</li>
+                            <li>Hand over with documentation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="neno-row neno-row--flip" data-neno-reveal>
+                <div class="neno-row__text">
+                    <p class="neno-eyebrow">Our vision</p>
+                    <h2 class="neno-row__title">Automation that survives production</h2>
+                    <p class="neno-row__body">
+                        A pilot that works in a demo and fails on real volume has no value. Our
+                        standard is a system that runs on your actual documents and enquiries,
+                        with logging, confidence thresholds and an exception path.
+                    </p>
+                    <p class="neno-row__body">
+                        That means being honest about limits. AI reads, checks and routes. It does
+                        not approve substitutions, release deviations or make commitments on your
+                        behalf.
+                    </p>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-plate">
+                        <span class="neno-plate__label">02 &middot; Vision</span>
+                        <p class="neno-plate__text">Production behaviour is the only proof.</p>
+                        <ul class="neno-plate__list">
+                            <li>Logging and confidence thresholds</li>
+                            <li>A defined exception path</li>
+                            <li>No commitments made on your behalf</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why We Exist -->
+<section class="section env env--golden">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Why we exist</p>
+            <h2 class="neno-title">The HUMISENSE Story</h2>
+        </div>
+        
+        <div class="max-w-3xl mx-auto">
+            <div class="space-y-lg">
+                <p class="text-lg text-secondary leading-relaxed" data-animate>
+                    HUMISENSE started from a narrow observation: the work that slows a
+                    business down is rarely the work it considers strategic. It is the
+                    quotation that has to be rebuilt from a PDF, the purchase order keyed in
+                    twice, the supplier email thread nobody owns.
+                </p>
+                <p class="text-lg text-secondary leading-relaxed" data-animate>
+                    That work is repetitive, it is measurable, and most of it can be handled by
+                    a system that reads, checks and routes — provided someone builds the check
+                    and the exception path properly. That is the part we take seriously.
+                </p>
+                <p class="text-lg text-secondary leading-relaxed" data-animate>
+                    Today we work with manufacturing, distribution, wholesale and professional
+                    services businesses internationally, delivering AI automation in workflow,
+                    document processing, RFQ handling and AI agent development. Our Academy
+                    shares the same practical approach through hands-on courses.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How we work -->
+<section class="neno-section env env--paper">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">How we work</p>
+            <h2 class="neno-title">Four things we do not compromise on</h2>
+            <p class="neno-lead">
+                These are working rules, not slogans. They decide what we accept and what we decline.
+            </p>
+        </div>
+
+        <div class="neno-steps">
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">01</span>
+                <div>
+                    <h3 class="neno-step__title">No demo-only systems</h3>
+                    <p class="neno-step__text">If a pipeline cannot run on your real documents at your real volume, it is not finished. We test against your data before calling anything delivered.</p>
+                </div>
+            </div>
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">02</span>
+                <div>
+                    <h3 class="neno-step__title">A human point stays in the loop</h3>
+                    <p class="neno-step__text">Every pipeline we hand over has a defined review step and an exception path. Automation reads, checks and routes. It does not commit on your behalf.</p>
+                </div>
+            </div>
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">03</span>
+                <div>
+                    <h3 class="neno-step__title">Measured or not claimed</h3>
+                    <p class="neno-step__text">We will not tell you a system improves accuracy without a baseline to compare against. If we cannot measure it, we say so and propose how we would.</p>
+                </div>
+            </div>
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">04</span>
+                <div>
+                    <h3 class="neno-step__title">Documented handover</h3>
+                    <p class="neno-step__text">You get the architecture, the prompts, the evaluation set and the runbook. A system only your supplier can maintain is not an asset.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if team %}
+<!-- Leadership Team -->
+<section class="section env env--deepblue">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Leadership</p>
+            <h2 class="neno-title">Meet Our Team</h2>
+            <p class="neno-lead">
+                World-class experts united by a mission to make AI accessible and beneficial for everyone.
+            </p>
+        </div>
+
+        <div class="neno-team">
+            {% for member in team %}
+            <div class="neno-member" data-neno-reveal>
+                <div class="neno-member__initials" aria-hidden="true">{{ member.name.split()[0][0] }}{{ member.name.split()[-1][0] }}</div>
+                <h3 class="neno-member__name">{{ member.name }}</h3>
+                <p class="neno-member__role">{{ member.role }}</p>
+                <p class="neno-member__bio">{{ member.bio }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- How we work -->
+<section class="section env env--cream">
+    <div class="section-container">
+        <div class="neno-stats">
+            <div class="neno-stat">
+                <p class="neno-stat__value">Global</p>
+                <p class="neno-stat__label">Delivery across every time zone</p>
+            </div>
+            <div class="neno-stat">
+                <p class="neno-stat__value">Fixed scope</p>
+                <p class="neno-stat__label">Defined milestones before build starts</p>
+            </div>
+            <div class="neno-stat">
+                <p class="neno-stat__value">Human review</p>
+                <p class="neno-stat__label">Confidence thresholds on every workflow</p>
+            </div>
+            <div class="neno-stat">
+                <p class="neno-stat__value">Handover</p>
+                <p class="neno-stat__label">Documentation and monitoring included</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section env env--orange">
+    <div class="cta-bg">
+        <div class="cta-gradient"></div>
+    </div>
+    <div class="cta-content" data-animate>
+        <h2 class="cta-title">
+            Have a process that <span class="gradient-text">should not need a person?</span>
+        </h2>
+        <p class="cta-subtitle">
+            Describe it in a sentence or two. We will tell you whether it is worth
+            automating, and what it would take.
+        </p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                Start a conversation
+            </a>
+            <a href="{{ url_for('services') }}" class="btn btn-secondary btn-lg">
+                What we do
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

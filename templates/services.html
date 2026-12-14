@@ -1,0 +1,581 @@
+{% extends 'base.html' %}
+
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='lattice',
+    eyebrow='Services',
+    title='Complex problems. ~Intelligent solutions.~',
+    lead='Strategy, engineering and AI implementation in one team. We map the process, build the automation and stay until it runs in production.',
+    primary_text='Discuss your process', primary_url=url_for('contact'),
+    secondary_text='See all services', secondary_url='#core-services',
+    items=[
+        {'text': 'AI automation', 'color': '#e8b23a'},
+        {'text': 'Workflow engineering', 'color': '#e8722e'},
+        {'text': 'Document intelligence', 'color': '#d63a7e'},
+        {'text': 'Custom AI agents', 'color': '#7b4dff'},
+    ],
+    meta=[
+        {'label': 'Engagement', 'value': 'Discovery to production'},
+        {'label': 'Delivery', 'value': 'Fixed scope or retained'},
+        {'label': 'Reach', 'value': 'Remote, worldwide'},
+    ]
+) }}
+
+<!-- Core AI Automation Services -->
+<section class="neno-section env env--cream" id="core-services">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Core focus</p>
+            <h2 class="neno-title">AI Automation Services</h2>
+            <p class="neno-lead">
+                These are the services most engagements start with. Each page explains the
+                problem, the approach and how the work is delivered.
+            </p>
+        </div>
+
+        <div class="neno-rows">
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 01</span>
+                    <h3 class="neno-row__title">AI Automation</h3>
+                    <p class="neno-row__body">End-to-end automation of business processes using AI extraction and reasoning.</p>
+                    <a class="neno-row__link" href="{{ url_for('ai_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">AI Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 02</span>
+                    <h3 class="neno-row__title">AI Workflow Automation</h3>
+                    <p class="neno-row__body">Workflows that carry a request from trigger to outcome without manual handoffs.</p>
+                    <a class="neno-row__link" href="{{ url_for('ai_workflow_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">AI Workflow Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 03</span>
+                    <h3 class="neno-row__title">Custom AI Agents</h3>
+                    <p class="neno-row__body">Narrow, permissioned agents that complete multi-step operational tasks.</p>
+                    <a class="neno-row__link" href="{{ url_for('ai_agents') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Custom AI Agents</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 04</span>
+                    <h3 class="neno-row__title">RFQ Automation</h3>
+                    <p class="neno-row__body">Structured capture of requests for quotation from any format.</p>
+                    <a class="neno-row__link" href="{{ url_for('rfq_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">RFQ Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 05</span>
+                    <h3 class="neno-row__title">Quotation Automation</h3>
+                    <p class="neno-row__body">Priced, approved and tracked quotation generation.</p>
+                    <a class="neno-row__link" href="{{ url_for('quotation_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Quotation Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 06</span>
+                    <h3 class="neno-row__title">Document Processing</h3>
+                    <p class="neno-row__body">PDF, scan and spreadsheet extraction with validation and review.</p>
+                    <a class="neno-row__link" href="{{ url_for('document_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Document Processing</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 07</span>
+                    <h3 class="neno-row__title">Sales Automation</h3>
+                    <p class="neno-row__body">Enquiry routing, follow-up discipline and reliable CRM data.</p>
+                    <a class="neno-row__link" href="{{ url_for('sales_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Sales Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 08</span>
+                    <h3 class="neno-row__title">Lead Generation Automation</h3>
+                    <p class="neno-row__body">Researched, reviewed outreach preparation and reply qualification.</p>
+                    <a class="neno-row__link" href="{{ url_for('lead_generation_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Lead Generation Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 09</span>
+                    <h3 class="neno-row__title">Business Process Automation</h3>
+                    <p class="neno-row__body">Whole-process redesign and automation, measured end to end.</p>
+                    <a class="neno-row__link" href="{{ url_for('business_process_automation') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">Business Process Automation</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="neno-row { 'neno-row--flip' if i % 2 == 0 else '' }" data-neno-reveal>
+                <div class="neno-row__text">
+                    <span class="neno-row__eyebrow">Service 10</span>
+                    <h3 class="neno-row__title">AI Consulting</h3>
+                    <p class="neno-row__body">Assessment, prioritisation and delivery of a first production use case.</p>
+                    <a class="neno-row__link" href="{{ url_for('ai_consulting') }}">
+                        Read more &rarr;
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="neno-row__visual">
+                    <div class="neno-preview">
+                        <div class="neno-preview__bar" aria-hidden="true">
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__dot"></span>
+                            <span class="neno-preview__name">AI Consulting</span>
+                        </div>
+                        <div class="neno-preview__body">
+                            <ol class="neno-spec">
+                                <li class="neno-spec__row"><span class="neno-spec__idx">01</span>
+                                    <p class="neno-spec__text">Scope the process with the people who run it</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">02</span>
+                                    <p class="neno-spec__text">Build against your real documents and systems</p></li>
+                                <li class="neno-spec__row"><span class="neno-spec__idx">03</span>
+                                    <p class="neno-spec__text">Run in production with review and monitoring</p></li>
+                            </ol>
+                        </div>
+                        <p class="neno-preview__note">How an engagement of this type runs.</p>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="section env env--deepblue">
+    <div class="section-container">
+        <div class="section-header" data-animate>
+            <span class="section-label">Full Capability</span>
+            <h2 class="section-title">Technical and Delivery Services</h2>
+            <p class="section-subtitle">
+                Broader capability that supports an automation programme when it is needed.
+                Filter by discipline to see what applies to your situation.
+            </p>
+        </div>
+
+        {# Discipline filter. Every service is tagged with the groups it belongs
+           to, so one service can appear under more than one discipline. #}
+        {% set groups = {
+            'web-development': 'build',
+            'mobile-development': 'build',
+            'ai-automation': 'ai',
+            'agentic-ai': 'ai',
+            'ai-agents': 'ai',
+            'machine-learning': 'data',
+            'data-science': 'data',
+            'power-bi': 'data',
+            'analytics-reporting': 'data',
+            'ai-consulting': 'strategy',
+            'cloud-deployment': 'platform',
+            'mlops': 'platform'
+        } %}
+        <div data-pg-caps>
+            <div class="pg-filter-bar" role="group" aria-label="Filter services by discipline">
+                <button type="button" class="pg-btn is-active" data-pg-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="pg-btn" data-pg-filter="ai" aria-pressed="false">AI and agents</button>
+                <button type="button" class="pg-btn" data-pg-filter="data" aria-pressed="false">Data and analytics</button>
+                <button type="button" class="pg-btn" data-pg-filter="build" aria-pressed="false">Product engineering</button>
+                <button type="button" class="pg-btn" data-pg-filter="platform" aria-pressed="false">Platform and MLOps</button>
+                <button type="button" class="pg-btn" data-pg-filter="strategy" aria-pressed="false">Strategy</button>
+                <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+            </div>
+
+        <div class="services-grid stagger-children">
+            {% for service in services %}
+            <div class="service-card" data-pg-tags="{{ groups.get(service.id, 'other') }}" style="padding: 2rem;">
+                <div class="service-icon" style="background: {{ service.color }}15; color: {{ service.color }}; width: 56px; height: 56px; border-radius: 1rem;">
+                    {% if service.icon == 'globe' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>
+                    </svg>
+                    {% elif service.icon == 'smartphone' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>
+                    </svg>
+                    {% elif service.icon == 'cpu' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+                    </svg>
+                    {% elif service.icon == 'bot' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+                    </svg>
+                    {% elif service.icon == 'users' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    {% elif service.icon == 'brain' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+                    </svg>
+                    {% elif service.icon == 'database' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>
+                    </svg>
+                    {% elif service.icon == 'pie-chart' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                    </svg>
+                    {% elif service.icon == 'bar-chart' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>
+                    </svg>
+                    {% elif service.icon == 'lightbulb' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>
+                    </svg>
+                    {% elif service.icon == 'cloud' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                    </svg>
+                    {% elif service.icon == 'settings' %}
+                    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    {% endif %}
+                </div>
+                <h3 class="service-name text-xl">{{ service.name }}</h3>
+                <p class="service-description mb-lg">{{ service.description }}</p>
+                <ul class="product-features mb-lg">
+                    {% for feature in service.features[:5] %}
+                    <li>{{ feature }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="flex flex-wrap gap-sm mb-lg">
+                    {% for tech in service.technologies[:4] %}
+                    <span class="text-xs px-2.5 py-1 rounded-lg bg-tertiary text-secondary">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                <p class="text-sm font-semibold text-accent">{{ service.starting_price }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        </div>
+    </div>
+</section>
+
+<!-- Supported stack -->
+<section class="neno-section env env--paper">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Supported stack</p>
+            <h2 class="neno-title">Technologies we build with</h2>
+            <p class="neno-lead">
+                Chosen per engagement rather than by preference. If your team already
+                standardises on something here, we work inside it.
+            </p>
+        </div>
+        <div class="neno-chips">
+            {% for tech in ['Python','Flask','Django','React','Next.js','Node.js','PostgreSQL','Redis','Docker','Kubernetes','AWS','Azure','OpenAI','Anthropic'] %}
+            <div class="neno-chip">
+                <span class="neno-chip__name">{{ tech }}</span>
+                <span class="neno-chip__desc">
+                    {% if tech in ['Python','Flask','Django'] %}Application and API
+                    {% elif tech in ['React','Next.js','Node.js'] %}Front end
+                    {% elif tech in ['PostgreSQL','Redis'] %}Data
+                    {% elif tech in ['Docker','Kubernetes'] %}Deployment
+                    {% elif tech in ['AWS','Azure'] %}Cloud
+                    {% else %}Model provider{% endif %}
+                </span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Process Section -->
+<section class="neno-section env env--golden">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Our process</p>
+            <h2 class="neno-title">How We Work</h2>
+            <p class="neno-lead">
+                A structured approach to delivering AI solutions that drive measurable business outcomes.
+            </p>
+        </div>
+
+        <div class="neno-deliverables">
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">01</span>
+                <h3 class="neno-deliverable__title">1. Discovery</h3>
+                <p class="neno-deliverable__text">Deep dive into your business goals, data, and challenges.</p>
+            </div>
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">02</span>
+                <h3 class="neno-deliverable__title">2. Strategy</h3>
+                <p class="neno-deliverable__text">Design a custom AI roadmap aligned with your objectives.</p>
+            </div>
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">03</span>
+                <h3 class="neno-deliverable__title">3. Implementation</h3>
+                <p class="neno-deliverable__text">Build and deploy AI solutions with iterative testing.</p>
+            </div>
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">04</span>
+                <h3 class="neno-deliverable__title">4. Optimization</h3>
+                <p class="neno-deliverable__text">Continuous monitoring and improvement for peak performance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="neno-cta">
+    <div class="section-container">
+        <div class="neno-cta__inner">
+            <div>
+                <h2 class="neno-cta__title">Not sure which of these you need?</h2>
+                <p class="neno-cta__text">
+                    Most engagements start with one process, not a platform decision. Tell us
+                    where the manual work is and we will scope the smallest useful first step.
+                </p>
+            </div>
+            <div class="neno-cta__actions">
+                <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Describe your process</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='grid',
+    eyebrow='AI Academy',
+    title='Learn the systems ~you will run.~',
+    lead='Hands-on courses in the technologies Humisense implements every day. Build working automations, not slide decks.',
+    primary_text='Browse courses', primary_url='#course-list',
+    secondary_text='Ask about training', secondary_url=url_for('contact'),
+    items=[
+        {'text': 'Fundamentals', 'cls': 'hero-grid__tile--accent'},
+        {'text': 'Prompting', 'cls': ''},
+        {'text': 'Agents', 'cls': 'hero-grid__tile--solid'},
+        {'text': 'Workflows', 'cls': ''},
+        {'text': 'Documents', 'cls': 'hero-grid__tile--wide'},
+        {'text': 'Evaluation', 'cls': ''},
+        {'text': 'Deployment', 'cls': 'hero-grid__tile--tall'},
+        {'text': 'Operations', 'cls': ''},
+        {'text': 'Governance', 'cls': ''},
+    ]
+) }}
+
+<!-- Learning Paths -->
+<section class="neno-section env env--golden" id="course-list">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Learning paths</p>
+            <h2 class="neno-title">Structured Learning Journeys</h2>
+            <p class="neno-lead">
+                Follow curated learning paths designed to take you from beginner to expert in AI.
+            </p>
+        </div>
+
+        <div class="neno-paths">
+            <a class="neno-path" href="{{ url_for('course_detail', course_id='python-ai') }}" data-neno-reveal>
+                <span class="neno-path__num">Path 01</span>
+                <h3 class="neno-path__title">AI Foundations</h3>
+                <p class="neno-path__text">Start your AI journey with Python fundamentals and basic machine learning concepts.</p>
+                <div class="neno-tag-row">
+                    <span class="neno-tag">Beginner</span>
+                    <span class="neno-tag">6 courses</span>
+                </div>
+                <span class="neno-path__cta">Start Path &rarr;</span>
+            </a>
+
+            <a class="neno-path" href="{{ url_for('course_detail', course_id='machine-learning') }}" data-neno-reveal>
+                <span class="neno-path__num">Path 02</span>
+                <h3 class="neno-path__title">ML Engineering</h3>
+                <p class="neno-path__text">Deep dive into machine learning algorithms, model training, and production deployment.</p>
+                <div class="neno-tag-row">
+                    <span class="neno-tag">Intermediate</span>
+                    <span class="neno-tag">8 courses</span>
+                </div>
+                <span class="neno-path__cta">Start Path &rarr;</span>
+            </a>
+
+            <a class="neno-path" href="{{ url_for('course_detail', course_id='generative-ai') }}" data-neno-reveal>
+                <span class="neno-path__num">Path 03</span>
+                <h3 class="neno-path__title">GenAI Mastery</h3>
+                <p class="neno-path__text">Master generative AI, LLMs, and build production-ready AI applications.</p>
+                <div class="neno-tag-row">
+                    <span class="neno-tag">Advanced</span>
+                    <span class="neno-tag">10 courses</span>
+                </div>
+                <span class="neno-path__cta">Start Path &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- All Courses -->
+<section class="neno-section env env--paper">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">All courses</p>
+            <h2 class="neno-title">Explore Our Courses</h2>
+            <p class="neno-lead">
+                Comprehensive courses covering all aspects of AI development and deployment.
+            </p>
+        </div>
+
+        {# Level filter: the eleven courses span three levels, and a beginner
+           scanning the list should be able to hide the advanced ones. #}
+        <div data-pg-caps>
+            <div class="pg-filter-bar" role="group" aria-label="Filter courses by level">
+                <button type="button" class="pg-btn is-active" data-pg-filter="all" aria-pressed="true">All levels</button>
+                <button type="button" class="pg-btn" data-pg-filter="beginner" aria-pressed="false">Beginner</button>
+                <button type="button" class="pg-btn" data-pg-filter="intermediate" aria-pressed="false">Intermediate</button>
+                <button type="button" class="pg-btn" data-pg-filter="advanced" aria-pressed="false">Advanced</button>
+                <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+            </div>
+
+            <div class="neno-index-list">
+                {% for course in courses %}
+                <a class="neno-index-item" href="{{ url_for('course_detail', course_id=course.id) }}"
+                   data-pg-tags="{{ course.level | lower }}" data-neno-reveal>
+                    <span class="neno-index-item__num">{{ '%02d' % loop.index }}</span>
+                    <div class="neno-index-item__body">
+                        <h3 class="neno-index-item__title">{{ course.name }}</h3>
+                        <p class="neno-index-item__text">{{ course.description }}</p>
+                        <div class="neno-tag-row" style="margin-top:var(--sp-3);">
+                            <span class="neno-tag">{{ course.level }}</span>
+                            <span class="neno-tag">{{ course.duration }}</span>
+                            <span class="neno-tag">{{ course.modules }} modules</span>
+                            <span class="neno-tag">Certificate included</span>
+                        </div>
+                    </div>
+                    <span class="neno-index-item__go" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                    <span class="visually-hidden">View course</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Learn With Us -->
+<section class="neno-section env env--purple">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Why choose us</p>
+            <h2 class="neno-title">Learn from Industry Experts</h2>
+            <p class="neno-lead">
+                Our courses are designed by practitioners who've built AI systems at scale.
+            </p>
+        </div>
+
+        <div class="neno-deliverables">
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">01</span>
+                <h3 class="neno-deliverable__title">Hands-on Projects</h3>
+                <p class="neno-deliverable__text">Build real AI applications, not just tutorials. Every course includes practical projects.</p>
+            </div>
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">02</span>
+                <h3 class="neno-deliverable__title">Expert Instructors</h3>
+                <p class="neno-deliverable__text">Learn from AI practitioners who've built production systems at leading companies.</p>
+            </div>
+            <div class="neno-deliverable">
+                <span class="neno-deliverable__idx">03</span>
+                <h3 class="neno-deliverable__title">Career Support</h3>
+                <p class="neno-deliverable__text">Get resume reviews, interview prep, and job referrals to top AI companies.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="neno-cta">
+    <div class="section-container">
+        <div class="neno-cta__inner">
+            <div>
+                <h2 class="neno-cta__title">Start Your AI Journey Today</h2>
+                <p class="neno-cta__text">
+                    Learn the practical side of AI automation: how these systems are scoped, built
+                    and run in a real business.
+                </p>
+            </div>
+            <div class="neno-cta__actions">
+                <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Enroll Now</a>
+                <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Request Syllabus</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

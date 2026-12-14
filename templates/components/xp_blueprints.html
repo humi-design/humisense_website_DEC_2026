@@ -1,0 +1,116 @@
+{# =========================================================================
+   Solution blueprints — six reference architectures.
+
+   Each blueprint states the problem, the components, the systems it touches
+   and where a human approves. Deliberately no invented metrics or client
+   names: the section describes patterns, not results.
+   ========================================================================= #}
+<section class="section xp-blueprints" id="blueprints" aria-labelledby="blueprints-heading">
+    <div class="shell">
+        <header class="section-head xp-blueprints__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Solution blueprints
+            </p>
+            <h2 id="blueprints-heading">Reference architectures we build from.</h2>
+            <p class="lede muted">
+                A blueprint is not a promise of results — it is a starting design.
+                Each one shows the components, the systems involved, and the points
+                where a person still makes the decision.
+            </p>
+        </header>
+
+        <div class="xp-blueprints__zone" data-blueprints>
+            <div class="xp-blueprints__nav" role="tablist" aria-label="Solution blueprints">
+                {% set bps = [
+                    ('bp-rfq', 'RFQ intake and response', 'Inbound quote requests',
+                     'Quotes arrive as PDFs, spreadsheets and emails in inconsistent formats, and the team re-keys the same data into three systems.',
+                     ['Email and portal intake', 'Document parsing', 'Product matching', 'Quote drafting', 'Approval routing'],
+                     ['Email', 'PDF', 'ERP', 'Pricing database'],
+                     'Quote sent to customer',
+                     ['Price approval above threshold', 'Non-standard specification']),
+                    ('bp-docs', 'Document processing pipeline', 'High-volume documents',
+                     'Staff spend hours moving figures from invoices, POs and delivery notes into the finance system, and errors surface weeks later.',
+                     ['OCR and layout analysis', 'Field extraction', 'Validation rules', 'Confidence scoring', 'Exception queue'],
+                     ['Scanners', 'SharePoint', 'Finance system'],
+                     'Record posted to ledger',
+                     ['Low-confidence field', 'Value outside expected range']),
+                    ('bp-sales', 'Sales enquiry automation', 'Inbound sales enquiries',
+                     'Enquiries land in a shared inbox, response times vary, and qualification information is inconsistent between reps.',
+                     ['Enquiry classification', 'Company enrichment', 'Qualification scoring', 'CRM record creation', 'Draft response'],
+                     ['Email', 'CRM', 'Company data'],
+                     'Qualified lead assigned',
+                     ['Enterprise account', 'Unusual requirement']),
+                    ('bp-support', 'Support triage', 'Support ticket volume',
+                     'Tickets are triaged manually, similar issues are answered differently, and nobody can see which categories are growing.',
+                     ['Intent classification', 'Knowledge retrieval', 'Response drafting', 'Escalation rules', 'Category reporting'],
+                     ['Helpdesk', 'Knowledge base', 'Product data'],
+                     'Reply sent to customer',
+                     ['Complaint', 'Refund request']),
+                    ('bp-ops', 'Operational reporting', 'Manual reporting cycles',
+                     'Reports are assembled by hand from several exports, so they are always slightly out of date and hard to audit.',
+                     ['Scheduled extraction', 'Data normalisation', 'Anomaly detection', 'Narrative generation', 'Distribution'],
+                     ['ERP', 'Spreadsheets', 'Data warehouse'],
+                     'Report circulated',
+                     ['Anomaly explanation', 'Headline figures']),
+                    ('bp-procure', 'Procurement assistant', 'Supplier communication',
+                     'Supplier queries, lead times and price changes are tracked in email threads, so nobody has a current picture.',
+                     ['Supplier email parsing', 'Lead-time extraction', 'Comparison table', 'Follow-up drafting', 'Escalation'],
+                     ['Email', 'ERP', 'Supplier portal'],
+                     'Purchase recommendation',
+                     ['Price increase above threshold', 'Single-source supplier'])
+                ] %}
+                {% for id, name, kicker, problem, comps, systems, output, approvals in bps %}
+                <button type="button" class="xp-blueprints__btn{% if loop.first %} is-active{% endif %}"
+                        role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+                        aria-controls="bp-panel" data-bp="{{ id }}"
+                        data-src-name="{{ name }}" data-src-kicker="{{ kicker }}"
+                        data-src-problem="{{ problem }}"
+                        data-src-comps="{{ comps|join('|') }}"
+                        data-src-systems="{{ systems|join('|') }}"
+                        data-src-output="{{ output }}"
+                        data-src-approvals="{{ approvals|join('|') }}">
+                    <span class="xp-blueprints__bpname">{{ name }}</span>
+                    <span class="xp-blueprints__bpkicker">{{ kicker }}</span>
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="xp-blueprints__panel" id="bp-panel" role="tabpanel" aria-live="polite">
+                <div class="xp-blueprints__ptop">
+                    <span class="xp-showcase__label" data-bp-kicker>Inbound quote requests</span>
+                    <h3 class="xp-blueprints__ptitle" data-bp-title>RFQ intake and response</h3>
+                </div>
+
+                <div class="xp-blueprints__block">
+                    <span class="xp-showcase__label">The problem</span>
+                    <p class="xp-blueprints__problem" data-bp-problem>—</p>
+                </div>
+
+                <div class="xp-blueprints__flow" aria-hidden="true">
+                    <div class="xp-blueprints__chain" data-bp-chain></div>
+                    <div class="xp-blueprints__arrow">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+                    </div>
+                    <div class="xp-blueprints__result" data-bp-output>—</div>
+                </div>
+
+                <div class="xp-blueprints__cols">
+                    <div class="xp-blueprints__block">
+                        <span class="xp-showcase__label">Systems involved</span>
+                        <ul class="xp-showcase__chips xp-showcase__chips--alt" data-bp-systems></ul>
+                    </div>
+                    <div class="xp-blueprints__block">
+                        <span class="xp-showcase__label">Human approval points</span>
+                        <ul class="xp-blueprints__approvals" data-bp-approvals></ul>
+                    </div>
+                </div>
+
+                <a class="btn btn--ghost xp-blueprints__cta" href="/contact">
+                    Discuss this blueprint
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

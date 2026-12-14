@@ -1,0 +1,168 @@
+{% extends "admin/base.html" %}
+
+{% block title %}Registrations - {{ masterclass.title }} - HUMISENSE Admin{% endblock %}
+{% block page_title %}Registrations{% endblock %}
+{% block page_subtitle %}{{ masterclass.title }}{% endblock %}
+
+{% block header_actions %}
+<button onclick="openBulkEmailModal()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg mr-4">
+    <i class="fas fa-envelope mr-1"></i> Send Bulk Email
+</button>
+<a href="{{ url_for('admin_masterclasses') }}" class="text-gray-500 hover:text-indigo-600 mr-4">
+    <i class="fas fa-arrow-left mr-1"></i> Back
+</a>
+<a href="{{ url_for('admin_masterclass_edit', masterclass_id=masterclass.id) }}" class="text-gray-500 hover:text-indigo-600">
+    <i class="fas fa-edit mr-1"></i> Edit
+</a>
+{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="text-sm text-gray-500">Total Registrations</div>
+        <div class="text-2xl font-bold text-indigo-600">{{ registrations|length }}</div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="text-sm text-gray-500">Confirmed</div>
+        <div class="text-2xl font-bold text-green-600">{{ registrations|selectattr('status', 'equalto', 'confirmed')|list|length }}</div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="text-sm text-gray-500">Available Seats</div>
+        <div class="text-2xl font-bold text-purple-600">{{ masterclass.available_seats }}</div>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="text-sm text-gray-500">Seats Filled</div>
+        <div class="text-2xl font-bold text-gray-700">{{ masterclass.registered_count }}/{{ masterclass.max_seats }}</div>
+    </div>
+</div>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+    <div class="mb-4 p-4 rounded-lg {% if category == 'success' %}bg-green-100 text-green-700{% elif category == 'error' %}bg-red-100 text-red-700{% else %}bg-blue-100 text-blue-700{% endif %}">
+      {{ message }}
+    </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<!-- Registrations Table -->
+<div class="bg-white rounded-lg shadow overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registrant</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contact</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Company</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Registration ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+                {% for reg in registrations %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 h-10 w-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                                <span class="text-indigo-600 font-medium">{{ reg.first_name[0] }}{{ reg.last_name[0] }}</span>
+                            </div>
+                            <div class="ml-4">
+                                <div class="text-sm font-medium text-gray-900">{{ reg.first_name }} {{ reg.last_name }}</div>
+                                {% if reg.linkedin %}
+                                <a href="{{ reg.linkedin }}" target="_blank" class="text-xs text-indigo-600 hover:text-indigo-800">
+                                    <i class="fab fa-linkedin mr-1"></i>LinkedIn
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">{{ reg.email }}</div>
+                        <div class="text-sm text-gray-500">{{ reg.phone or 'N/A' }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="text-sm text-gray-900">{{ reg.company or 'N/A' }}</div>
+                        <div class="text-sm text-gray-500">{{ reg.job_title or '' }}</div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        {% set status_colors = {
+                            'pending': 'bg-yellow-100 text-yellow-800',
+                            'confirmed': 'bg-green-100 text-green-800',
+                            'cancelled': 'bg-red-100 text-red-800',
+                            'attended': 'bg-blue-100 text-blue-800'
+                        } %}
+                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ status_colors.get(reg.status, 'bg-gray-100 text-gray-800') }}">
+                            {{ reg.status.title() }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <code class="text-sm bg-gray-100 px-2 py-1 rounded">{{ reg.registration_id }}</code>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                        {{ reg.created_at.strftime('%b %d, %Y %H:%M') }}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="px-6 py-12 text-center text-gray-500">
+                        <i class="fas fa-users text-4xl mb-4 block opacity-25"></i>
+                        <p class="text-lg">No registrations yet</p>
+                        <p class="text-sm mt-2">Share the masterclass link to start getting registrations.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bulk Email Modal -->
+<div id="bulkEmailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+        <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
+            <h3 class="text-lg font-semibold">Send Bulk Email to {{ registrations|length }} Registrants</h3>
+            <button onclick="closeBulkEmailModal()" class="text-gray-400 hover:text-gray-600">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        <form action="{{ url_for('admin_masterclass_bulk_email', masterclass_id=masterclass.id) }}" method="POST" class="p-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
+                    <input type="text" name="subject" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Email subject...">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Message *</label>
+                    <textarea name="message" rows="8" required class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-indigo-500" placeholder="Write your message to all registrants..."></textarea>
+                </div>
+                <div class="flex items-center">
+                    <input type="checkbox" name="include_masterclass_info" id="includeMasterclassInfo" checked class="h-4 w-4 text-indigo-600 border-gray-300 rounded">
+                    <label for="includeMasterclassInfo" class="ml-2 text-sm text-gray-600">
+                        Include masterclass details at the bottom
+                    </label>
+                </div>
+            </div>
+            <div class="mt-6 flex justify-end space-x-3">
+                <button type="button" onclick="closeBulkEmailModal()" class="px-4 py-2 border rounded-lg hover:bg-gray-50">Cancel</button>
+                <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                    <i class="fas fa-paper-plane mr-1"></i> Send to All ({{ registrations|length }})
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function openBulkEmailModal() {
+    document.getElementById('bulkEmailModal').classList.remove('hidden');
+}
+function closeBulkEmailModal() {
+    document.getElementById('bulkEmailModal').classList.add('hidden');
+}
+</script>
+{% endblock %}

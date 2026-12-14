@@ -1,0 +1,586 @@
+{# =========================================================================
+   Restaurant Growth Agent — the homepage hero demonstration.
+
+   An isolated, self-contained simulation of a restaurant operating system:
+   a conversational QR menu feeds customer intelligence, which feeds a food
+   trend agent, which proposes a combo, which a manager approves, which
+   becomes a WhatsApp retention campaign, which reports into analytics.
+
+   Everything here is illustrative. No network calls, no customer data, no
+   real WhatsApp delivery. The console labels the simulation as such.
+   ========================================================================= #}
+
+<div class="rga" data-rga
+     data-state="idle"
+     aria-label="Restaurant Growth Agent — interactive demonstration">
+
+    {# ---------------- Application chrome ---------------- #}
+    <div class="rga__chrome">
+        <div class="rga__ident">
+            <span class="rga__glyph" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                     stroke="currentColor" stroke-width="1.9" stroke-linecap="round"
+                     stroke-linejoin="round"><path d="M4 20V10M9 20V4M14 20v-7M19 20V8"/></svg>
+            </span>
+            <span class="rga__ident-text">
+                <span class="rga__name">Restaurant Growth Agent</span>
+                <span class="rga__path">workflow.restaurant</span>
+            </span>
+        </div>
+
+        <div class="rga__meta">
+            <span class="rga__meta-item">
+                <span class="rga__meta-key">Restaurant</span>
+                <span class="rga__meta-val">The Urban Table</span>
+            </span>
+            <span class="rga__live" data-rga-live>
+                <span class="rga__live-dot" aria-hidden="true"></span>
+                Live simulation
+            </span>
+        </div>
+    </div>
+
+    {# ---------------- Status rail ---------------- #}
+    <div class="rga__rail" role="status" aria-live="polite">
+        <span class="rga__rail-state" data-rga-state-label>Ready</span>
+        <span class="rga__rail-sep" aria-hidden="true"></span>
+        <span class="rga__rail-detail" data-rga-state-detail>
+            Press play to run the workflow, or step through it stage by stage.
+        </span>
+        <span class="rga__rail-count" data-rga-count>0 / 0</span>
+    </div>
+
+    {# ---------------- Body: flow + stage ---------------- #}
+    <div class="rga__body">
+
+        {# Workflow graph. The connectors are drawn by JS from live node
+           positions, so the diagram stays correct at every width instead of
+           relying on a fixed coordinate system that would shear on resize. #}
+        <div class="rga__flow" data-rga-flow>
+            <svg class="rga__wires" data-rga-wires aria-hidden="true" focusable="false"></svg>
+
+            <button type="button" class="rga-node" data-rga-node="qr" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">QR Menu</span>
+                    <span class="rga-node__desc">Table QR opens the live menu</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="menu-ai" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H7l-4 3v-6a8 8 0 0 1 8-11h2a8 8 0 0 1 8 6Z"/><path d="M9 11h.01M13 11h.01"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Menu AI</span>
+                    <span class="rga-node__desc">Answers and recommends dishes</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="intel" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Customer Intelligence</span>
+                    <span class="rga-node__desc">Aggregates anonymous patterns</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="trend" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 .5 1.5 1 2 2 2.5C12 8 11 6 12 3Z"/><path d="M12 21v-3"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Food Trend Agent</span>
+                    <span class="rga-node__desc">Finds combination opportunities</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="campaign" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-8-8 18-2-7-8-3Z"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Campaign Agent</span>
+                    <span class="rga-node__desc">Drafts a segmented campaign</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="approval" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Manager Approval</span>
+                    <span class="rga-node__desc">Human sign-off before sending</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="whatsapp" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.7 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 9.5c0 3 2 5 5 5l1-1.5-2-1-1 .8c-.9-.5-1.3-.9-1.8-1.8l.8-1-1-2Z"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">WhatsApp Automation</span>
+                    <span class="rga-node__desc">Simulated delivery to opt-ins</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+
+            <button type="button" class="rga-node" data-rga-node="analytics" data-status="waiting">
+                <span class="rga-node__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg>
+                </span>
+                <span class="rga-node__body">
+                    <span class="rga-node__label">Growth Analytics</span>
+                    <span class="rga-node__desc">Engagement and repeat indicators</span>
+                </span>
+                <span class="rga-node__status" data-rga-status>Waiting</span>
+            </button>
+        </div>
+
+        {# Stage panel. One panel per node; the simulation selects the node
+           it is working on, and a visitor can select any node to inspect it. #}
+        <div class="rga__stage" data-rga-stage>
+
+            {# ---- QR Menu ---- #}
+            <section class="rga-panel" data-rga-panel="qr" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">The Urban Table</p>
+                    <h2 class="rga-panel__title">Table 12 · Digital menu</h2>
+                </header>
+
+                <div class="rga-menu__search">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <input type="search" placeholder="Search the menu" data-rga-menu-search
+                           aria-label="Search the menu" autocomplete="off">
+                </div>
+
+                <div class="rga-menu__cats" role="group" aria-label="Menu categories">
+                    <button type="button" class="rga-chip" data-rga-cat="all" aria-pressed="true">All</button>
+                    <button type="button" class="rga-chip" data-rga-cat="bowls" aria-pressed="false">Bowls</button>
+                    <button type="button" class="rga-chip" data-rga-cat="combos" aria-pressed="false">Combos</button>
+                    <button type="button" class="rga-chip" data-rga-cat="sides" aria-pressed="false">Sides</button>
+                    <button type="button" class="rga-chip" data-rga-cat="drinks" aria-pressed="false">Drinks</button>
+                    <button type="button" class="rga-chip" data-rga-cat="desserts" aria-pressed="false">Desserts</button>
+                </div>
+
+                <ul class="rga-menu__list" data-rga-menu-list>
+                    <li class="rga-dish" data-dish="paneer" data-cat="bowls">
+                        <span class="rga-dish__plate" data-tone="chilli" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Spicy Paneer Bowl</span>
+                                <span class="rga-dish__price">₹340</span>
+                            </span>
+                            <span class="rga-dish__desc">Charred paneer, chilli-tomato gravy, basmati.</span>
+                            <span class="rga-dish__tags"><span>Spicy</span><span>Popular</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="butter" data-cat="bowls">
+                        <span class="rga-dish__plate" data-tone="butter" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Butter Chicken Bowl</span>
+                                <span class="rga-dish__price">₹420</span>
+                            </span>
+                            <span class="rga-dish__desc">Slow-cooked chicken, tomato cream, jeera rice.</span>
+                            <span class="rga-dish__tags"><span>Popular</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="tandoori" data-cat="bowls">
+                        <span class="rga-dish__plate" data-tone="smoke" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Tandoori Chicken Bowl</span>
+                                <span class="rga-dish__price">₹390</span>
+                            </span>
+                            <span class="rga-dish__desc">Clay-oven chicken, smoked butter rice.</span>
+                            <span class="rga-dish__tags"><span>Popular</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="combo" data-cat="combos">
+                        <span class="rga-dish__plate" data-tone="gold" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Weekend Combo</span>
+                                <span class="rga-dish__price">₹699</span>
+                            </span>
+                            <span class="rga-dish__desc">Two mains, two beverages, one dessert.</span>
+                            <span class="rga-dish__tags"><span>Combo</span><span>For two</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="fries" data-cat="sides">
+                        <span class="rga-dish__plate" data-tone="chilli" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Masala Fries</span>
+                                <span class="rga-dish__price">₹180</span>
+                            </span>
+                            <span class="rga-dish__desc">Hand-cut fries, house masala, lime.</span>
+                            <span class="rga-dish__tags"><span>Spicy</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="iced-tea" data-cat="drinks">
+                        <span class="rga-dish__plate" data-tone="cool" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Iced Lemon Tea</span>
+                                <span class="rga-dish__price">₹120</span>
+                            </span>
+                            <span class="rga-dish__desc">Cold-brewed black tea, lemon, mint.</span>
+                            <span class="rga-dish__tags"><span>Cold</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="lassi" data-cat="drinks">
+                        <span class="rga-dish__plate" data-tone="cream" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Mango Lassi</span>
+                                <span class="rga-dish__price">₹140</span>
+                            </span>
+                            <span class="rga-dish__desc">Thick curd, alphonso pulp, cardamom.</span>
+                            <span class="rga-dish__tags"><span>Cold</span></span>
+                        </span>
+                    </li>
+                    <li class="rga-dish" data-dish="mudcake" data-cat="desserts">
+                        <span class="rga-dish__plate" data-tone="cocoa" aria-hidden="true"></span>
+                        <span class="rga-dish__text">
+                            <span class="rga-dish__row">
+                                <span class="rga-dish__name">Chocolate Mud Cake</span>
+                                <span class="rga-dish__price">₹220</span>
+                            </span>
+                            <span class="rga-dish__desc">Warm centre, sea salt, vanilla cream.</span>
+                            <span class="rga-dish__tags"><span>Dessert</span></span>
+                        </span>
+                    </li>
+                </ul>
+
+                <p class="rga-menu__empty" data-rga-menu-empty hidden>
+                    No dish matches that. Clear the search to see the full menu.
+                </p>
+            </section>
+
+            {# ---- Menu AI ---- #}
+            <section class="rga-panel" data-rga-panel="menu-ai" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Conversational menu</p>
+                    <h2 class="rga-panel__title">Ask the menu</h2>
+                </header>
+
+                <div class="rga-chat" data-rga-chat aria-live="polite">
+                    <div class="rga-chat__row rga-chat__row--ai">
+                        <span class="rga-chat__avatar" aria-hidden="true">AI</span>
+                        <p class="rga-chat__bubble">Welcome to The Urban Table. What are you in the mood for?</p>
+                    </div>
+                </div>
+
+                <div class="rga-chat__prompts" data-rga-chat-prompts>
+                    <button type="button" class="rga-chip rga-chip--ask" data-ask="spicy">What would you recommend? I like spicy food.</button>
+                    <button type="button" class="rga-chip rga-chip--ask" data-ask="two">Anything good for two people?</button>
+                    <button type="button" class="rga-chip rga-chip--ask" data-ask="cold">Something cold to drink?</button>
+                </div>
+
+                <form class="rga-chat__form" data-rga-chat-form>
+                    <label for="rga-ask" class="rga-visually-hidden">Ask the menu a question</label>
+                    <input id="rga-ask" type="text" data-rga-chat-input autocomplete="off"
+                           placeholder="Type a question…">
+                    <button type="submit" class="rga-chat__send" aria-label="Send">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-7-8-3Z"/></svg>
+                    </button>
+                </form>
+            </section>
+
+            {# ---- Customer Intelligence ---- #}
+            <section class="rga-panel" data-rga-panel="intel" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Signals</p>
+                    <h2 class="rga-panel__title">Customer intelligence</h2>
+                </header>
+
+                <ul class="rga-insights">
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Popular dishes</span>
+                        <span class="rga-insight__value">Spicy Paneer Bowl, Tandoori Chicken Bowl</span>
+                    </li>
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Frequently explored categories</span>
+                        <span class="rga-insight__value">Bowls, then cold drinks</span>
+                    </li>
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Popular combinations</span>
+                        <span class="rga-insight__value">Spicy bowl with a cold beverage</span>
+                    </li>
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Stated preferences</span>
+                        <span class="rga-insight__value">Spice tolerance, party size, dietary notes</span>
+                    </li>
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Repeat-visit pattern</span>
+                        <span class="rga-insight__value">Identified visits only, from loyalty opt-ins</span>
+                    </li>
+                    <li class="rga-insight">
+                        <span class="rga-insight__label">Feedback trend</span>
+                        <span class="rga-insight__value">Portion size mentioned positively this week</span>
+                    </li>
+                </ul>
+
+                <p class="rga-note">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                    Anonymous menu interactions are counted in aggregate only. They are never
+                    attributed to an individual customer.
+                </p>
+            </section>
+
+            {# ---- Food Trend Agent ---- #}
+            <section class="rga-panel" data-rga-panel="trend" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Trend analysis</p>
+                    <h2 class="rga-panel__title">What the menu is telling us</h2>
+                </header>
+
+                <ul class="rga-trends">
+                    <li class="rga-trend">
+                        <span class="rga-trend__name">Spicy dishes</span>
+                        <span class="rga-trend__bar"><span style="--w:78%"></span></span>
+                        <span class="rga-trend__dir" data-dir="up">Increasing interest</span>
+                    </li>
+                    <li class="rga-trend">
+                        <span class="rga-trend__name">Cold beverages</span>
+                        <span class="rga-trend__bar"><span style="--w:64%"></span></span>
+                        <span class="rga-trend__dir" data-dir="up">Popular combination</span>
+                    </li>
+                    <li class="rga-trend">
+                        <span class="rga-trend__name">Paneer dishes</span>
+                        <span class="rga-trend__bar"><span style="--w:71%"></span></span>
+                        <span class="rga-trend__dir" data-dir="up">Strong engagement</span>
+                    </li>
+                </ul>
+
+                <div class="rga-proposal" data-rga-proposal>
+                    <p class="rga-proposal__kicker">Agent recommendation</p>
+                    <p class="rga-proposal__text">
+                        Introduce a Spicy Paneer + Iced Beverage combo to encourage additional purchases.
+                    </p>
+                    <div class="rga-combo">
+                        <span class="rga-combo__art" data-tone="chilli" aria-hidden="true"></span>
+                        <span class="rga-combo__plus" aria-hidden="true">+</span>
+                        <span class="rga-combo__art" data-tone="cool" aria-hidden="true"></span>
+                        <span class="rga-combo__meta">
+                            <span class="rga-combo__name">Spicy Paneer + Iced Tea</span>
+                            <span class="rga-combo__price">₹399 <s>₹460</s></span>
+                        </span>
+                    </div>
+
+                    <div class="rga-proposal__actions" data-rga-proposal-actions>
+                        <button type="button" class="rga-btn rga-btn--go" data-rga-approve="combo">
+                            Approve combo
+                        </button>
+                        <button type="button" class="rga-btn" data-rga-reject="combo">
+                            Reject
+                        </button>
+                    </div>
+
+                    <p class="rga-proposal__verdict" data-rga-verdict="combo" hidden></p>
+                </div>
+            </section>
+
+            {# ---- Campaign Agent ---- #}
+            <section class="rga-panel" data-rga-panel="campaign" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Retention</p>
+                    <h2 class="rga-panel__title">Weekend Comeback Offer</h2>
+                </header>
+
+                <dl class="rga-facts">
+                    <div><dt>Audience</dt><dd>Opted-in customers with no recent visit</dd></div>
+                    <div><dt>Channel</dt><dd>WhatsApp template</dd></div>
+                    <div><dt>Offer</dt><dd>Weekend Combo on the next visit</dd></div>
+                </dl>
+
+                <div class="rga-wa" aria-label="Proposed WhatsApp message">
+                    <div class="rga-wa__bar">
+                        <span class="rga-wa__avatar" aria-hidden="true">UT</span>
+                        <span class="rga-wa__who">
+                            <span class="rga-wa__name">The Urban Table</span>
+                            <span class="rga-wa__sub">Business account · template preview</span>
+                        </span>
+                    </div>
+                    <div class="rga-wa__thread">
+                        <p class="rga-wa__bubble">
+                            Hey! Missing your favourites at The Urban Table?<br><br>
+                            Your favourite dishes are waiting.<br><br>
+                            Enjoy a special Weekend Combo offer on your next visit.<br><br>
+                            Visit us this weekend!
+                        </p>
+                        <span class="rga-wa__time">Template · awaiting approval</span>
+                    </div>
+                </div>
+
+                <div class="rga-proposal__actions" data-rga-campaign-actions>
+                    <button type="button" class="rga-btn rga-btn--go" data-rga-approve="campaign">
+                        Approve campaign
+                    </button>
+                    <button type="button" class="rga-btn" data-rga-reject="campaign">
+                        Reject
+                    </button>
+                </div>
+
+                <p class="rga-proposal__verdict" data-rga-verdict="campaign" hidden></p>
+            </section>
+
+            {# ---- Manager Approval ---- #}
+            <section class="rga-panel" data-rga-panel="approval" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Human in the loop</p>
+                    <h2 class="rga-panel__title">Approval queue</h2>
+                </header>
+
+                <ul class="rga-queue">
+                    <li class="rga-queue__item" data-rga-queue="combo">
+                        <span class="rga-queue__name">Combo proposal</span>
+                        <span class="rga-queue__state" data-rga-queue-state="combo">Pending</span>
+                    </li>
+                    <li class="rga-queue__item" data-rga-queue="campaign">
+                        <span class="rga-queue__name">Weekend retention campaign</span>
+                        <span class="rga-queue__state" data-rga-queue-state="campaign">Pending</span>
+                    </li>
+                </ul>
+
+                <p class="rga-note">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                    Nothing reaches a customer without a manager decision. Rejecting a
+                    proposal stops the workflow at that step and records the reason.
+                </p>
+            </section>
+
+            {# ---- WhatsApp Automation ---- #}
+            <section class="rga-panel" data-rga-panel="whatsapp" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Delivery</p>
+                    <h2 class="rga-panel__title">Campaign simulation</h2>
+                </header>
+
+                <ol class="rga-track">
+                    <li class="rga-track__step" data-rga-track="audience">
+                        <span class="rga-track__dot" aria-hidden="true"></span>
+                        <span class="rga-track__text">Campaign audience prepared</span>
+                    </li>
+                    <li class="rga-track__step" data-rga-track="personalise">
+                        <span class="rga-track__dot" aria-hidden="true"></span>
+                        <span class="rga-track__text">Message personalisation completed</span>
+                    </li>
+                    <li class="rga-track__step" data-rga-track="approve">
+                        <span class="rga-track__dot" aria-hidden="true"></span>
+                        <span class="rga-track__text">Manager approval</span>
+                    </li>
+                    <li class="rga-track__step" data-rga-track="complete">
+                        <span class="rga-track__dot" aria-hidden="true"></span>
+                        <span class="rga-track__text">Campaign simulation completed</span>
+                    </li>
+                </ol>
+
+                <p class="rga-note rga-note--warn">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v5M12 18h.01"/></svg>
+                    No message is sent. Live delivery needs the WhatsApp Business Platform and
+                    recorded customer consent.
+                </p>
+            </section>
+
+            {# ---- Growth Analytics ---- #}
+            <section class="rga-panel" data-rga-panel="analytics" hidden>
+                <header class="rga-panel__head">
+                    <p class="rga-panel__kicker">Growth</p>
+                    <h2 class="rga-panel__title">Analytics</h2>
+                </header>
+
+                <div class="rga-metrics">
+                    <div class="rga-metric">
+                        <span class="rga-metric__val" data-rga-metric="menu">—</span>
+                        <span class="rga-metric__label">Menu engagement</span>
+                    </div>
+                    <div class="rga-metric">
+                        <span class="rga-metric__val" data-rga-metric="recs">—</span>
+                        <span class="rga-metric__label">Popular recommendations</span>
+                    </div>
+                    <div class="rga-metric">
+                        <span class="rga-metric__val" data-rga-metric="campaign">—</span>
+                        <span class="rga-metric__label">Campaign engagement</span>
+                    </div>
+                    <div class="rga-metric">
+                        <span class="rga-metric__val" data-rga-metric="redeem">—</span>
+                        <span class="rga-metric__label">Offer redemptions</span>
+                    </div>
+                    <div class="rga-metric">
+                        <span class="rga-metric__val" data-rga-metric="repeat">—</span>
+                        <span class="rga-metric__label">Repeat-visit indicator</span>
+                    </div>
+                </div>
+
+                <p class="rga-note">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+                    Illustrative simulation data. These figures are not results from a
+                    Humisense customer.
+                </p>
+            </section>
+        </div>
+    </div>
+
+    {# ---------------- Execution console ---------------- #}
+    <div class="rga__console">
+        <div class="rga__console-head">
+            <span class="rga__console-title">
+                <span class="rga__console-pulse" aria-hidden="true"></span>
+                Execution console
+            </span>
+            <span class="rga__console-tag">simulation · no live calls</span>
+        </div>
+        <ol class="rga-log" data-rga-log aria-live="polite" aria-relevant="additions">
+            <li class="rga-log__line" data-kind="system">
+                <span class="rga-log__tag">SYSTEM</span>
+                <span class="rga-log__text">Console ready. Press play to start the workflow.</span>
+            </li>
+        </ol>
+    </div>
+
+    {# ---------------- Controls ---------------- #}
+    <div class="rga__controls">
+        <button type="button" class="rga-ctrl rga-ctrl--play" data-rga-play>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span data-rga-play-label>Play</span>
+        </button>
+        <button type="button" class="rga-ctrl" data-rga-pause>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            Pause
+        </button>
+        <button type="button" class="rga-ctrl" data-rga-step>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M6 5v14l9-7z"/><rect x="17" y="5" width="2.5" height="14" rx="1"/></svg>
+            Step
+        </button>
+        <button type="button" class="rga-ctrl" data-rga-replay>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Replay
+        </button>
+        <button type="button" class="rga-ctrl" data-rga-reset>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            Reset
+        </button>
+        <span class="rga__controls-spacer" aria-hidden="true"></span>
+        <span class="rga__controls-note">Illustrative data · built by Humisense</span>
+    </div>
+</div>

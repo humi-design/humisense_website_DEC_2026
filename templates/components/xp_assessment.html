@@ -1,0 +1,60 @@
+{# =========================================================================
+   Quick assessment — select challenges, get a recommended starting point.
+
+   Purely client-side. It recommends real Humisense service pages and then
+   links to the existing contact form. It posts nothing and stores nothing.
+   ========================================================================= #}
+<section class="section xp-assess" id="assessment" aria-labelledby="assess-heading">
+    <div class="shell">
+        <div class="xp-assess__grid" data-assess>
+            <div class="xp-assess__intro">
+                <p class="xp-eyebrow">
+                    <span class="xp-dot" aria-hidden="true"></span>
+                    Quick assessment
+                </p>
+                <h2 id="assess-heading">Where would you start?</h2>
+                <p class="xp-assess__lede">
+                    Select the challenges that sound familiar. You will get a
+                    recommended starting point and the services that address it.
+                    Nothing is submitted and nothing is stored.
+                </p>
+
+                <div class="xp-assess__chips" role="group" aria-label="Select your challenges">
+                    {% set challenges = [
+                        ('rfq', 'Quote requests take too long'),
+                        ('docs', 'Documents are re-keyed by hand'),
+                        ('sales', 'Enquiries go cold before we reply'),
+                        ('report', 'Reporting is manual and out of date'),
+                        ('support', 'Support answers are inconsistent'),
+                        ('data', 'We cannot use the data we already have')
+                    ] %}
+                    {% for id, label in challenges %}
+                    <button type="button" class="xp-assess__chip" data-challenge="{{ id }}" aria-pressed="false">
+                        <span class="xp-assess__check" aria-hidden="true">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg>
+                        </span>
+                        {{ label }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="xp-assess__result">
+                <span class="xp-showcase__label">Recommended starting point</span>
+                <div class="xp-assess__empty" data-assess-empty>
+                    <p>Select one or more challenges to see a recommendation.</p>
+                </div>
+                <div class="xp-assess__output" data-assess-output hidden>
+                    <h3 class="xp-assess__title" data-assess-title></h3>
+                    <p class="xp-assess__why" data-assess-why></p>
+                    <span class="xp-showcase__label">Relevant services</span>
+                    <ul class="xp-assess__services" data-assess-services></ul>
+                    <a class="btn btn--primary xp-assess__cta" href="/contact">
+                        Talk through your process
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

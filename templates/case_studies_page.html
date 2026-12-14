@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='grid',
+    eyebrow='Reference implementations',
+    title='Systems we have ~actually shipped.~',
+    lead='Reference builds and prototypes, each labelled with its real stage. We do not publish client names or results we cannot evidence.',
+    primary_text='Discuss a similar build', primary_url=url_for('contact'),
+    secondary_text='See services', secondary_url=url_for('services'),
+    breadcrumbs=[{'label': 'Case studies'}]
+) }}
+
+<section class="neno-section">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">{{ studies | length }} reference builds</p>
+            <h2 class="neno-title">What was built, and where it stands</h2>
+            <p class="neno-lead">
+                Each entry names its own stage. Where something is a prototype we say so,
+                and where a figure is not evidenced we leave it out.
+            </p>
+        </div>
+
+        {# Sector filter. Four reference builds, four sectors, so the filter
+           is a direct index rather than a decoration. #}
+        {% set sectors = studies | map(attribute='sector') | unique | list %}
+        <div data-pg-caps>
+            <div class="pg-filter-bar" role="group" aria-label="Filter by sector">
+                <button type="button" class="pg-btn is-active" data-pg-filter="all" aria-pressed="true">All sectors</button>
+                {% for sector in sectors %}
+                <button type="button" class="pg-btn"
+                        data-pg-filter="{{ sector | lower | replace(' ', '-') }}"
+                        aria-pressed="false">{{ sector }}</button>
+                {% endfor %}
+                <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+            </div>
+
+        <div class="neno-studies">
+        {% for study in studies %}
+        <article class="neno-study" data-pg-tags="{{ study.sector | lower | replace(' ', '-') }}" data-neno-reveal>
+            <div class="neno-study__head">
+                <span class="neno-study__idx">{{ '%02d' % loop.index }}</span>
+                <div class="neno-study__meta">
+                    <span class="neno-tag">{{ study.sector }}</span>
+                    <span class="neno-tag neno-tag--stage">{{ study.type }}</span>
+                </div>
+            </div>
+            <h3 class="neno-study__title">{{ study.title }}</h3>
+
+            <div class="neno-study__body">
+                <div>
+                    <p class="neno-study__label">The problem</p>
+                    <p class="neno-study__text">{{ study.problem }}</p>
+                </div>
+                <div>
+                    <p class="neno-study__label">The approach</p>
+                    <p class="neno-study__text">{{ study.approach }}</p>
+                </div>
+            </div>
+
+            <div class="neno-study__components">
+                <p class="neno-study__label">Components</p>
+                <ul class="neno-tag-row">
+                    {% for component in study.components %}<li class="neno-tag">{{ component }}</li>{% endfor %}
+                </ul>
+            </div>
+
+            <p class="neno-study__note">{{ study.notes }}</p>
+        </article>
+        {% endfor %}
+        </div>
+        </div>
+
+        <div class="neno-cta">
+            <div class="neno-cta__inner">
+                <div>
+                    <h2 class="neno-cta__title">Discuss a similar project</h2>
+                    <p class="neno-cta__text">
+                        If one of these patterns matches a process in your business, describe it to us and
+                        we will tell you what an implementation would involve.
+                    </p>
+                    <ul class="seo-inline-links" style="margin-top:var(--sp-4);">
+                        <li><a href="{{ url_for('contact') }}">Talk to Humisense</a></li>
+                        <li><a href="{{ url_for('services') }}">All services</a></li>
+                        <li><a href="{{ url_for('blog') }}">Implementation guides</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

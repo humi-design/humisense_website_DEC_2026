@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='kinetic',
+    eyebrow='404',
+    title='This page ~is not here.~',
+    lead='The address may have changed, or the link that sent you here was mistyped.',
+    primary_text='Back to home', primary_url=url_for('home'),
+    secondary_text='Talk to us', secondary_url=url_for('contact'),
+    items=[
+        {'label': 'Services', 'text': 'AI automation, agents and document processing'},
+        {'label': 'Industries', 'text': 'Manufacturing, distribution and B2B'},
+        {'label': 'Resources', 'text': 'Guides and direct answers'},
+    ]
+) }}
+
+<section class="section">
+    <div class="section-container">
+        <h2 class="section-title">Where you were probably going</h2>
+        <div class="seo-cards">
+            <a class="seo-card" href="{{ url_for('services') }}">
+                <h3>Services</h3>
+                <p>Everything we implement, from single workflows to full agent systems.</p>
+            </a>
+            <a class="seo-card" href="{{ url_for('industries') }}">
+                <h3>Industries</h3>
+                <p>How automation differs in manufacturing, distribution and services.</p>
+            </a>
+            <a class="seo-card" href="{{ url_for('blog') }}">
+                <h3>Blog</h3>
+                <p>Implementation notes written from real builds.</p>
+            </a>
+            <a class="seo-card" href="{{ url_for('faqs') }}">
+                <h3>FAQs</h3>
+                <p>Direct answers to the questions we get before every project.</p>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

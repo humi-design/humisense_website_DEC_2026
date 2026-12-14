@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant=service.hero_variant|default('slate'),
+    eyebrow=service.eyebrow,
+    title=service.hero_title|default(service.h1),
+    lead=service.summary,
+    primary_text='Discuss your process', primary_url=url_for('contact'),
+    secondary_text='All services', secondary_url=url_for('services'),
+    breadcrumbs=[{'label': 'Services', 'url': url_for('services')}, {'label': service.eyebrow}],
+    items=service.technologies or service.capabilities or [],
+    meta=[
+        {'label': 'Engagement', 'value': 'Discovery to production'},
+        {'label': 'Delivery', 'value': 'Remote, worldwide'},
+    ]
+) }}
+
+<section class="neno-section">
+    <div class="section-container">
+        <div class="seo-layout">
+            <article class="seo-main">
+
+                <div class="seo-answer">
+                    <h2 class="seo-answer-heading">In short</h2>
+                    <p>{{ service.answer }}</p>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">01</span>
+                        <p class="neno-spine__label">The problem</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>The problem we usually find</h2>
+                        <ul class="seo-list">
+                            {% for problem in service.problems %}<li>{{ problem }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">02</span>
+                        <p class="neno-spine__label">Our approach</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>How Humisense approaches it</h2>
+                        {# The approach is a sequence, so it is presented as one: pick a
+                           stage to read what happens at it and how far along the method
+                           that stage sits. #}
+                        <div data-pg-stepper>
+                            <ol class="pg-steps" role="tablist" aria-label="Implementation approach">
+                                {% for step in service.approach %}
+                                <li style="display:contents">
+                                    <button type="button" class="pg-step" role="tab"
+                                            data-pg-step
+                                            aria-selected="{{ 'true' if loop.first else 'false' }}">
+                                        <span class="pg-step__idx">{{ '%02d' % loop.index }}</span>
+                                        <span class="pg-step__name">{{ step.title }}</span>
+                                    </button>
+                                </li>
+                                {% endfor %}
+                            </ol>
+                            <div class="pg-step-rail" aria-hidden="true">
+                                <span class="pg-step-rail__fill" data-pg-step-fill></span>
+                            </div>
+                            {# Every stage is real markup, not an attribute the script
+                               later unpacks, so the full method stays in the HTML for
+                               crawlers and for readers without JavaScript. #}
+                            {% for step in service.approach %}
+                            <div class="pg-step-panel" data-pg-step-panel
+                                 {% if not loop.first %}hidden{% endif %}>
+                                <h3>{{ step.title }}</h3>
+                                <p>{{ step.text }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">03</span>
+                        <p class="neno-spine__label">What it includes</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>What the solution includes</h2>
+                        <ul class="seo-grid-list">
+                            {% for capability in service.capabilities %}<li>{{ capability }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">04</span>
+                        <p class="neno-spine__label">Use cases</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>Practical use cases</h2>
+                        <div class="seo-cards">
+                            {% for case in service.use_cases %}
+                            <div class="seo-card">
+                                <h3>{{ case.title }}</h3>
+                                <p>{{ case.text }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">05</span>
+                        <p class="neno-spine__label">By industry</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>Where this is applied by industry</h2>
+                        <ul class="seo-inline-links">
+                            {% for label, url in service.industries %}
+                            <li><a href="{{ url }}">{{ label }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">06</span>
+                        <p class="neno-spine__label">Technologies</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>Technologies used where relevant</h2>
+                        <ul class="seo-tags">
+                            {% for tech in service.technologies %}<li>{{ tech }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">07</span>
+                        <p class="neno-spine__label">Benefits</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>Expected benefits</h2>
+                        <ul class="seo-list">
+                            {% for benefit in service.benefits %}<li>{{ benefit }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="neno-spine">
+                    <div class="neno-spine__rail">
+                        <span class="neno-spine__index">08</span>
+                        <p class="neno-spine__label">Questions</p>
+                    </div>
+                    <div class="neno-spine__body">
+                        <h2>Frequently asked questions</h2>
+                        <div class="faq-list">
+                            {% for faq in service.faqs %}
+                            <div class="faq-item">
+                                <button class="faq-question" type="button">
+                                    <span class="faq-question-text">{{ faq.q }}</span>
+                                    <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                                </button>
+                                <div class="faq-answer"><div class="faq-answer-content">{{ faq.a }}</div></div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="seo-aside">
+                <div class="seo-aside-card">
+                    <h2>Talk to an engineer</h2>
+                    <p>Describe the process you want to automate. We will reply with a practical assessment, not a sales deck.</p>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary w-full justify-center" data-cta="service-aside">Start a conversation</a>
+                    <p class="seo-aside-note">Working with clients worldwide. Remote delivery.</p>
+                </div>
+                <div class="seo-aside-card">
+                    <h2>Related services</h2>
+                    <ul class="seo-aside-links">
+                        {% for label, url in service.related %}
+                        <li><a href="{{ url }}">{{ label }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="seo-aside-card">
+                    <h2>Further reading</h2>
+                    <ul class="seo-aside-links">
+                        <li><a href="{{ url_for('faqs') }}">AI automation FAQs</a></li>
+                        <li><a href="{{ url_for('blog') }}">Implementation guides</a></li>
+                        <li><a href="{{ url_for('resources') }}">Resource centre</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="neno-cta">
+    <div class="section-container">
+        <div class="neno-cta__inner">
+            <div>
+                <h2 class="neno-cta__title">Ready to scope this properly?</h2>
+                <p class="neno-cta__text">Tell us about the process, the volume and the systems involved.</p>
+            </div>
+            <div class="neno-cta__actions">
+                <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg" data-cta="service-footer">Request a consultation</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

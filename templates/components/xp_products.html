@@ -1,0 +1,364 @@
+{# =========================================================================
+   Product demonstrations — five working frontend simulations.
+
+   Each is a separate widget with its own controller, deliberately not one
+   generic visual reused five times. All five are labelled as illustrative
+   simulations with sample data, and none connects to a backend.
+   ========================================================================= #}
+<section class="section xp-demos" id="product-demos" aria-labelledby="demos-heading">
+    <div class="shell">
+        <header class="section-head xp-demos__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Product demonstrations
+            </p>
+            <h2 id="demos-heading">See the systems working, not just described.</h2>
+            <p class="lede muted">
+                Five interactive simulations of what our products do. Everything
+                below runs in your browser with sample data — nothing is connected
+                to a live customer system.
+            </p>
+        </header>
+
+        <div class="xp-demos__tabs" role="tablist" aria-label="Product demonstrations">
+            <button class="xp-demos__tab is-active" role="tab" aria-selected="true" aria-controls="demo-voice" data-demo-tab="voice">
+                <span class="xp-demos__tabnum">01</span> Voice API
+            </button>
+            <button class="xp-demos__tab" role="tab" aria-selected="false" aria-controls="demo-chat" data-demo-tab="chat">
+                <span class="xp-demos__tabnum">02</span> Sentinel Chat
+            </button>
+            <button class="xp-demos__tab" role="tab" aria-selected="false" aria-controls="demo-studio" data-demo-tab="studio">
+                <span class="xp-demos__tabnum">03</span> Agent Studio
+            </button>
+            <button class="xp-demos__tab" role="tab" aria-selected="false" aria-controls="demo-analytics" data-demo-tab="analytics">
+                <span class="xp-demos__tabnum">04</span> Analytics AI
+            </button>
+            <button class="xp-demos__tab" role="tab" aria-selected="false" aria-controls="demo-research" data-demo-tab="research">
+                <span class="xp-demos__tabnum">05</span> Research Assistant
+            </button>
+        </div>
+
+        {# ---------------------------------------------------------------
+           DEMO 1 — VOICE API
+           --------------------------------------------------------------- #}
+        <div class="xp-demo is-active" id="demo-voice" role="tabpanel" data-demo="voice">
+            <div class="xp-demo__frame">
+                <div class="xp-demo__bar">
+                    <span class="xp-demo__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="xp-demo__bartitle">Humisense Voice API</span>
+                    <span class="xp-demo__live"><span class="xp-demo__livedot" aria-hidden="true"></span>Simulation</span>
+                </div>
+                <div class="xp-voice">
+                    <div class="xp-voice__call">
+                        <div class="xp-voice__caller">
+                            <span class="xp-voice__avatar" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+                            </span>
+                            <div class="xp-voice__meta">
+                                <span class="xp-voice__name" data-voice-caller>Inbound caller</span>
+                                <span class="xp-voice__status" data-voice-status>Ready</span>
+                            </div>
+                            <span class="xp-voice__timer" data-voice-timer>00:00</span>
+                        </div>
+
+                        <div class="xp-voice__wave" data-voice-wave aria-hidden="true"></div>
+
+                        <div class="xp-voice__controls">
+                            <label class="visually-hidden" for="voice-scenario">Conversation scenario</label>
+                            <select class="xp-select" id="voice-scenario" data-voice-scenario>
+                                <option value="demo">Product demonstration request</option>
+                                <option value="support">Support callback</option>
+                                <option value="quote">Quotation follow-up</option>
+                            </select>
+                            <button type="button" class="xp-btn xp-btn--solid" data-voice-start>Start demonstration</button>
+                            <button type="button" class="xp-btn" data-voice-replay>Replay</button>
+                        </div>
+                    </div>
+
+                    <div class="xp-voice__side">
+                        <div class="xp-voice__block">
+                            <span class="xp-showcase__label">Live transcription</span>
+                            <div class="xp-voice__transcript" data-voice-transcript aria-live="polite"></div>
+                        </div>
+                        <div class="xp-voice__block">
+                            <span class="xp-showcase__label">Detected intent</span>
+                            <div class="xp-voice__intent" data-voice-intent>—</div>
+                        </div>
+                        <div class="xp-voice__block">
+                            <span class="xp-showcase__label">CRM record</span>
+                            <div class="xp-voice__crm" data-voice-crm>No update yet</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="xp-demo__note">Illustrative simulation — sample conversation, no telephony connected.</p>
+            </div>
+        </div>
+
+        {# ---------------------------------------------------------------
+           DEMO 2 — SENTINEL CHAT
+           --------------------------------------------------------------- #}
+        <div class="xp-demo" id="demo-chat" role="tabpanel" data-demo="chat" hidden>
+            <div class="xp-demo__frame">
+                <div class="xp-demo__bar">
+                    <span class="xp-demo__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="xp-demo__bartitle">Sentinel Chat</span>
+                    <span class="xp-demo__live"><span class="xp-demo__livedot" aria-hidden="true"></span>Simulation</span>
+                </div>
+                <div class="xp-chat">
+                    <aside class="xp-chat__side">
+                        <span class="xp-showcase__label">Conversations</span>
+                        <ul class="xp-chat__list" data-chat-list>
+                            <li class="xp-chat__item is-active">Policy renewal question</li>
+                            <li class="xp-chat__item">Invoice discrepancy</li>
+                            <li class="xp-chat__item">Onboarding steps</li>
+                        </ul>
+                        <span class="xp-showcase__label" style="margin-top:1rem">Knowledge sources</span>
+                        <ul class="xp-chat__sources">
+                            <li>Product handbook.pdf</li>
+                            <li>Support policy v4</li>
+                            <li>Pricing sheet</li>
+                        </ul>
+                    </aside>
+
+                    <div class="xp-chat__main">
+                        <div class="xp-chat__thread" data-chat-thread>
+                            <div class="xp-msg xp-msg--bot">
+                                <p>Hello. I can answer from the indexed documents on the left. What do you need?</p>
+                            </div>
+                        </div>
+                        <div class="xp-chat__suggest" data-chat-suggest>
+                            <button type="button" class="xp-chip xp-chip--btn">What is the renewal window?</button>
+                            <button type="button" class="xp-chip xp-chip--btn">How do I raise a dispute?</button>
+                            <button type="button" class="xp-chip xp-chip--btn">Where is the pricing sheet?</button>
+                        </div>
+                        <form class="xp-chat__input" data-chat-form>
+                            <label class="visually-hidden" for="chat-input">Message</label>
+                            <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about the documents…" data-chat-field>
+                            <button type="submit" class="xp-btn xp-btn--solid">Send</button>
+                        </form>
+                    </div>
+
+                    <aside class="xp-chat__context">
+                        <span class="xp-showcase__label">Retrieved context</span>
+                        <div class="xp-chat__ctx" data-chat-context>
+                            <p class="xp-chat__empty">Ask a question to see which passages are retrieved.</p>
+                        </div>
+                    </aside>
+                </div>
+                <p class="xp-demo__note">Illustrative simulation — scripted local responses, not a production knowledge base.</p>
+            </div>
+        </div>
+
+        {# ---------------------------------------------------------------
+           DEMO 3 — AGENT STUDIO
+           --------------------------------------------------------------- #}
+        <div class="xp-demo" id="demo-studio" role="tabpanel" data-demo="studio" hidden>
+            <div class="xp-demo__frame">
+                <div class="xp-demo__bar">
+                    <span class="xp-demo__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="xp-demo__bartitle">Humisense Agent Studio</span>
+                    <span class="xp-demo__live"><span class="xp-demo__livedot" aria-hidden="true"></span>Simulation</span>
+                </div>
+                <div class="xp-studio">
+                    <div class="xp-studio__canvas">
+                        <svg class="xp-studio__wires" viewBox="0 0 420 300" aria-hidden="true" preserveAspectRatio="none">
+                            <path class="xp-studio__wire" data-studio-wire="0" d="M105 50 L105 90"/>
+                            <path class="xp-studio__wire" data-studio-wire="1" d="M105 130 L105 160"/>
+                            <path class="xp-studio__wire" data-studio-wire="2" d="M105 200 L105 230"/>
+                            <path class="xp-studio__wire" data-studio-wire="3" d="M210 180 L280 180"/>
+                            <path class="xp-studio__wire" data-studio-wire="4" d="M330 210 L330 245"/>
+                        </svg>
+                        <div class="xp-studio__nodes" data-studio-nodes>
+                            <button class="xp-snode" data-snode="0" data-type="trigger" style="--sx:14%;--sy:5%">
+                                <span class="xp-snode__type">Trigger</span>
+                                <span class="xp-snode__name">New email</span>
+                            </button>
+                            <button class="xp-snode" data-snode="1" data-type="agent" style="--sx:14%;--sy:30%">
+                                <span class="xp-snode__type">AI agent</span>
+                                <span class="xp-snode__name">Classify request</span>
+                            </button>
+                            <button class="xp-snode" data-snode="2" data-type="research" style="--sx:14%;--sy:53%">
+                                <span class="xp-snode__type">Research</span>
+                                <span class="xp-snode__name">Look up account</span>
+                            </button>
+                            <button class="xp-snode" data-snode="3" data-type="tool" style="--sx:14%;--sy:77%">
+                                <span class="xp-snode__type">Tool</span>
+                                <span class="xp-snode__name">Write to CRM</span>
+                            </button>
+                            <button class="xp-snode" data-snode="4" data-type="condition" style="--sx:56%;--sy:60%">
+                                <span class="xp-snode__type">Condition</span>
+                                <span class="xp-snode__name">Confidence &gt; 0.8</span>
+                            </button>
+                            <button class="xp-snode" data-snode="5" data-type="human" style="--sx:74%;--sy:82%">
+                                <span class="xp-snode__type">Human</span>
+                                <span class="xp-snode__name">Approve reply</span>
+                            </button>
+                            <button class="xp-snode" data-snode="6" data-type="output" style="--sx:56%;--sy:93%">
+                                <span class="xp-snode__type">Output</span>
+                                <span class="xp-snode__name">Send response</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="xp-studio__panel">
+                        <span class="xp-showcase__label">Node properties</span>
+                        <div class="xp-studio__props" data-studio-props>
+                            <p class="xp-chat__empty">Select a node to inspect it.</p>
+                        </div>
+                        <div class="xp-studio__actions">
+                            <button type="button" class="xp-btn xp-btn--solid" data-studio-run>Run workflow</button>
+                            <button type="button" class="xp-btn" data-studio-reset>Reset</button>
+                        </div>
+                        <span class="xp-showcase__label" style="margin-top:1rem">Execution log</span>
+                        <div class="xp-studio__log" data-studio-log></div>
+                    </div>
+                </div>
+                <p class="xp-demo__note">Illustrative simulation — a fixed sample graph, not a live automation.</p>
+            </div>
+        </div>
+
+        {# ---------------------------------------------------------------
+           DEMO 4 — ANALYTICS AI
+           --------------------------------------------------------------- #}
+        <div class="xp-demo" id="demo-analytics" role="tabpanel" data-demo="analytics" hidden>
+            <div class="xp-demo__frame">
+                <div class="xp-demo__bar">
+                    <span class="xp-demo__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="xp-demo__bartitle">Humisense Analytics AI</span>
+                    <span class="xp-demo__live"><span class="xp-demo__livedot" aria-hidden="true"></span>Sample data</span>
+                </div>
+                <div class="xp-analytics">
+                    <div class="xp-analytics__kpis">
+                        <div class="xp-kpi">
+                            <span class="xp-kpi__label">Revenue</span>
+                            <span class="xp-kpi__value">£482k</span>
+                            <span class="xp-kpi__delta is-down">−8.4%</span>
+                        </div>
+                        <div class="xp-kpi">
+                            <span class="xp-kpi__label">Orders</span>
+                            <span class="xp-kpi__value">1,204</span>
+                            <span class="xp-kpi__delta is-down">−3.1%</span>
+                        </div>
+                        <div class="xp-kpi">
+                            <span class="xp-kpi__label">Avg. order</span>
+                            <span class="xp-kpi__value">£400</span>
+                            <span class="xp-kpi__delta is-up">+2.2%</span>
+                        </div>
+                        <div class="xp-kpi xp-kpi--alert">
+                            <span class="xp-kpi__label">Anomaly</span>
+                            <span class="xp-kpi__value">2</span>
+                            <span class="xp-kpi__delta">detected</span>
+                        </div>
+                    </div>
+
+                    <div class="xp-analytics__chart">
+                        <span class="xp-showcase__label">Monthly revenue trend</span>
+                        <svg viewBox="0 0 600 180" class="xp-chart" data-analytics-chart aria-hidden="true">
+                            <g class="xp-chart__grid"></g>
+                            <path class="xp-chart__area" data-chart-area d=""></path>
+                            <path class="xp-chart__line" data-chart-line d=""></path>
+                            <circle class="xp-chart__anomaly" data-chart-anomaly cx="0" cy="0" r="0" fill="none"/>
+                        </svg>
+                    </div>
+
+                    <div class="xp-analytics__ask">
+                        <span class="xp-showcase__label">Ask about the data</span>
+                        <div class="xp-analytics__inputrow">
+                            <label class="visually-hidden" for="an-q">Analytics question</label>
+                            <input id="an-q" type="text" data-analytics-q placeholder="Why did sales decline this month?">
+                            <button type="button" class="xp-btn xp-btn--solid" data-analytics-run>Analyse</button>
+                        </div>
+                        <div class="xp-analytics__suggest" data-analytics-suggest>
+                            <button type="button" class="xp-chip xp-chip--btn">Why did sales decline this month?</button>
+                            <button type="button" class="xp-chip xp-chip--btn">Which region grew fastest?</button>
+                        </div>
+                        <div class="xp-analytics__insight" data-analytics-insight hidden>
+                            <div class="xp-analytics__insighthead">
+                                <span class="xp-dot" aria-hidden="true"></span>
+                                <span>AI insight</span>
+                            </div>
+                            <div data-analytics-insightbody></div>
+                        </div>
+                    </div>
+
+                    <div class="xp-analytics__table">
+                        <span class="xp-showcase__label">Segment breakdown</span>
+                        <table>
+                            <thead><tr><th>Segment</th><th>Revenue</th><th>Change</th><th>Flag</th></tr></thead>
+                            <tbody>
+                                <tr><td>North</td><td>£168k</td><td class="is-down">−12.0%</td><td><span class="xp-flag">Anomaly</span></td></tr>
+                                <tr><td>South</td><td>£141k</td><td class="is-up">+4.1%</td><td>—</td></tr>
+                                <tr><td>East</td><td>£99k</td><td class="is-up">+1.8%</td><td>—</td></tr>
+                                <tr><td>West</td><td>£74k</td><td class="is-down">−6.2%</td><td><span class="xp-flag">Anomaly</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <p class="xp-demo__note">Illustrative simulation — sample figures, not real customer data.</p>
+            </div>
+        </div>
+
+        {# ---------------------------------------------------------------
+           DEMO 5 — RESEARCH ASSISTANT
+           --------------------------------------------------------------- #}
+        <div class="xp-demo" id="demo-research" role="tabpanel" data-demo="research" hidden>
+            <div class="xp-demo__frame">
+                <div class="xp-demo__bar">
+                    <span class="xp-demo__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="xp-demo__bartitle">Humisense Research Assistant</span>
+                    <span class="xp-demo__live"><span class="xp-demo__livedot" aria-hidden="true"></span>Sample corpus</span>
+                </div>
+                <div class="xp-research">
+                    <div class="xp-research__main">
+                        <div class="xp-research__askrow">
+                            <label class="visually-hidden" for="rs-q">Research question</label>
+                            <input id="rs-q" type="text" data-research-q placeholder="How do multi-agent systems handle conflicting tool outputs?">
+                            <button type="button" class="xp-btn xp-btn--solid" data-research-run>Search</button>
+                        </div>
+                        <div class="xp-research__progress" data-research-progress hidden>
+                            <div class="xp-research__bar"><span data-research-bar></span></div>
+                            <span class="xp-research__stage" data-research-stage>Searching…</span>
+                        </div>
+
+                        <div class="xp-research__papers" data-research-papers>
+                            <div class="xp-paper">
+                                <span class="xp-paper__src">arXiv · 2024</span>
+                                <span class="xp-paper__title">Conflict resolution strategies in multi-agent orchestration</span>
+                                <span class="xp-paper__abs">Compares voting, arbiter and confidence-weighted schemes when parallel agents return contradictory tool results.</span>
+                            </div>
+                            <div class="xp-paper">
+                                <span class="xp-paper__src">Preprint · 2024</span>
+                                <span class="xp-paper__title">Supervisor patterns for reliable agent execution</span>
+                                <span class="xp-paper__abs">Describes a supervisor that validates each sub-agent output before it is committed to shared state.</span>
+                            </div>
+                            <div class="xp-paper">
+                                <span class="xp-paper__src">Journal · 2023</span>
+                                <span class="xp-paper__title">Evaluating reliability of retrieval-augmented agents</span>
+                                <span class="xp-paper__abs">Proposes a test harness for measuring how often agents contradict their retrieved context.</span>
+                            </div>
+                        </div>
+
+                        <div class="xp-research__summary" data-research-summary hidden>
+                            <span class="xp-showcase__label">Synthesised summary</span>
+                            <p data-research-summarybody></p>
+                            <span class="xp-showcase__label" style="margin-top:0.8rem">Hypotheses worth testing</span>
+                            <ul class="xp-research__hyp" data-research-hyp></ul>
+                        </div>
+                    </div>
+
+                    <div class="xp-research__side">
+                        <span class="xp-showcase__label">Citation network</span>
+                        <svg viewBox="0 0 240 200" class="xp-citenet" data-citenet aria-hidden="true"></svg>
+                        <span class="xp-showcase__label" style="margin-top:0.9rem">Sources</span>
+                        <ul class="xp-research__srcs" data-research-srcs>
+                            <li>3 papers retrieved</li>
+                            <li>2 preprints · 1 journal</li>
+                            <li>All sample records</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="xp-demo__note">Illustrative simulation — sample research records, not a live index.</p>
+            </div>
+        </div>
+    </div>
+</section>

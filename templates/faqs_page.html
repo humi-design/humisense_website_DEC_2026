@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='story',
+    eyebrow='Direct answers',
+    title='Questions we get ~before every project.~',
+    lead='Straight answers to the questions businesses ask before starting an AI automation project.',
+    primary_text='Ask your own question', primary_url=url_for('contact'),
+    secondary_text='See services', secondary_url=url_for('services'),
+    breadcrumbs=[{'label': 'FAQs'}],
+    items=[
+        {'label': 'Scope', 'text': 'Which processes are worth automating first'},
+        {'label': 'Cost', 'text': 'What drives the price of an implementation'},
+        {'label': 'Risk', 'text': 'How errors are caught before they reach customers'},
+        {'label': 'Timeline', 'text': 'What a first production release looks like'},
+    ]
+) }}
+
+<section class="neno-section">
+    <div class="section-container">
+        <div class="seo-layout">
+            <article class="seo-main" data-pg-faq-search data-pg-accordion>
+                {# Answers stay in the HTML in full - the accordion only hides
+                   them visually, so crawlers and AI assistants still read every
+                   answer without executing the script. #}
+                <div class="pg-search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <label for="faq-search" class="visually-hidden">Search the questions</label>
+                    <input id="faq-search" type="search" placeholder="Search the questions"
+                           data-pg-faq-input autocomplete="off">
+                    <span class="pg-search__clear" data-pg-faq-clear hidden>Clear</span>
+                    <span class="pg-filter-count" data-pg-faq-count aria-live="polite"></span>
+                </div>
+
+                {% for group in groups %}
+                <section class="pg-faq-group" data-pg-faq-group>
+                    <h2 class="pg-faq-group__title" id="{{ group.anchor }}">{{ group.group }}</h2>
+                    <ul class="pg-accordion">
+                        {% for faq in group.faqs %}
+                        <li class="pg-acc-item" data-pg-acc data-pg-faq-item
+                            data-open="{{ 'true' if loop.first else 'false' }}">
+                            <button type="button" class="pg-acc-btn" data-pg-acc-btn
+                                    aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                                <span class="pg-acc-title" style="grid-column:1 / -1;">{{ faq.q }}</span>
+                                <svg class="pg-acc-chev" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M9 18l6-6-6-6"/>
+                                </svg>
+                            </button>
+                            <div class="pg-acc-panel" data-pg-acc-panel
+                                 style="padding-left:0.9rem;" {% if not loop.first %}hidden{% endif %}>
+                                <p class="seo-faq-answer" style="margin:0 0 0.5rem;">{{ faq.a }}</p>
+                                {% if faq.more %}<p class="seo-faq-more" style="margin:0 0 0.5rem;">{{ faq.more }}</p>{% endif %}
+                                {% if faq.link %}
+                                <p class="seo-faq-link" style="margin:0;"><a href="{{ faq.link[1] }}">{{ faq.link[0] }}</a></p>
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                {% endfor %}
+
+                <p class="pg-faq-empty" data-pg-faq-empty>
+                    No question matches that wording. Try a shorter phrase, or
+                    <a href="{{ url_for('contact') }}">ask us directly</a>.
+                </p>
+            </article>
+
+            <aside class="seo-aside">
+                <div class="seo-aside-card">
+                    <h2>Jump to a topic</h2>
+                    <ul class="seo-aside-links">
+                        {% for group in groups %}
+                        <li><a href="#{{ group.anchor }}">{{ group.group }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="seo-aside-card">
+                    <h2>Question not answered?</h2>
+                    <p>Send it to us and we will answer it directly, without a sales sequence.</p>
+                    <a href="{{ url_for('contact') }}" class="btn btn-primary w-full justify-center" data-cta="faq-aside">Ask Humisense</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}

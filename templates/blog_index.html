@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='data',
+    eyebrow='Implementation notes',
+    title='Field notes from ~real automation work.~',
+    lead='Practical guides on automating business processes with AI, written from implementation work rather than theory.',
+    primary_text='Browse articles', primary_url='#article-list',
+    secondary_text='Talk to us', secondary_url=url_for('contact'),
+    breadcrumbs=[{'label': 'Blog'}]
+) }}
+
+<section class="neno-section" id="article-list">
+    <div class="section-container">
+        {% set categories = articles | map(attribute='category') | unique | list %}
+        <div class="neno-head">
+            <p class="neno-eyebrow">{{ articles | length }} articles</p>
+            <h2 class="neno-title">Every implementation note</h2>
+            <p class="neno-lead">
+                Filter by topic, or read straight through. Each piece is written from
+                delivery work rather than from a template.
+            </p>
+        </div>
+
+        <div data-pg-caps>
+            <div class="pg-filter-bar" role="group" aria-label="Filter articles by topic">
+                <button type="button" class="pg-btn is-active" data-pg-filter="all" aria-pressed="true">All topics</button>
+                {% for cat in categories %}
+                <button type="button" class="pg-btn"
+                        data-pg-filter="{{ cat | lower | replace(' ', '-') | replace('&', 'and') }}"
+                        aria-pressed="false">{{ cat }}</button>
+                {% endfor %}
+                <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+            </div>
+
+            {# Numbered index rows rather than cards. An article list is read by
+               scanning titles and dates down one edge; a grid of cards makes
+               that scan zig-zag. #}
+            <div class="neno-index-list">
+                {% for article in articles %}
+                <a class="neno-index-item" href="{{ url_for('blog_article', slug=article.slug) }}"
+                   data-pg-tags="{{ article.category | lower | replace(' ', '-') | replace('&', 'and') }}"
+                   data-neno-reveal>
+                    <span class="neno-index-item__num">{{ '%02d' % loop.index }}</span>
+                    <div class="neno-index-item__body">
+                        <span class="neno-article-cat">{{ article.category }}</span>
+                        <h2 class="neno-index-item__title">{{ article.title }}</h2>
+                        <p class="neno-index-item__text">{{ article.description }}</p>
+                        <div class="neno-tag-row" style="margin-top:var(--sp-3);">
+                            <time class="neno-tag" datetime="{{ article.published }}">{{ article.published }}</time>
+                            <span class="neno-tag">{{ article.reading_time }} min read</span>
+                        </div>
+                    </div>
+                    <span class="neno-index-item__go" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="seo-crosslinks" style="margin-top:var(--sp-10);">
+            <h2>Explore the resource centre</h2>
+            <ul class="seo-inline-links">
+                <li><a href="{{ url_for('resources') }}">Guides and frameworks</a></li>
+                <li><a href="{{ url_for('faqs') }}">AI automation FAQs</a></li>
+                <li><a href="{{ url_for('case_studies') }}">Reference implementations</a></li>
+                <li><a href="{{ url_for('services') }}">All services</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

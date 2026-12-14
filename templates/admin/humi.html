@@ -1,0 +1,125 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Humi - HUMISENSE Admin{% endblock %}
+
+{% block page_title %}Humi{% endblock %}
+{% block page_subtitle %}AI Business Concierge &mdash; conversations, enquiries and consumption{% endblock %}
+
+{% block header_actions %}
+<a href="{{ url_for('admin_humi_leads') }}" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+    <i class="fas fa-inbox mr-2"></i>Enquiries
+</a>
+<a href="{{ url_for('admin_humi_bookings') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+    <i class="fas fa-calendar-check mr-2"></i>Bookings
+</a>
+<a href="{{ url_for('admin_humi_briefs') }}" class="bg-gray-700 hover:bg-gray-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+    <i class="fas fa-file-lines mr-2"></i>Briefs
+</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+        <p class="text-sm text-gray-500">Conversations</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">{{ stats.conversations_total }}</p>
+        <p class="text-xs text-gray-400 mt-1">{{ stats.conversations_week }} in the last 7 days</p>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+        <p class="text-sm text-gray-500">Enquiries</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">{{ stats.leads_total }}</p>
+        <p class="text-xs text-gray-400 mt-1">{{ stats.leads_new }} awaiting review</p>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+        <p class="text-sm text-gray-500">Solution briefs</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">{{ stats.briefs_total }}</p>
+        <p class="text-xs text-gray-400 mt-1">generated on request</p>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+        <p class="text-sm text-gray-500">Model calls</p>
+        <p class="text-2xl font-bold text-gray-900 mt-1">{{ stats.llm_calls }}</p>
+        <p class="text-xs text-gray-400 mt-1">{{ stats.failed_calls }} failed &middot; {{ stats.avg_latency }}ms avg</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 mb-6">
+    <h3 class="text-sm font-semibold text-gray-700 mb-3">Token consumption</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+            <p class="text-xs uppercase tracking-wide text-gray-400">Input tokens</p>
+            <p class="text-xl font-semibold text-gray-900">{{ '{:,}'.format(stats.prompt_tokens) }}</p>
+        </div>
+        <div>
+            <p class="text-xs uppercase tracking-wide text-gray-400">Output tokens</p>
+            <p class="text-xl font-semibold text-gray-900">{{ '{:,}'.format(stats.completion_tokens) }}</p>
+        </div>
+        <div>
+            <p class="text-xs uppercase tracking-wide text-gray-400">Total</p>
+            <p class="text-xl font-semibold text-gray-900">{{ '{:,}'.format(stats.prompt_tokens + stats.completion_tokens) }}</p>
+        </div>
+    </div>
+    <p class="text-xs text-gray-400 mt-3">
+        Counts come from the provider's own usage report. A normal turn sends the
+        summary, the last few messages and two knowledge passages &mdash; never the full transcript.
+    </p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-gray-700">Recent conversations</h3>
+        </div>
+        <div class="divide-y divide-gray-100">
+            {% for conv in recent_conversations %}
+            <a href="{{ url_for('admin_humi_conversation', conversation_id=conv.id) }}"
+               class="block px-5 py-3 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">
+                        #{{ conv.id }}
+                        <span class="text-gray-400 font-normal">
+                            &middot; {{ conv.message_count or 0 }} messages
+                        </span>
+                    </span>
+                    <span class="text-xs text-gray-400">
+                        {{ conv.updated_at.strftime('%d %b %H:%M') if conv.updated_at else '' }}
+                    </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5 font-mono truncate">{{ conv.session_id[:20] }}&hellip;</p>
+            </a>
+            {% else %}
+            <p class="px-5 py-6 text-sm text-gray-400">No conversations yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-gray-700">Recent enquiries</h3>
+            <a href="{{ url_for('admin_humi_leads') }}" class="text-xs text-indigo-600 hover:underline">View all</a>
+        </div>
+        <div class="divide-y divide-gray-100">
+            {% for lead in recent_leads %}
+            <a href="{{ url_for('admin_humi_conversation', conversation_id=lead.conversation_id) }}"
+               class="block px-5 py-3 hover:bg-gray-50 transition-colors">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-medium text-gray-900">{{ lead.name }}</span>
+                    <span class="text-xs px-2 py-0.5 rounded-full
+                        {% if lead.status == 'new' %}bg-amber-100 text-amber-800
+                        {% elif lead.status == 'contacted' %}bg-blue-100 text-blue-800
+                        {% elif lead.status == 'qualified' %}bg-green-100 text-green-800
+                        {% else %}bg-gray-100 text-gray-600{% endif %}">
+                        {{ lead.status }}
+                    </span>
+                </div>
+                <p class="text-xs text-gray-500 mt-0.5">
+                    {{ lead.email }}{% if lead.company %} &middot; {{ lead.company }}{% endif %}
+                </p>
+            </a>
+            {% else %}
+            <p class="px-5 py-6 text-sm text-gray-400">No enquiries yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{# ==========================================================================
+   home_hero — the signature first screen.
+
+   Type above, a working demonstration below. The right-hand sculpture and its
+   WebGL scene are gone; in their place is the Restaurant Growth Agent, an
+   interactive simulation of a system Humisense would actually build. The
+   demonstration is the argument, so it gets the width.
+
+   The hero sits on the warm cream field used elsewhere on the site. The
+   component carries its own stylesheet and script; neither is loaded on any
+   other page.
+   ========================================================================== #}
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero__inner">
+        <div class="hero__col">
+            <p class="hero__eyebrow">{{ eyebrow | default('AI automation &amp; intelligent systems') }}</p>
+
+            <h1 id="hero-heading" class="hero__title">
+                We build intelligent systems that <em>bring customers back.</em>
+            </h1>
+
+            <p class="hero__lead">
+                From conversational QR menus to AI-powered customer insights and
+                personalised retention, we build systems that help restaurants create
+                better customer experiences and stronger relationships.
+            </p>
+
+            <div class="hero__cta">
+                <a href="{{ url_for('services') }}" class="btn btn--primary btn--lg">
+                    Explore what we build
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a href="{{ url_for('contact') }}" class="btn btn--ghost btn--lg">Let's work together</a>
+            </div>
+        </div>
+
+        <div class="hero__demo">
+            {% include 'components/restaurant_growth_agent.html' %}
+        </div>
+    </div>
+</section>

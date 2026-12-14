@@ -1,0 +1,189 @@
+{# =========================================================================
+   Agentic workflow mesh — the hero's visual demonstration.
+
+   Topology follows the reference site's measured layout: input on the left,
+   three middle nodes stacked at 27 / 114 / 201, output on the right, joined by
+   six cubic beziers. Unlike the reference, the nodes are driven by a real
+   sequencer so the six states are observable rather than decorative.
+
+   Everything here is an illustration. Nothing is connected to a backend and
+   no part of it represents a live customer workflow.
+   ========================================================================= #}
+<section class="xp-mesh-section" aria-labelledby="xp-mesh-heading">
+    <div class="xp-mesh__inner">
+        <header class="xp-mesh__head">
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Agentic workflow
+            </p>
+            <h2 id="xp-mesh-heading" class="xp-mesh__title">
+                A request arrives. The system works out what to do.
+            </h2>
+            <p class="xp-mesh__lede">
+                Every Humisense build decomposes incoming work, routes it to the
+                right agent, checks the result and records what happened. This is
+                what that loop looks like in motion.
+            </p>
+        </header>
+
+        <div class="xp-mesh__stage">
+            <div class="xp-mesh" data-mesh aria-label="Animated illustration of an agentic workflow">
+                <div class="xp-mesh__bar">
+                    <span class="xp-mesh__dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span class="xp-mesh__bartitle">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                            <path d="M10 6.5h4a3.5 3.5 0 0 1 3.5 3.5v4"/>
+                        </svg>
+                        workflow.run
+                    </span>
+                    <span class="xp-mesh__status" data-mesh-status>
+                        <span class="xp-mesh__statusdot" aria-hidden="true"></span>
+                        <span data-mesh-status-text>Idle</span>
+                    </span>
+                </div>
+
+                <div class="xp-mesh__body">
+                    {# Desktop / tablet mesh #}
+                    <div class="xp-mesh__canvas">
+                        <svg class="xp-mesh__wires" viewBox="0 0 602 285" aria-hidden="true" preserveAspectRatio="none">
+                            <path class="xp-wire" data-wire="in-a"  d="M200 180 C240 180 240 70 280 70"/>
+                            <path class="xp-wire" data-wire="in-s"  d="M200 180 L280 180"/>
+                            <path class="xp-wire" data-wire="in-b"  d="M200 180 C240 180 240 290 280 290"/>
+                            <path class="xp-wire" data-wire="out-a" d="M440 70  C480 70  480 180 520 180"/>
+                            <path class="xp-wire" data-wire="out-s" d="M440 180 L520 180"/>
+                            <path class="xp-wire" data-wire="out-b" d="M440 290 C480 290 480 180 520 180"/>
+                            <path class="xp-packet" data-packet="in-a"  d="M200 180 C240 180 240 70 280 70"/>
+                            <path class="xp-packet" data-packet="in-s"  d="M200 180 L280 180"/>
+                            <path class="xp-packet" data-packet="in-b"  d="M200 180 C240 180 240 290 280 290"/>
+                            <path class="xp-packet" data-packet="out-a" d="M440 70  C480 70  480 180 520 180"/>
+                            <path class="xp-packet" data-packet="out-s" d="M440 180 L520 180"/>
+                            <path class="xp-packet" data-packet="out-b" d="M440 290 C480 290 480 180 520 180"/>
+                        </svg>
+
+                        <div class="xp-node xp-node--input" data-node="input" style="--nx:0%;--ny:40%">
+                            <span class="xp-node__icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg>
+                            </span>
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Input</span>
+                                <span class="xp-node__title">Business request</span>
+                                <span class="xp-node__detail">Email · document · API</span>
+                            </span>
+                        </div>
+
+                        <div class="xp-node xp-node--agent" data-node="agentA" style="--nx:36.8%;--ny:9.5%">
+                            <span class="xp-node__icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            </span>
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Agent A</span>
+                                <span class="xp-node__title">Research</span>
+                                <span class="xp-node__detail">Retrieval and context</span>
+                            </span>
+                        </div>
+
+                        <div class="xp-node xp-node--supervisor" data-node="supervisor" style="--nx:36.8%;--ny:40%">
+                            <span class="xp-node__icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg>
+                            </span>
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Supervisor</span>
+                                <span class="xp-node__title">Orchestration</span>
+                                <span class="xp-node__detail">Tools and validation</span>
+                            </span>
+                        </div>
+
+                        <div class="xp-node xp-node--agent" data-node="agentB" style="--nx:36.8%;--ny:70.5%">
+                            <span class="xp-node__icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg>
+                            </span>
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Agent B</span>
+                                <span class="xp-node__title">Processing</span>
+                                <span class="xp-node__detail">Reasoning and output</span>
+                            </span>
+                        </div>
+
+                        <div class="xp-node xp-node--output" data-node="output" style="--nx:73.6%;--ny:40%">
+                            <span class="xp-node__icon" aria-hidden="true">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 13 4 4L19 7"/></svg>
+                            </span>
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Output</span>
+                                <span class="xp-node__title">Validated result</span>
+                                <span class="xp-node__detail">CRM · ERP · record</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    {# Mobile: the same five steps as a vertical rail #}
+                    <ol class="xp-mesh__rail">
+                        <li class="xp-node xp-node--input" data-node="input">
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Input</span>
+                                <span class="xp-node__title">Business request</span>
+                                <span class="xp-node__detail">Email · document · API</span>
+                            </span>
+                        </li>
+                        <li class="xp-node xp-node--agent" data-node="agentA">
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Agent A</span>
+                                <span class="xp-node__title">Research</span>
+                                <span class="xp-node__detail">Retrieval and context</span>
+                            </span>
+                        </li>
+                        <li class="xp-node xp-node--supervisor" data-node="supervisor">
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Supervisor</span>
+                                <span class="xp-node__title">Orchestration</span>
+                                <span class="xp-node__detail">Tools and validation</span>
+                            </span>
+                        </li>
+                        <li class="xp-node xp-node--agent" data-node="agentB">
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Agent B</span>
+                                <span class="xp-node__title">Processing</span>
+                                <span class="xp-node__detail">Reasoning and output</span>
+                            </span>
+                        </li>
+                        <li class="xp-node xp-node--output" data-node="output">
+                            <span class="xp-node__text">
+                                <span class="xp-node__kicker">Output</span>
+                                <span class="xp-node__title">Validated result</span>
+                                <span class="xp-node__detail">CRM · ERP · record</span>
+                            </span>
+                        </li>
+                    </ol>
+
+                    <div class="xp-mesh__console">
+                    <div class="xp-console__head">
+                        <span class="xp-console__label">Execution console</span>
+                        <span class="xp-console__hint">Illustrative simulation</span>
+                    </div>
+                    <div class="xp-console__log" data-mesh-log role="log" aria-label="Workflow execution log"></div>
+                    <div class="xp-console__foot">
+                        <button type="button" class="xp-btn xp-btn--ghost" data-mesh-toggle aria-pressed="false">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-mesh-toggle-icon><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                            <span data-mesh-toggle-label>Pause</span>
+                        </button>
+                        <button type="button" class="xp-btn xp-btn--ghost" data-mesh-replay>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                            Replay
+                        </button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="xp-mesh__note">
+            Illustrative simulation. No live customer data is processed and
+            nothing here is connected to a production system.
+        </p>
+    </div>
+</section>

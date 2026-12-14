@@ -1,0 +1,308 @@
+{# ==========================================================================
+   intelligence_demos — interactive demonstrations of the five capabilities
+   Humisense leads with, plus the technology ecosystem and the before/after
+   comparison.
+
+   Every demonstration is a scripted illustration with invented sample data.
+   Each card carries a visible "Simulation" tag and the section closes with a
+   note saying so. None of this represents a live integration, and the copy
+   never claims otherwise.
+   ========================================================================== #}
+
+<section class="section env env--cream env--textured" id="demonstrations" aria-labelledby="demonstrations-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">What the work looks like</p>
+            <h2 id="demonstrations-heading">
+                Five things we automate,<br>
+                <span class="muted">step by step.</span>
+            </h2>
+            <p class="lede">
+                Each of these runs the same seven-stage lifecycle. What changes is the
+                artefact at the end — a quotation, a structured record, a qualified lead,
+                an executed task.
+            </p>
+        </div>
+
+        <div class="demos viz" data-reveal>
+
+            {# 1. RFQ & quotation #}
+            <article class="demo" data-demo>
+                <div class="demo__head">
+                    <h3 class="demo__title"><a href="{{ url_for('rfq_automation') }}">RFQ &amp; quotation automation</a></h3>
+                    <span class="demo__tag">Simulation</span>
+                </div>
+                <ol class="demo__steps">
+                    <li class="demo__step" data-demo-step data-label="Inbound email received">Inbound RFQ email arrives</li>
+                    <li class="demo__step" data-demo-step data-label="Drawings and specs extracted">Drawing and specification extraction</li>
+                    <li class="demo__step" data-demo-step data-label="Products matched to catalogue">Product and specification matching</li>
+                    <li class="demo__step" data-demo-step data-label="Pricing and lead time resolved">Pricing and lead time resolved</li>
+                    <li class="demo__step" data-demo-step data-label="Quotation drafted for review">Quotation drafted</li>
+                    <li class="demo__step" data-demo-step data-label="Quotation delivered and logged">Delivered and logged</li>
+                </ol>
+                <div class="demo__record" data-demo-record aria-live="off">Inbound email received</div>
+                <div class="demo__controls">
+                    <button type="button" class="demo__btn" data-demo-next>Step</button>
+                    <button type="button" class="demo__btn" data-demo-reset>Restart</button>
+                </div>
+            </article>
+
+            {# 2. Document processing #}
+            <article class="demo" data-demo>
+                <div class="demo__head">
+                    <h3 class="demo__title"><a href="{{ url_for('document_automation') }}">Intelligent document processing</a></h3>
+                    <span class="demo__tag">Simulation</span>
+                </div>
+                <ol class="demo__steps">
+                    <li class="demo__step" data-demo-step data-label="PDF and Excel batch received">Document uploaded or batch received</li>
+                    <li class="demo__step" data-demo-step data-label="Fields located and read">Fields located and read</li>
+                    <li class="demo__step" data-demo-step data-label="Structured record built">Structured record built</li>
+                    <li class="demo__step" data-demo-step data-label="Values checked against rules">Validation against rules</li>
+                    <li class="demo__step" data-demo-step data-label="Record written to the system of record">Written to the system of record</li>
+                </ol>
+                <div class="demo__record" data-demo-record aria-live="off">PDF and Excel batch received</div>
+                <div class="demo__controls">
+                    <button type="button" class="demo__btn" data-demo-next>Step</button>
+                    <button type="button" class="demo__btn" data-demo-reset>Restart</button>
+                </div>
+            </article>
+
+            {# 3. Lead intelligence #}
+            <article class="demo" data-demo>
+                <div class="demo__head">
+                    <h3 class="demo__title"><a href="{{ url_for('lead_generation_automation') }}">AI lead intelligence</a></h3>
+                    <span class="demo__tag">Simulation</span>
+                </div>
+                <ol class="demo__steps">
+                    <li class="demo__step" data-demo-step data-label="Target company list defined">Target company discovery</li>
+                    <li class="demo__step" data-demo-step data-label="Public sources researched">Public sources researched</li>
+                    <li class="demo__step" data-demo-step data-label="Company profile assembled">Company profile assembled</li>
+                    <li class="demo__step" data-demo-step data-label="Fit scored against criteria">Qualified against criteria</li>
+                    <li class="demo__step" data-demo-step data-label="Outreach brief prepared for a person">Personalised outreach prepared</li>
+                </ol>
+                <div class="demo__record" data-demo-record aria-live="off">Target company list defined</div>
+                <div class="demo__controls">
+                    <button type="button" class="demo__btn" data-demo-next>Step</button>
+                    <button type="button" class="demo__btn" data-demo-reset>Restart</button>
+                </div>
+            </article>
+
+            {# 4. Custom agents #}
+            <article class="demo" data-demo>
+                <div class="demo__head">
+                    <h3 class="demo__title"><a href="{{ url_for('ai_agents') }}">Custom AI agents</a></h3>
+                    <span class="demo__tag">Simulation</span>
+                </div>
+                <ol class="demo__steps">
+                    <li class="demo__step" data-demo-step data-label="Request received">Request received</li>
+                    <li class="demo__step" data-demo-step data-label="Plan drafted and checked">Agent plans the approach</li>
+                    <li class="demo__step" data-demo-step data-label="Tools called in sequence">Tools called in sequence</li>
+                    <li class="demo__step" data-demo-step data-label="Data retrieved and assembled">Data retrieved</li>
+                    <li class="demo__step" data-demo-step data-label="Result produced for review">Result produced</li>
+                </ol>
+                <div class="demo__record" data-demo-record aria-live="off">Request received</div>
+                <div class="demo__controls">
+                    <button type="button" class="demo__btn" data-demo-next>Step</button>
+                    <button type="button" class="demo__btn" data-demo-reset>Restart</button>
+                </div>
+            </article>
+
+            {# 5. Business process automation #}
+            <article class="demo" data-demo>
+                <div class="demo__head">
+                    <h3 class="demo__title"><a href="{{ url_for('business_process_automation') }}">Business process automation</a></h3>
+                    <span class="demo__tag">Simulation</span>
+                </div>
+                <ol class="demo__steps">
+                    <li class="demo__step" data-demo-step data-label="Trigger fires">Trigger fires</li>
+                    <li class="demo__step" data-demo-step data-label="Workflow branches evaluated">Workflow executes</li>
+                    <li class="demo__step" data-demo-step data-label="Condition evaluated">Condition evaluated</li>
+                    <li class="demo__step" data-demo-step data-label="Actions taken across systems">Actions taken</li>
+                    <li class="demo__step" data-demo-step data-label="Run completed and recorded">Completed and recorded</li>
+                </ol>
+                <div class="demo__record" data-demo-record aria-live="off">Trigger fires</div>
+                <div class="demo__controls">
+                    <button type="button" class="demo__btn" data-demo-next>Step</button>
+                    <button type="button" class="demo__btn" data-demo-reset>Restart</button>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="viz__note" style="max-width:62ch;">
+            These are scripted demonstrations with invented sample data, built to explain the
+            shape of each process. They are not connected to a live system and no real
+            customer data is shown.
+        </p>
+    </div>
+</section>
+
+
+{# ==========================================================================
+   TECHNOLOGY ECOSYSTEM
+   ========================================================================== #}
+
+<section class="section env env--charcoal" id="ecosystem" aria-labelledby="ecosystem-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Where it plugs in</p>
+            <h2 id="ecosystem-heading">
+                Your systems already hold the answers.<br>
+                <span class="muted">They just don't talk to each other.</span>
+            </h2>
+            <p class="lede">
+                Humisense sits between the tools you already run — not in place of them.
+                Records move in both directions, so the ERP stays the source of truth and
+                the agents do the reading and writing.
+            </p>
+        </div>
+
+        <div class="viz eco" data-ecosystem data-reveal>
+            <svg class="eco__svg" viewBox="0 0 900 460" role="img"
+                 aria-labelledby="eco-title eco-desc">
+                <title id="eco-title">Humisense agents connected to business systems</title>
+                <desc id="eco-desc">
+                    Eight business systems — ERP, CRM, email, website, APIs, databases,
+                    documents and internal applications — connected to a central Humisense
+                    agent layer. Records travel in both directions along each connection.
+                </desc>
+
+                {# Hub #}
+                <circle class="eco__hub" cx="450" cy="230" r="46" opacity="0.14"/>
+                <circle class="eco__hub" cx="450" cy="230" r="30" opacity="0.28"/>
+                <circle class="eco__hub" cx="450" cy="230" r="15"/>
+                <text class="eco__hub-label" x="450" y="196" text-anchor="middle">HUMISENSE</text>
+                <text class="eco__node-label" x="450" y="278" text-anchor="middle">agent layer</text>
+
+                {# Links — authored curves so they avoid crossing at the hub #}
+                <g>
+                    <g class="eco__link" data-eco-link data-eco-color="#e8b23a">
+                        <path class="eco__path" d="M120 92 C250 120 340 175 420 214" stroke="#e8b23a"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#e8722e">
+                        <path class="eco__path" d="M330 68 C370 120 410 170 438 200" stroke="#e8722e"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#d63a7e">
+                        <path class="eco__path" d="M570 68 C530 120 490 170 462 200" stroke="#d63a7e"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#7b4dff">
+                        <path class="eco__path" d="M780 92 C650 120 560 175 480 214" stroke="#7b4dff"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#12b5c9">
+                        <path class="eco__path" d="M120 368 C250 340 340 285 420 246" stroke="#12b5c9"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#2f5cff">
+                        <path class="eco__path" d="M330 392 C370 340 410 290 438 260" stroke="#2f5cff"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#e8b23a">
+                        <path class="eco__path" d="M570 392 C530 340 490 290 462 260" stroke="#e8b23a"/>
+                    </g>
+                    <g class="eco__link" data-eco-link data-eco-color="#d63a7e">
+                        <path class="eco__path" d="M780 368 C650 340 560 285 480 246" stroke="#d63a7e"/>
+                    </g>
+                </g>
+
+                {# System nodes #}
+                <g>
+                    <rect class="eco__node-box" x="42" y="66" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="102" y="88" text-anchor="middle">ERP</text>
+
+                    <rect class="eco__node-box" x="278" y="42" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="338" y="64" text-anchor="middle">CRM</text>
+
+                    <rect class="eco__node-box" x="512" y="42" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="572" y="64" text-anchor="middle">Email</text>
+
+                    <rect class="eco__node-box" x="718" y="66" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="778" y="88" text-anchor="middle">Website</text>
+
+                    <rect class="eco__node-box" x="42" y="342" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="102" y="364" text-anchor="middle">APIs</text>
+
+                    <rect class="eco__node-box" x="278" y="366" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="338" y="388" text-anchor="middle">Databases</text>
+
+                    <rect class="eco__node-box" x="512" y="366" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="572" y="388" text-anchor="middle">Documents</text>
+
+                    <rect class="eco__node-box" x="718" y="342" width="120" height="34" rx="6"/>
+                    <text class="eco__node-label" x="778" y="364" text-anchor="middle">Internal apps</text>
+                </g>
+            </svg>
+
+            {# Same information as a list, for narrow screens and for anyone
+               reading with the SVG hidden. #}
+            <ul class="eco__list">
+                <li>ERP — orders, stock and pricing</li>
+                <li>CRM — accounts, contacts and pipeline</li>
+                <li>Email — inbound requests and outbound replies</li>
+                <li>Website — forms, enquiries and content</li>
+                <li>APIs — third-party services and marketplaces</li>
+                <li>Databases — operational and reporting data</li>
+                <li>Documents — PDFs, spreadsheets and drawings</li>
+                <li>Internal apps — line-of-business tools</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+
+{# ==========================================================================
+   BEFORE / AFTER
+   ========================================================================== #}
+
+<section class="section env env--paper" id="transformation" aria-labelledby="transformation-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">The change</p>
+            <h2 id="transformation-heading">
+                The same operation,<br>
+                <span class="muted">without the queue.</span>
+            </h2>
+            <p class="lede">
+                Most of the delay in a business is not the work itself. It is the waiting
+                between the steps, and the re-typing when a record moves from one system to
+                the next.
+            </p>
+        </div>
+
+        <div class="transform viz" data-transform data-transform-state="before" data-reveal>
+            <div class="transform__switch">
+                <button type="button" class="transform__toggle" data-transform-toggle
+                        aria-pressed="false">
+                    Show AI-powered operations
+                </button>
+            </div>
+
+            <div class="transform__panes">
+                <div class="transform__pane" data-transform-before>
+                    <span class="transform__kicker">Traditional operations</span>
+                    <ul class="transform__list">
+                        <li>Data keyed in by hand from emails and PDFs</li>
+                        <li>The same request answered by several people, differently</li>
+                        <li>Spreadsheets passed around until someone owns it</li>
+                        <li>Research done per enquiry, from scratch</li>
+                        <li>Systems that each hold a different version of the truth</li>
+                    </ul>
+                </div>
+
+                <div class="transform__pane" data-transform-after>
+                    <span class="transform__kicker">AI-powered operations</span>
+                    <ul class="transform__list">
+                        <li>Documents read and structured automatically</li>
+                        <li>One workflow answers every request the same way</li>
+                        <li>Records written straight into the system of record</li>
+                        <li>Context retrieved in seconds, with its source attached</li>
+                        <li>One connected view, with an audit trail</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="viz__note">
+                A description of the operating difference, not a measured outcome. What a
+                given process saves depends on its volume, its exceptions and how much of it
+                is already documented.
+            </p>
+        </div>
+    </div>
+</section>

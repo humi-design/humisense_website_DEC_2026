@@ -1,0 +1,61 @@
+{# =========================================================================
+   Industry explorer — six sectors, each with a distinct workflow story.
+
+   Content differs per industry on purpose: the brief requires no repeated
+   text across sectors, so each has its own challenge, workflow and systems.
+   ========================================================================= #}
+<section class="section xp-industries" id="industries-explorer" aria-labelledby="industries-heading">
+    <div class="shell">
+        <header class="section-head xp-industries__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Industry solutions
+            </p>
+            <h2 id="industries-heading">The same engineering, applied to different floors.</h2>
+            <p class="lede muted">
+                A factory floor and a distribution desk do not share a workflow, so
+                they do not share an implementation. Select an industry to see the
+                specific shape of the work.
+            </p>
+        </header>
+
+        <div class="xp-industries__chips" role="tablist" aria-label="Industries">
+            {% set inds = [
+                ('manufacturing', 'Manufacturing'),
+                ('distribution', 'Industrial distribution'),
+                ('wholesale', 'Wholesale and B2B'),
+                ('services', 'Professional services'),
+                ('sme', 'Small and medium business'),
+                ('enterprise', 'Enterprise operations')
+            ] %}
+            {% for id, label in inds %}
+            <button type="button" class="xp-industries__chip{% if loop.first %} is-active{% endif %}"
+                    role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+                    aria-controls="ind-panel" data-ind="{{ id }}">{{ label }}</button>
+            {% endfor %}
+        </div>
+
+        <div class="xp-industries__panel" id="ind-panel" role="tabpanel" aria-live="polite" data-industries>
+            <div class="xp-industries__main">
+                <span class="xp-showcase__label">Typical challenge</span>
+                <p class="xp-industries__challenge" data-ind-challenge>—</p>
+
+                <span class="xp-showcase__label">What we automate</span>
+                <ul class="xp-industries__apps" data-ind-apps></ul>
+
+                <span class="xp-showcase__label">Resulting workflow</span>
+                <ol class="xp-industries__flow" data-ind-flow></ol>
+            </div>
+            <aside class="xp-industries__side">
+                <span class="xp-showcase__label">Systems typically involved</span>
+                <ul class="xp-showcase__chips xp-showcase__chips--alt" data-ind-systems></ul>
+                <span class="xp-showcase__label" style="margin-top:1rem">What changes</span>
+                <p class="xp-industries__outcome" data-ind-outcome>—</p>
+                <a class="btn btn--ghost xp-industries__cta" data-ind-link href="/industries/manufacturing">
+                    Industry detail
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </aside>
+        </div>
+    </div>
+</section>

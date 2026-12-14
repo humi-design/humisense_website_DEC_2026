@@ -1,0 +1,305 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<!-- Page Header / Hero Section -->
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='course',
+    eyebrow=course.level ~ ' · ' ~ course.duration ~ ' · ' ~ course.modules ~ ' modules',
+    title=course.name,
+    lead=course.description,
+    primary_text='Enrol now', primary_url='#enroll',
+    secondary_text='All courses', secondary_url=url_for('courses'),
+    breadcrumbs=[{'label': 'Academy', 'url': url_for('courses')}, {'label': course.name}],
+    items=[
+        {'text': 'Foundations and setup'},
+        {'text': 'Core techniques'},
+        {'text': 'Building the workflow'},
+        {'text': 'Testing and evaluation'},
+        {'text': 'Deploying and operating'},
+    ],
+    meta=[
+        {'label': 'Level', 'value': course.level},
+        {'label': 'Duration', 'value': course.duration},
+        {'label': 'Format', 'value': course.modules ~ ' modules'},
+    ]
+) }}
+
+<!-- Learning Outcomes -->
+<section class="neno-section">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Learning outcomes</p>
+            <h2 class="neno-title">What You'll Learn</h2>
+            <p class="neno-lead">By the end of this course, you'll be able to:</p>
+        </div>
+
+        <ul class="neno-spec">
+            {% for outcome in course.outcomes %}
+            <li class="neno-spec__row">
+                <span class="neno-spec__idx">{{ '%02d' % loop.index }}</span>
+                <p class="neno-spec__text">{{ outcome }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<!-- Curriculum -->
+<section class="section bg-secondary">
+    <div class="section-container">
+        <div class="section-header" data-animate>
+            <span class="section-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                </svg>
+                Curriculum
+            </span>
+            <h2 class="section-title">Course Modules</h2>
+            <p class="section-subtitle">A comprehensive curriculum designed for practical application.</p>
+        </div>
+        
+        <div class="max-w-4xl mx-auto" data-pg-accordion>
+            {# Fourteen modules fully expanded is a wall of text. One line per
+               module, first one open, with a meter showing how much is open. #}
+            <div class="pg-meter" style="margin-bottom:0.9rem;">
+                <span data-pg-meter-text aria-live="polite"></span>
+                <span class="pg-meter__track"><span class="pg-meter__fill" data-pg-meter-fill></span></span>
+            </div>
+
+            <ul class="pg-accordion">
+                {% for module in course.curriculum %}
+                <li class="pg-acc-item" data-pg-acc data-open="{{ 'true' if loop.first else 'false' }}">
+                    <button type="button" class="pg-acc-btn" data-pg-acc-btn
+                            aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                        <span class="pg-acc-num">{{ '%02d' % module.module }}</span>
+                        <span class="pg-acc-title">{{ module.title }}</span>
+                        <svg class="pg-acc-chev" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                    <div class="pg-acc-panel" data-pg-acc-panel {% if not loop.first %}hidden{% endif %}>
+                        <ul>
+                            {% for topic in module.topics %}<li>{{ topic }}</li>{% endfor %}
+                        </ul>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Enrollment Form -->
+<section id="enroll" class="section">
+    <div class="section-container">
+        <div class="max-w-2xl mx-auto">
+            <div class="card p-2xl" data-animate>
+                <div class="text-center mb-2xl">
+                    <h2 class="text-3xl font-bold mb-md">Enroll in {{ course.name }}</h2>
+                    <p class="text-secondary">Fill out the form below and we will reply by email.</p>
+                </div>
+                
+                <form id="enrollment-form" class="space-y-lg">
+                    <input type="hidden" name="course_id" value="{{ course.id }}">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="enroll-name">Full Name *</label>
+                            <input type="text" id="enroll-name" name="name" class="form-input" required autocomplete="name">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="enroll-email">Email *</label>
+                            <input type="email" id="enroll-email" name="email" class="form-input" required autocomplete="email">
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="enroll-phone">Phone</label>
+                            <input type="tel" id="enroll-phone" name="phone" class="form-input" autocomplete="tel">
+                        </div>
+                        <div class="form-group mb-0">
+                            <label class="form-label" for="enroll-company">Company/Organization</label>
+                            <input type="text" id="enroll-company" name="company" class="form-input" autocomplete="organization">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="enroll-level">Experience Level *</label>
+                        <select id="enroll-level" name="experience_level" class="form-select" required>
+                            <option value="">Select your level</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group mb-0">
+                        <label class="form-label" for="enroll-goals">Learning Goals</label>
+                        <textarea id="enroll-goals" name="goals" rows="3" class="form-textarea" placeholder="What do you hope to achieve from this course?"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg w-full justify-center">
+                        Submit Enrollment
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Related Links -->
+<section class="neno-section env env--paper">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Explore more</p>
+            <h2 class="neno-title">Explore More</h2>
+        </div>
+
+        <div class="neno-index-list">
+            <a class="neno-index-item" href="{{ url_for('courses') }}">
+                <span class="neno-index-item__num">01</span>
+                <div class="neno-index-item__body">
+                    <h3 class="neno-index-item__title">View All Courses</h3>
+                    <p class="neno-index-item__text">Browse our complete course catalog.</p>
+                </div>
+                <span class="neno-index-item__go" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+            <a class="neno-index-item" href="{{ url_for('contact') }}">
+                <span class="neno-index-item__num">02</span>
+                <div class="neno-index-item__body">
+                    <h3 class="neno-index-item__title">Corporate Training</h3>
+                    <p class="neno-index-item__text">Custom training programs for your team.</p>
+                </div>
+                <span class="neno-index-item__go" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+            <a class="neno-index-item" href="{{ url_for('research') }}">
+                <span class="neno-index-item__num">03</span>
+                <div class="neno-index-item__body">
+                    <h3 class="neno-index-item__title">Research Papers</h3>
+                    <p class="neno-index-item__text">Access our latest AI research publications.</p>
+                </div>
+                <span class="neno-index-item__go" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='vendor/sweetalert2.min.js') }}" defer></script>
+<script>
+document.getElementById('enrollment-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    try {
+        const response = await fetch('{{ url_for("enroll_course") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            Swal.fire({
+                title: 'Success!',
+                text: result.message,
+                icon: 'success',
+                confirmButtonColor: '#4f46e5'
+            });
+            e.target.reset();
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: result.message,
+                icon: 'error',
+                confirmButtonColor: '#4f46e5'
+            });
+        }
+    } catch (error) {
+        Swal.fire({
+            title: 'Error',
+            text: 'Something went wrong. Please try again.',
+            icon: 'error',
+            confirmButtonColor: '#4f46e5'
+        });
+    }
+});
+
+// Enrollment Form Handler
+document.getElementById('enrollment-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    
+    // Show loading state
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Submitting...';
+    
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    
+    try {
+        const response = await fetch('{{ url_for("enroll_course") }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken,
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (result.success) {
+            Swal.fire({
+                title: 'Success!',
+                text: result.message,
+                icon: 'success',
+                confirmButtonColor: '#4f46e5'
+            }).then(() => {
+                form.reset();
+            });
+        } else {
+            Swal.fire({
+                title: 'Error',
+                text: result.message,
+                icon: 'error',
+                confirmButtonColor: '#4f46e5'
+            });
+        }
+    } catch (error) {
+        Swal.fire({
+            title: 'Error',
+            text: 'Something went wrong. Please try again.',
+            icon: 'error',
+            confirmButtonColor: '#4f46e5'
+        });
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+    }
+});
+</script>
+{% endblock %}

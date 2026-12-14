@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='data',
+    eyebrow='Research',
+    title='Applied research, ~not press releases.~',
+    lead='We publish what we build and measure: extraction accuracy, workflow reliability and the failure modes that matter in production.',
+    primary_text='Read the work', primary_url='#research-list',
+    secondary_text='Talk to the team', secondary_url=url_for('contact')
+) }}
+
+<!-- Mission Section -->
+<section class="section env env--charcoal" id="research-list">
+    <div class="section-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4xl items-center">
+            <div data-animate>
+                <span class="hero-tagline">How we work</span>
+                <h2 class="text-4xl font-bold mt-md mb-lg">Open questions we are working through</h2>
+                <p class="text-lg text-secondary mb-lg">
+                    These are the problems our delivery work keeps running into. Writing them
+                    down forces us to state what we think is true, what we have measured, and
+                    what we have not resolved yet.
+                </p>
+                <p class="text-lg text-secondary mb-lg">
+                    Some are research notes; none is a published paper. Where a note has an
+                    artefact you can read, it is linked. Where it does not, we say so rather
+                    than implying otherwise.
+                </p>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">
+                    Talk through a problem
+                </a>
+            </div>
+            <div class="card p-2xl" data-animate data-delay="200">
+                <div class="space-y-md">
+                    <div class="flex items-baseline gap-md pb-md border-b border-subtle">
+                        <span class="text-3xl font-bold gradient-text">{{ research|length }}</span>
+                        <span class="text-sm text-secondary">open questions</span>
+                    </div>
+                    <p class="text-sm text-secondary">
+                        Each entry below is an active line of enquiry drawn from client
+                        delivery, not a claim of published output.
+                    </p>
+                    <p class="text-sm text-secondary">
+                        We have no conference publications to cite. If that changes, the
+                        citation will appear here with a link to the paper.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Research Areas -->
+<section class="section env env--paper">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Research areas</p>
+            <h2 class="neno-title">Our Focus Areas</h2>
+            <p class="neno-lead">Exploring the frontiers of AI across multiple disciplines.</p>
+        </div>
+        
+        <div class="neno-deliverables">
+            {% for area in research_areas %}
+            <div class="neno-deliverable" data-neno-reveal>
+                <span class="neno-deliverable__idx">{{ '%02d' % loop.index }}</span>
+                <h3 class="neno-deliverable__title">{{ area.name }}</h3>
+                <p class="neno-deliverable__text">{{ area.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Working notes -->
+<section class="section env env--deepblue">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Working notes</p>
+            <h2 class="neno-title">What we are currently investigating</h2>
+            <p class="neno-lead">Open questions from live delivery work. Status, not a publication record.</p>
+        </div>
+
+        {# Filter by research area. The areas are the ones the team actually
+           works in, so filtering answers "what have you looked at in this
+           space" rather than inventing categories. #}
+        {% set area_slugs = {
+            'Agentic systems': 'agentic',
+            'Task decomposition': 'decomp',
+            'Document understanding': 'docs',
+            'Evaluation': 'eval',
+            'Applied architecture': 'arch',
+            'Operational data': 'opsdata',
+            'Reliability': 'reliability'
+        } %}
+        <div data-pg-caps data-pg-accordion>
+            <div class="pg-filter-bar" role="group" aria-label="Filter research by area">
+                <button type="button" class="pg-btn is-active" data-pg-filter="all" aria-pressed="true">All areas</button>
+                {# Only offer areas that have a note behind them. A filter that
+                   returns nothing is worse than no filter. #}
+                {% set areas_with_notes = research | map(attribute='research_area') | list %}
+                {% for area in research_areas %}
+                {% if area.name in areas_with_notes %}
+                <button type="button" class="pg-btn"
+                        data-pg-filter="{{ area_slugs.get(area.name, area.id) }}"
+                        aria-pressed="false">{{ area.name }}</button>
+                {% endif %}
+                {% endfor %}
+                <span class="pg-filter-count" data-pg-count aria-live="polite"></span>
+            </div>
+
+        <ul class="pg-accordion">
+            {% for paper in research %}
+            <li class="pg-acc-item" data-pg-acc data-pg-tags="{{ area_slugs.get(paper.research_area, 'other') }}"
+                data-open="{{ 'true' if loop.first else 'false' }}">
+                <button type="button" class="pg-acc-btn" data-pg-acc-btn
+                        aria-expanded="{{ 'true' if loop.first else 'false' }}">
+                    <span class="pg-acc-num">{{ '%02d' % loop.index }}</span>
+                    <span>
+                        <span class="pg-acc-title">{{ paper.title }}</span>
+                        <span class="pg-prod-btn__meta" style="display:block;">
+                            {{ paper.research_area }}{% if paper.status %} · {{ paper.status }}{% endif %}
+                            {% if paper.year %} · {{ paper.year }}{% endif %}
+                        </span>
+                    </span>
+                    <svg class="pg-acc-chev" xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+                <div class="pg-acc-panel" data-pg-acc-panel {% if not loop.first %}hidden{% endif %}>
+                    <p style="margin:0 0 0.6rem;font-size:var(--t-sm);line-height:1.65;color:var(--env-ink-mute,var(--ink-mute));">
+                        {{ paper.abstract }}
+                    </p>
+                    <div class="pg-course-meta">
+                        {% for kw in paper.keywords %}
+                        <span class="pg-chip">{{ kw }}</span>
+                        {% endfor %}
+                    </div>
+                    {% if paper.pdf_url %}
+                    <a href="{{ paper.pdf_url }}" class="pg-btn" rel="noopener">Read the note</a>
+                    {% else %}
+                    <span class="pg-chip">Note in progress</span>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        </div>
+    </div>
+</section>
+<!-- How we run an enquiry -->
+<section class="section env env--cream">
+    <div class="section-container">
+        <div class="neno-head">
+            <p class="neno-eyebrow">Method</p>
+            <h2 class="neno-title">How an open question gets closed</h2>
+            <p class="neno-lead">The same loop runs on client delivery and on the notes above.</p>
+        </div>
+
+        <div class="neno-steps">
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">01</span>
+                <div>
+                    <p class="neno-step__kicker">Step one</p>
+                    <h3 class="neno-step__title">State the failure mode</h3>
+                    <p class="neno-step__text">Name what goes wrong in production — an extraction that silently returns the wrong unit, an agent that stalls mid-task. A question without a failure mode is not yet a question.</p>
+                </div>
+            </div>
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">02</span>
+                <div>
+                    <p class="neno-step__kicker">Step two</p>
+                    <h3 class="neno-step__title">Build the smallest test</h3>
+                    <p class="neno-step__text">A set of real documents or traces, a scoring rule, and a baseline. If we cannot measure the difference between two approaches, we do not claim one is better.</p>
+                </div>
+            </div>
+            <div class="neno-step" data-neno-reveal>
+                <span class="neno-step__idx">03</span>
+                <div>
+                    <p class="neno-step__kicker">Step three</p>
+                    <h3 class="neno-step__title">Publish the limits</h3>
+                    <p class="neno-step__text">Write up what the result does not cover. Most of the value is in the boundary: the input types, volumes and edge cases where the approach stops holding.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Collaborate -->
+<section class="section env env--paper">
+    <div class="section-container">
+        <div class="neno-cta__inner" data-animate>
+            <div>
+                <p class="neno-eyebrow">Collaboration</p>
+                <h2 class="neno-cta__title">Bring us a problem you have not solved</h2>
+                <p class="neno-cta__text">
+                    If you are working on document extraction, agent reliability or evaluation and
+                    want a second implementation to compare against, tell us what you have tried.
+                    We will say plainly whether we can help.
+                </p>
+            </div>
+            <div class="neno-cta__actions">
+                <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">Start a conversation</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section cta-section env env--raspberry">
+    <div class="cta-bg">
+        <div class="cta-gradient"></div>
+    </div>
+    <div class="cta-content" data-animate>
+        <h2 class="cta-title">
+            Prefer to <span class="gradient-text">see it working?</span>
+        </h2>
+        <p class="cta-subtitle">
+            The quickest way to judge any of this is against your own documents and workflows.
+        </p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('contact') }}" class="btn btn-primary btn-lg">
+                Talk to the team
+            </a>
+            <a href="{{ url_for('courses') }}" class="btn btn-secondary btn-lg">
+                Explore the Academy
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

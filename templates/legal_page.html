@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='slate',
+    eyebrow='Legal',
+    title=legal.title,
+    lead=legal.summary,
+    breadcrumbs=[{'label': legal.title}],
+    items=[]
+) }}
+
+<section class="section">
+    <div class="section-container">
+        <div class="seo-legal">
+            <p class="seo-updated">Last updated: {{ legal.updated }}</p>
+            {% for block in legal.blocks %}
+                {% if block[0] == 'h2' %}
+                    <h2>{{ block[1] }}</h2>
+                {% elif block[0] == 'p' %}
+                    <p>{{ block[1] }}</p>
+                {% elif block[0] == 'ul' %}
+                    <ul class="seo-list">
+                        {% for item in block[1] %}<li>{{ item }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            {% endfor %}
+            <p class="seo-updated">
+                Questions about this page can be sent to
+                <a href="mailto:{{ site_email }}">{{ site_email }}</a>.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

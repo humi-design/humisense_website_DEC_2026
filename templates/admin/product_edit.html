@@ -1,0 +1,172 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}{{ action }} Product - Admin Panel{% endblock %}
+{% block page_title %}{{ action }} Product{% endblock %}
+{% block page_subtitle %}{{ 'Edit' if product else 'Add a new' }} AI product{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl">
+    <form method="POST" class="space-y-6">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Basic Information</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Product ID (URL slug)</label>
+                    <input type="text" name="id" value="{{ product.id if product else '' }}" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="e.g., voice-api" {{ 'readonly' if product else '' }}>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                    <input type="text" name="name" value="{{ product.name if product else '' }}" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="Product name">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Tagline</label>
+                    <input type="text" name="tagline" value="{{ product.tagline if product else '' }}" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="Short catchy tagline">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <input type="text" name="category" value="{{ product.category if product else '' }}" required 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="e.g., APIs, Platforms, Analytics">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Icon</label>
+                    <input type="text" name="icon" value="{{ product.icon if product else 'box' }}" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="mic, message-circle, bot, bar-chart-2, book-open">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Color (Hex)</label>
+                    <input type="text" name="color" value="{{ product.color if product else '#6366F1' }}" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="#6366F1">
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                <textarea name="description" rows="4" required 
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Full product description">{{ product.description if product else '' }}</textarea>
+            </div>
+
+            <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Pricing</label>
+                <input type="text" name="pricing" value="{{ product.pricing if product else '' }}" 
+                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                       placeholder="e.g., Starting at $99/month">
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Features (One per line)</h3>
+            <textarea name="features" rows="6" 
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      placeholder="Real-time speech recognition&#10;Multi-language support&#10;Custom voice model training">{% if product %}{% for f in product.features %}{{ f }}
+{% endfor %}{% endif %}</textarea>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Benefits (One per line)</h3>
+            <textarea name="benefits" rows="5" 
+                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                      placeholder="Reduce development time by 70%&#10;Improve user engagement">{% if product %}{% for b in product.benefits %}{{ b }}
+{% endfor %}{% endif %}</textarea>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">Use Cases</h3>
+            <div id="use-cases-container">
+                {% if product and product.use_cases %}
+                {% for uc in product.use_cases %}
+                <div class="use-case-row flex gap-4 mb-3">
+                    <input type="text" name="use_case_title" value="{{ uc.title }}" placeholder="Title"
+                           class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <input type="text" name="use_case_desc" value="{{ uc.description }}" placeholder="Description"
+                           class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                    <button type="button" onclick="removeUseCase(this)" class="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="use-case-row flex gap-4 mb-3">
+                    <input type="text" name="use_case_title" placeholder="Title" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg">
+                    <input type="text" name="use_case_desc" placeholder="Description" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg">
+                    <button type="button" onclick="removeUseCase(this)" class="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+            <button type="button" onclick="addUseCase()" class="mt-3 text-indigo-600 hover:text-indigo-800 text-sm">
+                <i class="fas fa-plus mr-1"></i> Add Use Case
+            </button>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4">API Example</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Endpoint</label>
+                    <input type="text" name="api_endpoint" value="{{ product.api_example.endpoint if product and product.api_example else '' }}" 
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                           placeholder="/api/v1/voice/transcribe">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Method</label>
+                    <select name="api_method" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                        <option value="POST" {% if product and product.api_example and product.api_example.method == 'POST' %}selected{% endif %}>POST</option>
+                        <option value="GET" {% if product and product.api_example and product.api_example.method == 'GET' %}selected{% endif %}>GET</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Example Code</label>
+                <textarea name="api_code" rows="6" 
+                          class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 font-mono text-sm"
+                          placeholder="import requests...">{{ product.api_example.code if product and product.api_example else '' }}</textarea>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition">
+                <i class="fas fa-save mr-2"></i> {{ action }} Product
+            </button>
+            <a href="{{ url_for('admin_products') }}" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-lg hover:bg-gray-300 transition">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+
+<script>
+function addUseCase() {
+    const container = document.getElementById('use-cases-container');
+    const row = document.createElement('div');
+    row.className = 'use-case-row flex gap-4 mb-3';
+    row.innerHTML = `
+        <input type="text" name="use_case_title" placeholder="Title" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+        <input type="text" name="use_case_desc" placeholder="Description" class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500">
+        <button type="button" onclick="removeUseCase(this)" class="px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg">
+            <i class="fas fa-times"></i>
+        </button>
+    `;
+    container.appendChild(row);
+}
+
+function removeUseCase(btn) {
+    const rows = document.querySelectorAll('.use-case-row');
+    if (rows.length > 1) {
+        btn.parentElement.remove();
+    }
+}
+</script>
+{% endblock %}

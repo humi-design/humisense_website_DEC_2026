@@ -1,0 +1,199 @@
+{# ==========================================================================
+   Humi — AI Business Concierge.
+
+   Included from base.html behind an endpoint gate so the homepage never
+   renders it. The markup ships with the page but the stylesheet and the
+   script are fetched only when a visitor first opens the panel, so a visitor
+   who ignores Humi pays two tags and nothing else.
+   ========================================================================== #}
+
+{# Critical styles for the launcher alone. The full stylesheet is deferred
+   until first open, so without these the launcher would render as unstyled
+   text in normal flow at the end of the document. Kept to the minimum that
+   makes the launcher correct on its own. #}
+<style>
+    .humi {
+        position: fixed;
+        right: clamp(1rem, 2.5vw, 1.75rem);
+        bottom: clamp(1rem, 2.5vw, 1.75rem);
+        z-index: 9000;
+        font-family: var(--font-sans, system-ui, sans-serif);
+    }
+    .humi__launcher {
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .7rem 1.05rem .7rem .7rem;
+        border: 1px solid rgba(13, 17, 23, .14);
+        border-radius: 999px;
+        background: #fff;
+        color: #0d1117;
+        font: inherit;
+        font-weight: 600;
+        font-size: .95rem;
+        line-height: 1.5;
+        cursor: pointer;
+        box-shadow: 0 24px 56px -16px rgba(13, 17, 23, .16);
+        transition: transform .32s cubic-bezier(.22, 1, .36, 1),
+                    box-shadow .32s cubic-bezier(.22, 1, .36, 1),
+                    border-color .32s cubic-bezier(.22, 1, .36, 1),
+                    opacity .18s cubic-bezier(.22, 1, .36, 1);
+    }
+    .humi__launcher:hover {
+        transform: translateY(-2px);
+        border-color: #e8b23a;
+        box-shadow: 0 40px 90px -24px rgba(13, 17, 23, .22);
+    }
+    .humi__launcher:focus-visible {
+        outline: 2px solid #2f5cff;
+        outline-offset: 3px;
+    }
+    .humi__mark {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 2.15rem;
+        height: 2.15rem;
+        border-radius: 999px;
+        background: linear-gradient(140deg, #e8b23a, #e8722e 48%, #d63a7e);
+        color: #fff;
+        font-weight: 700;
+        font-size: .95rem;
+        flex: none;
+    }
+    .humi__launcher-text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        line-height: 1.15;
+        text-align: left;
+    }
+    .humi__launcher-name { font-weight: 700; font-size: .92rem; }
+    .humi__launcher-role {
+        font-size: .62rem;
+        font-weight: 500;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        color: #656e7b;
+    }
+    .humi[data-open='true'] .humi__launcher {
+        opacity: 0;
+        transform: translateY(8px) scale(.96);
+        pointer-events: none;
+    }
+    .humi__panel { display: none; }
+    .humi[data-open='true'] .humi__panel { display: flex; }
+    @media (max-width: 480px) {
+        .humi { right: .75rem; bottom: .75rem; left: .75rem; }
+        .humi__launcher { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .humi__launcher { transition-duration: 1ms; }
+    }
+</style>
+
+<div class="humi" id="humi" data-open="false" data-state="idle"
+     data-asset-base="{{ url_for('static', filename='') }}"
+     data-api-base="{{ url_for('humi.humi_message').rsplit('/', 1)[0] }}">
+
+    <button type="button" class="humi__launcher" id="humi-launcher"
+            aria-expanded="false" aria-controls="humi-panel">
+        <span class="humi__mark" aria-hidden="true">H</span>
+        <span class="humi__launcher-text">
+            <span class="humi__launcher-name">Meet Humi</span>
+            <span class="humi__launcher-role">AI Business Concierge</span>
+        </span>
+    </button>
+
+    <section class="humi__panel" id="humi-panel" role="dialog"
+             aria-modal="false" aria-labelledby="humi-panel-title" hidden>
+
+        <header class="humi__head">
+            <span class="humi__mark" aria-hidden="true">H</span>
+            <span class="humi__ident">
+                <span class="humi__ident-name" id="humi-panel-title">Humi</span>
+                <span class="humi__ident-role">By Humisense</span>
+            </span>
+            <span class="humi__head-actions">
+                <button type="button" class="humi__icon-btn" id="humi-reset"
+                        aria-label="Start a new conversation" title="New conversation">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+                    </svg>
+                </button>
+                <button type="button" class="humi__icon-btn" id="humi-close"
+                        aria-label="Close Humi">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </span>
+        </header>
+
+        <div class="humi__log" id="humi-log" role="log" aria-live="polite"
+             aria-relevant="additions" tabindex="0"></div>
+
+        <div class="humi__typing" id="humi-typing" data-active="false" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </div>
+
+        <div id="humi-notice-slot"></div>
+
+        <form class="humi__lead" id="humi-lead" data-active="false" novalidate>
+            <p class="humi__lead-title">Send this to the Humisense team</p>
+            <div class="humi__lead-grid">
+                <div class="humi__field">
+                    <label for="humi-name">Name</label>
+                    <input type="text" id="humi-name" name="name" autocomplete="name"
+                           maxlength="100" required>
+                </div>
+                <div class="humi__field">
+                    <label for="humi-company">Company</label>
+                    <input type="text" id="humi-company" name="company" autocomplete="organization"
+                           maxlength="100">
+                </div>
+                <div class="humi__field">
+                    <label for="humi-email">Business email</label>
+                    <input type="email" id="humi-email" name="email" autocomplete="email"
+                           maxlength="120" required>
+                </div>
+                <div class="humi__field">
+                    <label for="humi-phone">Phone (optional)</label>
+                    <input type="tel" id="humi-phone" name="phone" autocomplete="tel"
+                           maxlength="20">
+                </div>
+                <div class="humi__field humi__field--wide">
+                    <label for="humi-requirements">What would you like to solve?</label>
+                    <textarea id="humi-requirements" name="requirements" rows="2"
+                              maxlength="2000"></textarea>
+                </div>
+            </div>
+            <label class="humi__consent">
+                <input type="checkbox" id="humi-consent" name="consent" required>
+                <span>I agree to be contacted by Humisense about this enquiry.</span>
+            </label>
+            <div class="humi__lead-actions">
+                <button type="submit" class="humi__btn" id="humi-lead-submit">Send enquiry</button>
+                <button type="button" class="humi__btn humi__btn--ghost" id="humi-lead-cancel">
+                    Not now
+                </button>
+            </div>
+        </form>
+
+        <form class="humi__composer" id="humi-composer">
+            <label class="humi__sr" for="humi-input">Message Humi</label>
+            <textarea class="humi__input" id="humi-input" name="message" rows="1"
+                      maxlength="1500" placeholder="Tell me what you're trying to achieve…"
+                      autocomplete="off"></textarea>
+            <button type="submit" class="humi__send" id="humi-send" aria-label="Send message" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                </svg>
+            </button>
+        </form>
+
+    </section>
+</div>

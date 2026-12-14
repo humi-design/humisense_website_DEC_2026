@@ -1,0 +1,111 @@
+{# =========================================================================
+   Agent ecosystem — six agents and how they hand work to each other.
+
+   The collaboration diagram shows a real sequence: research hands to drafting,
+   drafting hands to validation, validation escalates to a human. It is a
+   description of an architecture, not a claim about a deployed product.
+   ========================================================================= #}
+<section class="section xp-agents" id="agents" aria-labelledby="agents-heading">
+    <div class="shell">
+        <header class="section-head xp-agents__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                Agent ecosystem
+            </p>
+            <h2 id="agents-heading">Agents that know their boundary.</h2>
+            <p class="lede muted">
+                Each agent owns one job and can call a defined set of tools. A
+                supervisor decides what runs next, and anything outside the
+                boundary goes to a person.
+            </p>
+        </header>
+
+        <div class="xp-agents__zone" data-xp-agents>
+            <ul class="xp-agents__list" role="tablist" aria-label="Agents">
+                {% set agents = [
+                    ('research', 'Research agent', 'Gathers context',
+                     'Searches internal documents, past records and permitted external sources, then returns cited findings rather than a summary.',
+                     ['Document search', 'Record lookup', 'Citation tracking'], 'Read-only'),
+                    ('extract', 'Extraction agent', 'Turns documents into data',
+                     'Reads PDFs, scans and spreadsheets and returns structured fields with a confidence value for each one.',
+                     ['OCR', 'Field mapping', 'Confidence scoring'], 'Read + write draft'),
+                    ('analysis', 'Analysis agent', 'Finds the pattern',
+                     'Compares figures across periods, flags outliers and explains which series moved and by how much.',
+                     ['Trend analysis', 'Anomaly detection', 'Comparison'], 'Read-only'),
+                    ('draft', 'Drafting agent', 'Writes the first version',
+                     'Produces quotes, replies and reports from structured input and approved templates, never from free improvisation.',
+                     ['Template fill', 'Tone control', 'Variable insertion'], 'Draft only'),
+                    ('validate', 'Validation agent', 'Checks before commit',
+                     'Applies business rules and consistency checks to a draft and returns pass, fail, or escalate with a reason.',
+                     ['Rule engine', 'Consistency check', 'Threshold gating'], 'Read-only'),
+                    ('action', 'Action agent', 'Commits the change',
+                     'Writes the approved record into the target system, idempotently, with a full trace of what changed.',
+                     ['CRM write', 'ERP update', 'Audit logging'], 'Write, gated')
+                ] %}
+                {% for id, name, kicker, desc, tools, perm in agents %}
+                <li>
+                    <button type="button" class="xp-agents__btn{% if loop.first %} is-active{% endif %}"
+                            role="tab" aria-selected="{{ 'true' if loop.first else 'false' }}"
+                            aria-controls="agent-panel"
+                            data-xp-agent="{{ id }}" data-src-name="{{ name }}"
+                            data-src-kicker="{{ kicker }}" data-src-desc="{{ desc }}"
+                            data-src-tools="{{ tools|join('|') }}"
+                            data-src-perm="{{ perm }}">
+                        <span class="xp-agents__avatar" aria-hidden="true">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg>
+                        </span>
+                        <span class="xp-agents__meta">
+                            <span class="xp-agents__name">{{ name }}</span>
+                            <span class="xp-agents__kicker">{{ kicker }}</span>
+                        </span>
+                        <span class="xp-agents__perm">{{ perm }}</span>
+                    </button>
+                </li>
+                {% endfor %}
+            </ul>
+
+            <div class="xp-agents__panel" id="agent-panel" role="tabpanel" aria-live="polite">
+                <span class="xp-showcase__label" data-xa-kicker>Gathers context</span>
+                <h3 class="xp-agents__ptitle" data-xa-title>Research agent</h3>
+                <p class="xp-agents__pdesc" data-xa-desc>—</p>
+                <span class="xp-showcase__label">Tools available</span>
+                <ul class="xp-showcase__chips" data-xa-tools></ul>
+                <div class="xp-agents__permnote">
+                    <span class="xp-showcase__label">Permission level</span>
+                    <span class="xp-agents__permval" data-xa-permval>Read-only</span>
+                </div>
+            </div>
+        </div>
+
+        {# Collaboration sequence #}
+        <div class="xp-agents__collab" data-xa-collab>
+            <div class="xp-agents__collabhead">
+                <span class="xp-showcase__label">How they hand work to each other</span>
+                <button type="button" class="xp-btn" data-xa-collab-play>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    Play handoff
+                </button>
+            </div>
+            <ol class="xp-agents__steps">
+                {% set steps = [
+                    ('Request received', 'A new enquiry arrives and is logged with its source.'),
+                    ('Research agent', 'Gathers account history and relevant documents.'),
+                    ('Extraction agent', 'Pulls the requested items and quantities into structure.'),
+                    ('Analysis agent', 'Checks margin and flags anything unusual.'),
+                    ('Drafting agent', 'Produces a first-pass response from approved templates.'),
+                    ('Validation agent', 'Confirms every figure traces back to a source.'),
+                    ('Human approval', 'A person reviews and releases the response.')
+                ] %}
+                {% for title, detail in steps %}
+                <li class="xp-agents__step{% if loop.last %} is-human{% endif %}" data-xa-step="{{ loop.index0 }}">
+                    <span class="xp-agents__stepnum">{{ '%02d'|format(loop.index) }}</span>
+                    <span class="xp-agents__stepbody">
+                        <span class="xp-agents__steptitle">{{ title }}</span>
+                        <span class="xp-agents__stepdetail">{{ detail }}</span>
+                    </span>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</section>

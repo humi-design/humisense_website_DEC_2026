@@ -1,0 +1,418 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/restaurant-growth-agent.css') }}">
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/restaurant-growth-agent.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+
+{# ===================================================================
+   HERO — Restaurant Growth Agent
+   =================================================================== #}
+{% include 'components/home_hero.html' %}
+
+{# ===================================================================
+   AGENTIC WORKFLOW MESH — the hero's visual demonstration
+   =================================================================== #}
+<div class="env env--paper">
+    {% include 'components/xp_hero_mesh.html' %}
+</div>
+
+{# ===================================================================
+   CAPABILITY STRIP
+   =================================================================== #}
+<section class="section section--tight env env--paper" aria-label="What we do">
+    <div class="shell">
+        <dl class="capstrip" data-reveal>
+            <div>
+                <dt>Products</dt>
+                <dd>AI interfaces, voice layers and agent systems built for real use.</dd>
+            </div>
+            <div>
+                <dt>Automation</dt>
+                <dd>Operational workflows that read, decide and route work.</dd>
+            </div>
+            <div>
+                <dt>Engineering</dt>
+                <dd>Web, application and data platforms delivered end to end.</dd>
+            </div>
+            <div>
+                <dt>Research</dt>
+                <dd>Applied experimentation that feeds back into delivery.</dd>
+            </div>
+        </dl>
+    </div>
+</section>
+
+{# ===================================================================
+   SERVICES
+   =================================================================== #}
+<section class="section env env--cream env--textured" id="services" aria-labelledby="services-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">What we build</p>
+            <h2 id="services-heading">
+                Technology should solve problems.<br>
+                <span class="muted">Not create more of them.</span>
+            </h2>
+            <p class="lede">
+                Eight disciplines, one engineering team. We pick the approach that fits the
+                problem rather than the one that is easiest to sell.
+            </p>
+        </div>
+
+        <div class="tiles" data-reveal data-reveal-delay="1">
+            {% for svc in home_services %}
+            <a class="tile tile--link" href="{{ svc.url }}">
+                <div class="tile__top">
+                    <span class="tile__icon">{{ svc.icon | safe }}</span>
+                    <span class="index-label">{{ '%02d' % loop.index }}</span>
+                </div>
+                <h3>{{ svc.name }}</h3>
+                <p>{{ svc.summary }}</p>
+                {% if svc.caps %}
+                <ul class="tile__caps">
+                    {% for cap in svc.caps %}<li>{{ cap }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+                <span class="tile__more">
+                    Learn more
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </span>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{# ===================================================================
+   SERVICES SHOWCASE — selectable capabilities
+   =================================================================== #}
+<div class="env env--cream">
+    {% include 'components/xp_services.html' %}
+</div>
+
+{# ===================================================================
+   PRODUCTS
+   =================================================================== #}
+<section class="section env env--deepblue" id="products" aria-labelledby="products-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">The ecosystem</p>
+            <h2 id="products-heading">
+                Ideas become products.<br>
+                <span class="muted">Products become possibilities.</span>
+            </h2>
+            <p class="lede">
+                Some of what we build for clients becomes something we run ourselves.
+                Everything below is labelled by its actual stage.
+            </p>
+        </div>
+
+        <div class="product-grid">
+            {% for product in home_products %}
+            <a class="product-card" href="{{ url_for('product_detail', product_id=product.id) }}"
+               data-reveal data-reveal-delay="{{ loop.index0 % 3 + 1 }}">
+                <span class="product-card__badge {{ 'product-card__badge--live' if product.stage == 'live' else 'product-card__badge--proto' }}">
+                    {{ product.stage_label }}
+                </span>
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.tagline }}</p>
+                <div class="product-card__foot">
+                    <span class="pill">{{ product.category }}</span>
+                    <span class="link-arrow">
+                        View
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <p style="margin-top:2rem;" data-reveal>
+            <a class="link-arrow" href="{{ url_for('products') }}">
+                All products and their current status
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </p>
+    </div>
+</section>
+
+{# ===================================================================
+   PROCESS
+   =================================================================== #}
+<section class="section env env--golden" id="process" aria-labelledby="process-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">How we work</p>
+            <h2 id="process-heading">From possibility to reality.</h2>
+            <p class="lede">
+                Four stages. The first two decide whether the project is worth building at all,
+                which is why we do not skip them.
+            </p>
+        </div>
+
+        <div class="process" data-process>
+            <div class="process__line" aria-hidden="true"></div>
+
+            <div class="step">
+                <div class="step__node">01</div>
+                <h3>Discover</h3>
+                <p>Understand the problem, measure the current process and identify where
+                   automation actually pays back.</p>
+            </div>
+            <div class="step">
+                <div class="step__node">02</div>
+                <h3>Design</h3>
+                <p>Choose the architecture and the experience. Rules where rules suffice,
+                   models only where judgement is needed.</p>
+            </div>
+            <div class="step">
+                <div class="step__node">03</div>
+                <h3>Build</h3>
+                <p>Engineer the product or automation, integrate it with your systems and
+                   test it against real inputs.</p>
+            </div>
+            <div class="step">
+                <div class="step__node">04</div>
+                <h3>Evolve</h3>
+                <p>Monitor, improve and scale. Handover includes the logging and review
+                   paths needed to run it without us.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ===================================================================
+   DELIVERY METHODOLOGY — four engineering stages
+   =================================================================== #}
+<div class="env env--golden">
+    {% include 'components/xp_delivery.html' %}
+</div>
+
+{# ===================================================================
+   INTELLIGENCE — workflow, agent orchestration
+   =================================================================== #}
+{% include 'components/intelligence_flow.html' %}
+
+{# ===================================================================
+   ACADEMY
+   =================================================================== #}
+<section class="section env env--paper" id="academy" aria-labelledby="academy-heading">
+    <div class="shell">
+        <div class="split">
+            <div class="split__sticky" data-reveal>
+                <p class="eyebrow">Humisense Academy</p>
+                <h2 id="academy-heading">Learn. Experiment. Build.</h2>
+                <p class="lede" style="margin-top:1.25rem;">
+                    Structured paths through machine learning, data science and applied AI.
+                    Built from the same material we use on client work.
+                </p>
+                <p style="margin-top:1.5rem;">
+                    <a class="link-arrow" href="{{ url_for('courses') }}">
+                        Explore the academy
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </p>
+            </div>
+
+            <div class="product-grid" style="grid-template-columns:1fr 1fr;">
+                {% for course in home_courses %}
+                <a class="course-card" href="{{ url_for('course_detail', course_id=course.id) }}"
+                   data-reveal data-reveal-delay="{{ loop.index0 % 2 + 1 }}">
+                    <span class="level">{{ course.level }}</span>
+                    <h3>{{ course.name }}</h3>
+                    <p>{{ course.blurb }}</p>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ===================================================================
+   RESEARCH
+   =================================================================== #}
+<section class="section env env--charcoal" id="research" aria-labelledby="research-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">Research &amp; innovation</p>
+            <h2 id="research-heading">Curiosity creates what's next.</h2>
+            <p class="lede">
+                We publish what we are working on and accept submissions from outside the
+                company. Areas we return to: agent coordination, document understanding
+                and evaluation.
+            </p>
+        </div>
+
+        <div data-reveal>
+            {% for item in home_research %}
+            <a class="research-row" href="{{ url_for('research') }}">
+                <span class="index-label">{{ '%02d' % loop.index }}</span>
+                <div>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.summary }}</p>
+                </div>
+                <span class="pill">{{ item.area }}</span>
+            </a>
+            {% endfor %}
+        </div>
+
+        <p style="margin-top:2rem;" data-reveal>
+            <a class="link-arrow" href="{{ url_for('research') }}">
+                Read and submit research
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+        </p>
+    </div>
+</section>
+
+{# ===================================================================
+   DEMONSTRATIONS, ECOSYSTEM, TRANSFORMATION
+   =================================================================== #}
+{% include 'components/intelligence_demos.html' %}
+
+{# ===================================================================
+   PRODUCT DEMONSTRATIONS — five interactive simulations
+   =================================================================== #}
+<div class="env env--paper">
+    {% include 'components/xp_products.html' %}
+</div>
+
+{# ===================================================================
+   SOLUTION BLUEPRINTS — reference architectures
+   =================================================================== #}
+<div class="env env--cream">
+    {% include 'components/xp_blueprints.html' %}
+</div>
+
+{# ===================================================================
+   AGENT ECOSYSTEM — agents and their handoffs
+   =================================================================== #}
+<div class="env env--charcoal">
+    {% include 'components/xp_agents.html' %}
+</div>
+
+{# ===================================================================
+   INDUSTRY EXPLORER
+   =================================================================== #}
+<div class="env env--paper">
+    {% include 'components/xp_industries.html' %}
+</div>
+
+{# ===================================================================
+   TECHNOLOGY ECOSYSTEM
+   =================================================================== #}
+<div class="env env--cream">
+    {% include 'components/xp_tech.html' %}
+</div>
+
+{# ===================================================================
+   ENGINEERING STANDARDS
+   =================================================================== #}
+<div class="env env--paper">
+    {% include 'components/xp_standards.html' %}
+</div>
+
+{# ===================================================================
+   QUICK ASSESSMENT
+   =================================================================== #}
+<div class="env env--deepblue">
+    {% include 'components/xp_assessment.html' %}
+</div>
+
+{# ===================================================================
+   ABOUT
+   =================================================================== #}
+<section class="section env env--cream" aria-labelledby="about-heading">
+    <div class="shell">
+        <div class="split split--rev">
+            <div data-reveal>
+                <p class="eyebrow">About Humisense</p>
+                <h2 id="about-heading">We believe technology should make things possible.</h2>
+                <p class="lede" style="margin-top:1.25rem;">
+                    Humisense is an AI-centric technology company. We build intelligent digital
+                    products, business solutions and automation systems.
+                </p>
+                <p>
+                    We work as an implementation partner rather than a tools vendor: the
+                    deliverable is a running system your team can operate, not a licence and a
+                    roadmap. Where a problem does not justify AI, we say so.
+                </p>
+                <p>
+                    <a class="link-arrow" href="{{ url_for('about') }}">
+                        More about how we work
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </p>
+            </div>
+
+            <div class="glass" style="padding:clamp(1.75rem,3vw,2.75rem);" data-reveal data-reveal-delay="1">
+                <h3 style="font-size:1.05rem;margin-bottom:1.25rem;">What we are good at</h3>
+                <dl class="capstrip" style="grid-template-columns:1fr;border:0;background:transparent;">
+                    <div style="padding:0 0 1.1rem;background:transparent;border-bottom:1px solid var(--line);">
+                        <dt>Practical over theoretical</dt>
+                        <dd>Every model ships behind a review path and a measurable baseline.</dd>
+                    </div>
+                    <div style="padding:1.1rem 0;background:transparent;border-bottom:1px solid var(--line);">
+                        <dt>Engineering, not demos</dt>
+                        <dd>Integration, logging, error handling and handover are part of the build.</dd>
+                    </div>
+                    <div style="padding:1.1rem 0 0;background:transparent;">
+                        <dt>Honest scoping</dt>
+                        <dd>We publish the limits of an approach alongside its capabilities.</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# ===================================================================
+   CONTACT
+   =================================================================== #}
+<section class="section env env--orange env--textured" id="contact-cta" aria-labelledby="cta-heading">
+    <div class="shell">
+        <div class="glass" style="padding:clamp(2rem,5vw,4.5rem);position:relative;overflow:hidden;"
+             data-reveal>
+            <div class="ambient ambient--blue" style="width:32vw;height:32vw;top:-40%;right:-8%;" aria-hidden="true"></div>
+            <div style="position:relative;">
+                <p class="eyebrow">Start here</p>
+                <h2 id="cta-heading" style="max-width:26ch;">
+                    Have an idea?<br>Let's make it happen.
+                </h2>
+                <p class="lede" style="margin-top:1.25rem;">
+                    Tell us what you are trying to solve. If automation is not the right answer,
+                    we will tell you that too.
+                </p>
+                <div class="cta-buttons" style="justify-content:flex-start;margin-top:2rem;">
+                    <a href="{{ url_for('contact') }}" class="btn btn--primary btn--lg">
+                        Start a conversation
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a href="mailto:info@humisense.com" class="btn btn--ghost btn--lg">info@humisense.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

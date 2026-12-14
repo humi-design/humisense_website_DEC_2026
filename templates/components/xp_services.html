@@ -1,0 +1,117 @@
+{# =========================================================================
+   Services showcase — selectable engineering capabilities.
+
+   Left: six selectable rows. Right: a rail that updates with the selected
+   service. Same left-list / right-rail split as the reference, using the six
+   core Humisense services and their real destination pages.
+   ========================================================================= #}
+<section class="section xp-showcase" id="capabilities" aria-labelledby="capabilities-heading">
+    <div class="shell">
+        <header class="section-head xp-showcase__head" data-reveal>
+            <p class="xp-eyebrow">
+                <span class="xp-dot" aria-hidden="true"></span>
+                What we build
+            </p>
+            <h2 id="capabilities-heading">Six capabilities, one engineering practice.</h2>
+            <p class="lede muted xp-showcase__lede">
+                Select a capability to see what the work actually involves — the
+                pipeline, the systems it touches, and where a human stays in the loop.
+            </p>
+        </header>
+
+        <div class="xp-showcase__zone" data-showcase>
+            <ol class="xp-showcase__list" role="tablist" aria-label="Capabilities">
+                {% set caps = [
+                    ('01', 'Intelligent Automation', 'Process automation',
+                     'Workflows that read incoming work, apply rules and route it, with a review path for anything the system is unsure about.',
+                     ['Intake parsing', 'Rule engine', 'Exception queue', 'Audit log'],
+                     ['Email', 'SharePoint', 'ERP', 'Webhooks'], '/ai-automation'),
+                    ('02', 'Voice AI', 'Conversational systems',
+                     'Telephony-facing agents that handle inbound and outbound calls, capture intent and hand a structured record to your CRM.',
+                     ['Speech recognition', 'Intent capture', 'Response generation', 'CRM write-back'],
+                     ['Twilio', 'SIP', 'CRM', 'Calendar'], '/ai-agents'),
+                    ('03', 'Autonomous AI Agents', 'Agentic systems',
+                     'Agents that plan and call tools inside a defined task boundary, logging every step so behaviour can be audited after the fact.',
+                     ['Tool use', 'Planning loop', 'Guardrails', 'Step logging'],
+                     ['LLM APIs', 'Vector store', 'Internal APIs', 'Databases'], '/ai-agents'),
+                    ('04', 'AI Consulting', 'Advisory and delivery',
+                     'Opportunity assessment, feasibility and a technical roadmap, written so a non-specialist can approve it and an engineer can build from it.',
+                     ['Process mapping', 'Feasibility', 'Roadmap', 'Build plan'],
+                     ['Your stack', 'Data audit', 'Cost model'], '/ai-consulting'),
+                    ('05', 'Machine Learning', 'Custom models',
+                     'Models for classification, extraction, forecasting and ranking, built around your data and evaluated against your own test set.',
+                     ['Feature design', 'Training', 'Evaluation', 'Deployment'],
+                     ['Python', 'PostgreSQL', 'Object storage'], '/ai-consulting'),
+                    ('06', 'Intelligent Document Processing', 'Document automation',
+                     'Extraction from PDFs, scans and spreadsheets into structured records, with confidence scoring and human review on low-confidence fields.',
+                     ['OCR', 'Field extraction', 'Confidence scoring', 'Review UI'],
+                     ['PDF', 'Excel', 'SharePoint', 'ERP'], '/document-automation')
+                ] %}
+                {% for num, name, cat, desc, feats, integrations, url in caps %}
+                <li class="xp-showcase__item{% if loop.first %} is-active{% endif %}">
+                    <button type="button" class="xp-showcase__row" role="tab"
+                            aria-selected="{{ 'true' if loop.first else 'false' }}"
+                            aria-controls="cap-panel"
+                            data-cap-index="{{ loop.index0 }}"
+                            data-src-name="{{ name }}"
+                            data-src-cat="{{ cat }}"
+                            data-src-desc="{{ desc }}"
+                            data-src-url="{{ url }}"
+                            data-src-feats="{{ feats|join('|') }}"
+                            data-src-integrations="{{ integrations|join('|') }}">
+                        <span class="xp-showcase__num">{{ num }}</span>
+                        <span class="xp-showcase__name">{{ name }}</span>
+                        <span class="xp-showcase__arrow" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </span>
+                    </button>
+                    <p class="xp-showcase__line">{{ desc }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+
+            <div class="xp-showcase__rail" id="cap-panel" role="tabpanel" aria-live="polite">
+                <div class="xp-showcase__top">
+                    <span class="xp-showcase__badge" data-cap-badge>Process automation</span>
+                    <span class="xp-showcase__count" data-cap-count>01 / 06</span>
+                </div>
+
+                <div class="xp-showcase__scene" aria-hidden="true">
+                    <svg viewBox="0 0 400 200" class="xp-scene__svg" data-cap-scene>
+                        <defs>
+                            <linearGradient id="xpSceneGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"/>
+                                <stop offset="100%" stop-color="currentColor" stop-opacity="0.02"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="8" y="8" width="384" height="184" rx="12" fill="url(#xpSceneGrad)" stroke="currentColor" stroke-opacity="0.16"/>
+                        <g class="xp-scene__nodes"></g>
+                    </svg>
+                </div>
+
+                <h3 class="xp-showcase__title" data-cap-title>Intelligent Automation</h3>
+                <p class="xp-showcase__desc" data-cap-desc>—</p>
+
+                <div class="xp-showcase__feats">
+                    <span class="xp-showcase__label">Capabilities</span>
+                    <ul class="xp-showcase__chips" data-cap-feats></ul>
+                </div>
+                <div class="xp-showcase__feats">
+                    <span class="xp-showcase__label">Connects to</span>
+                    <ul class="xp-showcase__chips xp-showcase__chips--alt" data-cap-integrations></ul>
+                </div>
+
+                <a class="btn btn--primary xp-showcase__cta" data-cap-cta href="/ai-automation">
+                    Explore this service
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+
+                <div class="xp-showcase__segments" aria-hidden="true">
+                    {% for i in range(6) %}
+                    <span class="xp-showcase__segment{% if loop.first %} is-on{% endif %}"></span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

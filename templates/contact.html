@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant='signal',
+    eyebrow='Contact',
+    title='Tell us what is ~slowing you down.~',
+    lead='Describe the process that costs you the most time. We will tell you honestly whether automation fits, and what it would take.',
+    items=[
+        {'label': 'General', 'text': 'info@humisense.com'},
+        {'label': 'Support', 'text': 'support@humisense.com'},
+        {'label': 'Careers', 'text': 'careers@humisense.com'},
+    ],
+    meta=[
+        {'label': 'Response', 'value': 'Within 1 business day'},
+        {'label': 'First step', 'value': 'A 30-minute process review'},
+    ]
+) }}
+
+<!-- Contact Section -->
+<section class="section env env--cream">
+    <div class="section-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4xl">
+            <!-- Contact Form -->
+            <div data-animate>
+                <div class="card p-2xl">
+                    <h2 class="text-2xl font-bold mb-2xl">Send us a message</h2>
+                    
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                            <div class="mb-lg p-lg rounded-lg bg-{{ 'green' if category == 'success' else 'red' }}-500/10 border border-{{ 'green' if category == 'success' else 'red' }}-500/20">
+                                <p class="text-{{ 'green' if category == 'success' else 'red' }}-400">{{ message }}</p>
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form id="contact-form" method="POST" action="{{ url_for('contact') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                            <div class="form-group">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-input" placeholder="John Smith" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-input" placeholder="john@company.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                            <div class="form-group">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="company" class="form-label">Company</label>
+                                <input type="text" id="company" name="company" class="form-input" placeholder="Acme Inc." autocomplete="organization">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <select id="subject" name="subject" class="form-select" required>
+                                <option value="">Select a topic</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="products">Products & Pricing</option>
+                                <option value="services">AI Services</option>
+                                <option value="courses">Academy & Training</option>
+                                <option value="research">Research Collaboration</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="support">Technical Support</option>
+                                <option value="careers">Careers</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="Tell us about your project or inquiry..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg w-full justify-center">
+                            <span class="flex items-center gap-2">
+                                Send Message
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div data-animate data-delay="200">
+                <div class="neno-contact-list">
+                    <div class="neno-contact-item">
+                        <p class="neno-contact-item__label">Office</p>
+                        <div class="neno-contact-item__value">
+                            Priya Industrial Estate<br>Mumbai, 401105, Maharashtra<br>India
+                        </div>
+                    </div>
+                    <div class="neno-contact-item">
+                        <p class="neno-contact-item__label">Email</p>
+                        <div class="neno-contact-item__value">
+                            General: <a href="mailto:info@humisense.com">info@humisense.com</a><br>
+                            Support: <a href="mailto:support@humisense.com">support@humisense.com</a><br>
+                            Careers: <a href="mailto:careers@humisense.com">careers@humisense.com</a>
+                        </div>
+                    </div>
+                    <div class="neno-contact-item">
+                        <p class="neno-contact-item__label">Phone</p>
+                        <div class="neno-contact-item__value">
+                            Support: <a href="tel:+918424849942">+91 8424849942</a>
+                        </div>
+                    </div>
+                    <div class="neno-contact-item">
+                        <p class="neno-contact-item__label">Business hours</p>
+                        <div class="neno-contact-item__value">
+                            Monday - Friday: 9:00 AM - 6:00 PM IST<br>Saturday - Sunday: Closed
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Quick Links -->
+<section class="section env env--orange">
+    <div class="section-container">
+        <div class="section-header" data-animate>
+            <span class="section-label">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>
+                </svg>
+                Quick Answers
+            </span>
+            <h2 class="section-title">Common Questions</h2>
+        </div>
+        
+        <div class="max-w-3xl mx-auto">
+            <div class="faq-list">
+                <div class="faq-item" data-animate>
+                    <button class="faq-question">
+                        <span class="faq-question-text">How can I request a demo?</span>
+                        <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/><path d="M5 12h14"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Fill out the contact form above with your details and select "Products & Pricing" as the subject. We will reply to arrange a time to walk through the relevant parts with you.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-animate>
+                    <button class="faq-question">
+                        <span class="faq-question-text">Do you offer custom AI development?</span>
+                        <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/><path d="M5 12h14"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Yes! Our AI services team specializes in custom AI development tailored to your specific needs. Select "AI Services" in the form and we'll connect you with our consulting team.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-animate>
+                    <button class="faq-question">
+                        <span class="faq-question-text">How do I enroll in a course?</span>
+                        <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/><path d="M5 12h14"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Visit our Academy page to browse all available courses. Select "Academy & Training" in the contact form and our education team will help you with enrollment and any questions about course content.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-animate>
+                    <button class="faq-question">
+                        <span class="faq-question-text">Are you hiring?</span>
+                        <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 5v14"/><path d="M5 12h14"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            We're always looking for talented individuals to join our team! Select "Careers" in the form and include your area of interest. You can also check our careers page for open positions.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

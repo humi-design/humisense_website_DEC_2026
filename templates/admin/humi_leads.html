@@ -1,0 +1,78 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Humi Enquiries - HUMISENSE Admin{% endblock %}
+
+{% block page_title %}Humi Enquiries{% endblock %}
+{% block page_subtitle %}Enquiries captured by the AI Business Concierge{% endblock %}
+
+{% block header_actions %}
+<a href="{{ url_for('admin_humi') }}" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+    <i class="fas fa-arrow-left mr-2"></i>Humi overview
+</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="flex flex-wrap gap-2 mb-5">
+    <a href="{{ url_for('admin_humi_leads') }}"
+       class="px-3 py-1.5 rounded-lg text-sm {% if not current_status %}bg-gray-800 text-white{% else %}bg-white text-gray-600 border border-gray-200{% endif %}">
+        All
+    </a>
+    {% for s in statuses %}
+    <a href="{{ url_for('admin_humi_leads', status=s) }}"
+       class="px-3 py-1.5 rounded-lg text-sm {% if current_status == s %}bg-gray-800 text-white{% else %}bg-white text-gray-600 border border-gray-200{% endif %}">
+        {{ s|capitalize }} <span class="opacity-60">({{ counts.get(s, 0) }})</span>
+    </a>
+    {% endfor %}
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr class="text-left text-xs uppercase tracking-wide text-gray-500">
+                <th class="px-5 py-3">Contact</th>
+                <th class="px-5 py-3">Requirement</th>
+                <th class="px-5 py-3">Conversation</th>
+                <th class="px-5 py-3">Status</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            {% for lead in leads %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-5 py-3 align-top">
+                    <p class="font-medium text-gray-900">{{ lead.name }}</p>
+                    <a href="mailto:{{ lead.email }}" class="text-xs text-indigo-600 hover:underline">{{ lead.email }}</a>
+                    {% if lead.company %}<p class="text-xs text-gray-500">{{ lead.company }}</p>{% endif %}
+                    {% if lead.phone %}<p class="text-xs text-gray-500">{{ lead.phone }}</p>{% endif %}
+                    <p class="text-xs text-gray-400 mt-1">{{ lead.created_at.strftime('%d %b %Y, %H:%M') if lead.created_at else '' }}</p>
+                </td>
+                <td class="px-5 py-3 align-top max-w-xs">
+                    <p class="text-xs text-gray-600">{{ lead.requirements or '—' }}</p>
+                    <p class="text-xs mt-1 {% if lead.email_sent %}text-green-600{% else %}text-amber-600{% endif %}">
+                        {% if lead.email_sent %}emailed{% else %}{{ lead.email_error or 'not emailed' }}{% endif %}
+                    </p>
+                </td>
+                <td class="px-5 py-3 align-top">
+                    <a href="{{ url_for('admin_humi_conversation', conversation_id=lead.conversation_id) }}"
+                       class="text-xs text-indigo-600 hover:underline">#{{ lead.conversation_id }}</a>
+                </td>
+                <td class="px-5 py-3 align-top">
+                    <form action="{{ url_for('admin_humi_lead_status', lead_id=lead.id) }}" method="POST" class="flex flex-col gap-1">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <select name="status" class="text-xs border border-gray-300 rounded px-2 py-1">
+                            {% for s in statuses %}
+                            <option value="{{ s }}" {% if lead.status == s %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="text-xs bg-gray-800 text-white px-2 py-1 rounded hover:bg-gray-900">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="px-5 py-8 text-center text-gray-400">No enquiries in this view.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

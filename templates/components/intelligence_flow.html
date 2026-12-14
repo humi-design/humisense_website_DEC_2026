@@ -1,0 +1,168 @@
+{# ==========================================================================
+   intelligence_flow — the seven-stage AI workflow and the multi-agent
+   orchestration that runs it.
+
+   Both blocks are illustrations of how Humisense systems are designed to
+   work. They describe an architecture, not a live system: the markup says
+   so, and the copy avoids implying a dashboard is running behind the page.
+
+   The stage list is authored here so the copy can be edited without touching
+   the JavaScript, which only drives state.
+   ========================================================================== #}
+
+<section class="section env env--deepblue" id="intelligence" aria-labelledby="intelligence-heading">
+    <div class="shell">
+        <div class="section-head" data-reveal>
+            <p class="eyebrow">How the systems work</p>
+            <h2 id="intelligence-heading">
+                What happens between a request<br>
+                <span class="muted">and a finished piece of work.</span>
+            </h2>
+            <p class="lede">
+                Seven stages, in order. Each one has a defined input, a defined output and a
+                point where a human can stop it. That is what makes an automation safe to put
+                in front of a customer.
+            </p>
+        </div>
+
+        <div class="flow viz" data-flow>
+            <div class="flow__head">
+                <p class="viz__label" style="margin:0;">Request lifecycle</p>
+                <p class="flow__counter">
+                    <span data-flow-progress>00</span> / 07 stages
+                </p>
+            </div>
+
+            <div class="flow__track">
+                <div class="flow__rail" data-flow-track aria-hidden="true"></div>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="Business Input">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">01</span>
+                    <span class="flow__name">Business Input</span>
+                    <span class="flow__detail">An email, a form, a spreadsheet or a call arrives in whatever format the sender already uses.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="Data Collection">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">02</span>
+                    <span class="flow__name">Data Collection</span>
+                    <span class="flow__detail">Attachments, line items and history are gathered and normalised into one record.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="AI Research">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">03</span>
+                    <span class="flow__name">AI Research</span>
+                    <span class="flow__detail">The system looks up products, prices, prior quotes and company context it needs to answer.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="AI Reasoning">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">04</span>
+                    <span class="flow__name">AI Reasoning</span>
+                    <span class="flow__detail">Rules decide what is deterministic; a model is used only where judgement is genuinely required.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="Agent Execution">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">05</span>
+                    <span class="flow__name">Agent Execution</span>
+                    <span class="flow__detail">The agent performs the work: drafting, updating the ERP, sending, or escalating.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="Validation">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">06</span>
+                    <span class="flow__name">Validation</span>
+                    <span class="flow__detail">Totals, permissions and confidence are checked. Anything below threshold goes to a person.</span>
+                </button>
+
+                <button type="button" class="flow__stage" data-flow-stage
+                        data-flow-stage-name="Business Output">
+                    <span class="flow__node" aria-hidden="true"></span>
+                    <span class="flow__index">07</span>
+                    <span class="flow__name">Business Output</span>
+                    <span class="flow__detail">A quotation, a processed document or an updated system record — logged and auditable.</span>
+                </button>
+            </div>
+
+            <p class="viz__note">
+                This diagram describes how Humisense systems are designed. It is not a live
+                view of a running deployment.
+            </p>
+        </div>
+
+        {# ---------------- Multi-agent orchestration ---------------- #}
+
+        <div class="viz" data-agents style="margin-top:clamp(3rem,6vw,5rem);">
+            <div class="flow__head">
+                <p class="viz__label" style="margin:0;">Agent orchestration</p>
+                <p class="flow__counter">Five roles, one request</p>
+            </div>
+
+            <div class="agents__ring">
+                <div class="agents__agent" data-agent="Research"
+                     data-agent-note="The research agent gathers the product data, pricing history and account context the request depends on.">
+                    <span class="agents__dot" aria-hidden="true"></span>
+                    <span class="agents__name">Research</span>
+                    <span class="agents__role">Finds the facts</span>
+                </div>
+                <div class="agents__agent" data-agent="Reasoning"
+                     data-agent-note="The reasoning agent compares what was found against the rules and decides what the correct action is.">
+                    <span class="agents__dot" aria-hidden="true"></span>
+                    <span class="agents__name">Reasoning</span>
+                    <span class="agents__role">Decides the action</span>
+                </div>
+                <div class="agents__agent" data-agent="Execution"
+                     data-agent-note="The execution agent carries the decision out — drafting the document, updating the system, sending the reply.">
+                    <span class="agents__dot" aria-hidden="true"></span>
+                    <span class="agents__name">Execution</span>
+                    <span class="agents__role">Does the work</span>
+                </div>
+                <div class="agents__agent" data-agent="Validation"
+                     data-agent-note="The validation agent checks the result against limits and confidence thresholds before anything leaves the building.">
+                    <span class="agents__dot" aria-hidden="true"></span>
+                    <span class="agents__name">Validation</span>
+                    <span class="agents__role">Checks the result</span>
+                </div>
+                <div class="agents__agent" data-agent="Communication"
+                     data-agent-note="The communication agent delivers the finished work in the customer's format and records what was sent.">
+                    <span class="agents__dot" aria-hidden="true"></span>
+                    <span class="agents__name">Communication</span>
+                    <span class="agents__role">Delivers it</span>
+                </div>
+            </div>
+
+            <span class="agents__packet" data-agent-packet aria-hidden="true"></span>
+
+            <div class="agents__caption" role="status" aria-live="polite">
+                <span class="agents__stage" data-agent-stage>Research</span>
+                <span class="agents__say" data-agent-caption>
+                    The research agent gathers the product data, pricing history and account
+                    context the request depends on.
+                </span>
+            </div>
+
+            <p class="viz__note">
+                A labelled illustration of a handoff sequence. Each agent is a defined role in
+                an orchestrated workflow, not a separate product you buy.
+            </p>
+
+            <p style="margin-top:var(--sp-5);">
+                <a class="btn btn--primary" href="{{ url_for('ai_agents') }}">
+                    How we build custom AI agents
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </p>
+        </div>
+    </div>
+</section>

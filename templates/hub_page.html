@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/seo-pages.css') }}">
+{% endblock %}
+
+{% block content %}
+{% from 'components/page_hero.html' import page_hero %}
+{{ page_hero(
+    variant=hub.hero_variant|default('lattice'),
+    eyebrow=hub.tagline,
+    title=hub.hero_title|default(hub.h1),
+    lead=hub.intro,
+    primary_text='Discuss your process', primary_url=url_for('contact'),
+    breadcrumbs=[{'label': hub.eyebrow}]
+) }}
+
+<section class="neno-section">
+    <div class="section-container">
+        {% for group in hub.groups %}
+        <div class="neno-hub-group">
+            <div class="neno-head">
+                <p class="neno-eyebrow">{{ '%02d' % loop.index }} &middot; {{ group.title }}</p>
+                <h2 class="neno-title">{{ group.title }}</h2>
+                {% if group.get('intro') %}<p class="neno-lead">{{ group.intro }}</p>{% endif %}
+            </div>
+
+            {# Numbered rows rather than a card grid: each item gets a full line
+               of width for its description, and the index makes the list
+               countable at a glance. #}
+            <div class="neno-index-list">
+                {% for item in group['items'] %}
+                <a class="neno-index-item" href="{{ item.url }}" data-neno-reveal>
+                    <span class="neno-index-item__num">{{ '%02d' % loop.index }}</span>
+                    <div class="neno-index-item__body">
+                        <h3 class="neno-index-item__title">{{ item.title }}</h3>
+                        <p class="neno-index-item__text">{{ item.description }}</p>
+                    </div>
+                    <span class="neno-index-item__go" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                             stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                    <span class="visually-hidden">Read more about {{ item.title }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if hub.sections %}
+        <div class="neno-hub-group">
+            <div class="neno-prose">
+                {% for sec in hub.sections %}
+                <div>
+                    <h2>{{ sec.heading }}</h2>
+                    {% for para in sec.paragraphs %}
+                    <p>{{ para }}</p>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if hub.faqs %}
+        <div class="neno-hub-group">
+            <div class="neno-head">
+                <p class="neno-eyebrow">Questions</p>
+                <h2 class="neno-title">Common questions</h2>
+            </div>
+            <div class="faq-list">
+                {% for faq in hub.faqs %}
+                <div class="faq-item">
+                    <button class="faq-question" type="button">
+                        <span class="faq-question-text">{{ faq.q }}</span>
+                        <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+                    </button>
+                    <div class="faq-answer"><div class="faq-answer-content">{{ faq.a }}</div></div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="neno-cta">
+            <div class="neno-cta__inner">
+                <div>
+                    <h2 class="neno-cta__title">Next step</h2>
+                    <p class="neno-cta__text">{{ hub.closing }}</p>
+                    <ul class="seo-inline-links" style="margin-top:var(--sp-4);">
+                        <li><a href="{{ url_for('contact') }}">Talk to Humisense</a></li>
+                        <li><a href="{{ url_for('services') }}">All services</a></li>
+                        <li><a href="{{ url_for('industries') }}">Industry solutions</a></li>
+                        <li><a href="{{ url_for('faqs') }}">FAQs</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
