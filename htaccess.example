@@ -1,0 +1,87 @@
+# HUMISENSE — Apache/LiteSpeed protection rules
+#
+# This is NOT active. Copy it to `.htaccess` in public_html only after checking
+# that the site still loads. Namecheap shared hosting runs LiteSpeed, which
+# honours most of these directives but not all, so each block is independent and
+# commented: if one causes a 500, delete that block rather than the file.
+#
+# Before enabling, confirm your document root. On this deployment the app lives
+# in public_html/humisense and Passenger serves it, so `.htaccess` belongs in the
+# directory that Apache/LiteSpeed actually reads, usually public_html.
+
+# ---------------------------------------------------------------------------
+# 1. Never serve dotfiles or private source files.
+#    .env, .git and .htaccess itself are the ones that matter. A single
+#    misconfigured MIME handler is otherwise enough to hand out credentials.
+# ---------------------------------------------------------------------------
+<FilesMatch "^\.(env|git|htaccess|htpasswd|bashrc|DS_Store)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to any .env variant, anywhere in the tree.
+    RewriteRule (^|/)\.env - [F,L]
+
+    # Block VCS metadata and common backup/editor leftovers.
+    RewriteRule (^|/)\.git - [F,L]
+    RewriteRule (^|/)\.svn - [F,L]
+    RewriteRule \.(bak|backup|old|orig|swp|sql|sqlite3?|db|log|dump)$ - [F,L]
+
+    # Force HTTPS. Keep this AFTER confirming the certificate is valid,
+    # otherwise visitors get a redirect to a host that will not load.
+    # RewriteCond %{HTTPS} off
+    # RewriteRule ^(.*)$ https://humisense.com/$1 [R=301,L]
+
+    # Consolidate www onto the bare domain. The application already does this
+    # in code; doing it here as well avoids a second round trip.
+    # RewriteCond %{HTTP_HOST} ^www\.humisense\.com$ [NC]
+    # RewriteRule ^(.*)$ https://humisense.com/$1 [R=301,L]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# 2. Directory listing off. Without this, a directory with no index file
+#    lists its contents, which exposes uploads and any stray backup.
+# ---------------------------------------------------------------------------
+Options -Indexes
+
+# ---------------------------------------------------------------------------
+# 3. Stop the browser from guessing content types.
+#    The application also sends this header; repeating it here covers static
+#    files, which Apache serves without reaching Python.
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Remove the version banner. cPanel's PHP may still print its own.
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# 4. Protect the Python source and private directories from direct requests.
+#    Passenger needs the entry point and the app package, but a request for
+#    app.py should never return source code.
+# ---------------------------------------------------------------------------
+<FilesMatch "\.(py|pyc|pyo|ini|cfg|conf|toml|lock|md|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Uncomment and correct these paths if the app directory is inside public_html.
+# <IfModule mod_rewrite.c>
+#     RewriteRule ^(app\.py|passenger_wsgi\.py|requirements\.txt)$ - [F,L]
+# </IfModule>
+
+# ---------------------------------------------------------------------------
+# 5. Upload directory: never execute anything inside it.
+#    The application only stores validated images there, but a server-side
+#    handler that runs .php or .cgi from an uploads folder is a classic path
+#    from "file upload" to "remote code execution". Belt and braces.
+# ---------------------------------------------------------------------------
+# <Directory "public_html/static/uploads">
+#     <FilesMatch "\.(php|phtml|php[0-9]|cgi|pl|py|sh|htaccess)$">
+#         Require all denied
+#     </FilesMatch>
+#     php_flag engine off
+# </Directory>
