@@ -1075,11 +1075,12 @@ def add_seo_headers(response):
     # remove whole classes of injection: object embedding, foreign framing,
     # off-site form targets, base-tag hijacking.
     #
-    # script-src and style-src stay in report-only for now. The templates carry
-    # 17 inline <script> blocks, 43 inline on* handlers and 118 style
-    # attributes, so enforcing them today would break navigation, the Humi
-    # widget and the hero animations. The report-only policy is the exact
-    # policy to enforce once those move to external files.
+    # script-src and style-src must be stated explicitly. Omitting them does
+    # not disable them: they fall back to default-src 'self' and block every
+    # inline <script>, inline style attribute and CSS custom property the
+    # templates rely on (theme/js class, csrfToken, GTM, hero and workflow
+    # positioning). They carry 'unsafe-inline' until that inline code moves to
+    # external files; then switch to nonces or hashes and drop it.
     _csp_enforced = (
         "default-src 'self'; "
         "base-uri 'self'; "
@@ -1091,6 +1092,11 @@ def add_seo_headers(response):
         "connect-src 'self' https://www.google-analytics.com "
         "https://region1.google-analytics.com; "
         "frame-src 'self' https://www.googletagmanager.com; "
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' "
+        "https://www.googletagmanager.com https://cdn.tailwindcss.com "
+        "https://cdnjs.cloudflare.com; "
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com "
+        "https://cdnjs.cloudflare.com; "
         "manifest-src 'self'; "
         "upgrade-insecure-requests"
     )
