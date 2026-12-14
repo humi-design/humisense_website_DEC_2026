@@ -1,0 +1,74 @@
+[
+  {
+    "id": "agent-coordination",
+    "title": "Agent coordination and task decomposition",
+    "authors": [],
+    "institution": "Humisense",
+    "year": 2026,
+    "abstract": "How multi-step tasks should be split between deterministic workflow steps and model-driven decisions. The open question is not whether an agent can complete a task, but whether its failure modes are observable and recoverable.",
+    "keywords": [
+      "agents",
+      "decomposition",
+      "evaluation",
+      "reliability"
+    ],
+    "research_area": "Agentic systems",
+    "pdf_url": "",
+    "citation": "",
+    "status": "Ongoing"
+  },
+  {
+    "id": "document-understanding",
+    "title": "Document understanding for operational records",
+    "authors": [],
+    "institution": "Humisense",
+    "year": 2026,
+    "abstract": "Extraction accuracy on real business documents: purchase orders, quotations and specification sheets. Focus areas are table structure, unit handling and the validation step that decides whether an extracted value is safe to use.",
+    "keywords": [
+      "extraction",
+      "tables",
+      "validation",
+      "documents"
+    ],
+    "research_area": "Document AI",
+    "pdf_url": "",
+    "citation": "",
+    "status": "Ongoing"
+  },
+  {
+    "id": "evaluation-methods",
+    "title": "Evaluation methods for production AI systems",
+    "authors": [],
+    "institution": "Humisense",
+    "year": 2026,
+    "abstract": "Benchmark scores rarely predict behaviour on a specific business process. This work examines task-specific evaluation sets, confidence calibration and the review thresholds that decide when a human must confirm an output.",
+    "keywords": [
+      "evaluation",
+      "calibration",
+      "thresholds",
+      "production"
+    ],
+    "research_area": "Evaluation",
+    "pdf_url": "",
+    "citation": "",
+    "status": "Ongoing"
+  },
+  {
+    "id": "hybrid-automation",
+    "title": "When to use rules and when to use models",
+    "authors": [],
+    "institution": "Humisense",
+    "year": 2026,
+    "abstract": "A decision framework for workflow design. Deterministic logic is cheaper, faster and easier to audit; models handle variation and ambiguity. Most production systems need both, and the boundary between them is the design decision that matters.",
+    "keywords": [
+      "workflow",
+      "rules",
+      "architecture",
+      "hybrid"
+    ],
+    "research_area": "Applied architecture",
+    "pdf_url": "",
+    "citation": "",
+    "status": "Ongoing"
+  }
+]

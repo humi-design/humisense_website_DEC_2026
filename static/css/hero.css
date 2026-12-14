@@ -1,0 +1,253 @@
+/* ==========================================================================
+   HUMISENSE — signature hero
+   ==========================================================================
+
+   The first screen is a warm cream field. Type sits above, the live
+   Restaurant Growth Agent below. The purple gradient, the WebGL sculpture and
+   the particle network that used to occupy the right column are gone: the
+   demonstration carries the visual weight instead.
+
+   The field and typography are the services hero's: the section paints the
+   page ground itself rather than a hero-local tint, so the two first screens
+   match exactly in both themes and neither can drift from the other.
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* The page ground, not a hero-local tone: this is the same value the
+       services hero shows through its transparent section. Sourcing it from
+       --bg keeps the two heroes on one field in both themes without a second
+       palette to keep in sync. */
+    background: var(--bg);
+    color: var(--ink);
+    padding-top: calc(var(--nav-h) + clamp(1.25rem, 2.6vw, 2rem));
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* --- Frame --------------------------------------------------------------- */
+
+.hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.15rem, 2vw, 1.75rem);
+    width: 100%;
+    max-width: var(--shell-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* --- Type block ---------------------------------------------------------- */
+
+.hero__col {
+    max-width: 46rem;
+}
+
+/* --- Two-column layout --------------------------------------------------- */
+
+/* Type left, demonstration right, from 1181px up. The breakpoint matches the
+   component's own at 1180px: below it the demonstration folds its workflow
+   graph into one column, which in a half-width slot grows to over 1000px tall
+   and dwarfs the text. Side by side only while the demo can still render its
+   internal two-column body. */
+@media (min-width: 1181px) {
+    .hero__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+        align-items: center;
+        gap: clamp(1.5rem, 2.6vw, 3rem);
+    }
+
+    .hero__col {
+        max-width: none;
+    }
+}
+
+.hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 clamp(0.65rem, 1.1vw, 0.95rem);
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    /* Falls back to the muted ink so it stays readable on the dark ground;
+       the violet accent is applied only in light mode below. */
+    color: var(--ink-mute);
+}
+
+/* Small-text accent, matched to the services hero. Violet as text only clears
+   4.5:1 on the warm cream, so it is scoped to light mode like the equivalent
+   rule in environments.css. */
+html:not(.dark) .hero__eyebrow {
+    color: #6335c9;
+}
+
+.hero__eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.55;
+}
+
+.hero__title {
+    margin: 0 0 clamp(0.75rem, 1.2vw, 1.05rem);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.7vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: var(--ink);
+}
+
+/* The emphasised phrase carries the same three-tone accent gradient the
+   services hero uses, so the two first screens read as one system. */
+.hero__title em {
+    font-style: normal;
+    background: linear-gradient(
+        96deg,
+        var(--orange-ink) 0%,
+        var(--magenta-ink) 56%,
+        var(--blue-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero__lead {
+    margin: 0 0 clamp(1.05rem, 1.7vw, 1.45rem);
+    max-width: 40rem;
+    font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+    line-height: 1.65;
+    color: var(--ink-mute);
+}
+
+.hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+/* --- Demonstration ------------------------------------------------------- */
+
+.hero__demo {
+    position: relative;
+    width: 100%;
+}
+
+/* In the right-hand column the component renders at roughly 0.7 of its design
+   width. Its type sizes are fixed in px, so they do not follow the box: the
+   labels stay at their designed size and the nodes reflow instead. That is the
+   behaviour wanted here — the demonstration reads as a whole product surface
+   at a smaller footprint, rather than as a shrunken screenshot. */
+.hero__demo .rga {
+    width: 100%;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 720px) {
+    .hero {
+        padding-top: calc(var(--nav-h) + 1.4rem);
+    }
+
+    .hero__title {
+        font-size: clamp(1.85rem, 8.4vw, 2.5rem);
+        letter-spacing: -0.028em;
+    }
+
+    .hero__cta {
+        gap: 0.55rem;
+    }
+
+    .hero__cta .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   DARK THEME
+   The base rules read --bg and --ink, which already carry the dark values, so
+   the field and title invert on their own. Only the two values that are not
+   tokens need stating: the small-text accent (violet falls to 3.9:1 on the
+   dark ground) and the emphasis gradient, which uses the dark-theme ink
+   variants. The demonstration keeps its own light interface in both themes —
+   it is a product screenshot, and inverting a product UI would misrepresent
+   it.
+   ========================================================================== */
+
+.dark .hero__title em {
+    background: linear-gradient(
+        96deg,
+        var(--orange-ink) 0%,
+        var(--magenta-ink) 56%,
+        var(--blue-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .hero *::before,
+    .hero *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* ==========================================================================
+   PRODUCT PLATES
+   Original generated artwork for product pages and cards. Pure SVG with no
+   request cost; the aspect ratio is fixed so it never shifts layout.
+   ========================================================================== */
+
+.product-plate {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    aspect-ratio: 4 / 3;
+    background: var(--c-deep-blue);
+    box-shadow: 0 24px 60px -32px rgba(11, 13, 11, 0.55);
+}
+
+.product-plate svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Cards get a cropped band of the plate as a header, which gives the grid
+   a colour anchor without adding a request. */
+.product-card__plate {
+    margin: calc(clamp(1.5rem, 2.6vw, 2rem) * -1) calc(clamp(1.5rem, 2.6vw, 2rem) * -1) 0;
+    overflow: hidden;
+    aspect-ratio: 16 / 7;
+    border-bottom: 1px solid var(--line);
+}
+
+.product-card__plate svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 640px) {
+    .product-plate { aspect-ratio: 3 / 2; }
+    .product-card__plate { aspect-ratio: 2 / 1; }
+}

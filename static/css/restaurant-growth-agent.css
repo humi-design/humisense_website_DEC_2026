@@ -1,0 +1,1559 @@
+/* ==========================================================================
+   RESTAURANT GROWTH AGENT — homepage hero demonstration
+   ==========================================================================
+
+   Self-contained. Every selector is scoped under .rga so nothing here can
+   leak into the rest of the site. Brand tokens are read from :root and are
+   never redefined.
+
+   Sections
+   01. Frame and chrome
+   02. Status rail
+   03. Workflow graph
+   04. Stage panel shell
+   05. QR menu
+   06. Conversational menu
+   07. Intelligence, trends, proposals
+   08. WhatsApp preview and delivery track
+   09. Analytics
+   10. Execution console
+   11. Controls
+   12. Responsive
+   13. Reduced motion
+   ========================================================================== */
+
+.rga {
+    /* Local aliases only. The palette itself lives in humi.css :root. */
+    --rga-ink: #171714;
+    --rga-ink-mute: #5f5f57;
+    --rga-ink-faint: #6f6f66;
+    --rga-line: rgba(23, 23, 20, 0.13);
+    --rga-line-soft: rgba(23, 23, 20, 0.07);
+    --rga-paper: #fffdf7;
+    --rga-paper-sink: #f4efe2;
+    --rga-gold: #c9a227;
+    --rga-gold-soft: #f3c94f;
+    --rga-gold-wash: #fbeec8;
+    --rga-green: #2f7d4f;
+    --rga-green-wash: #e6f2ea;
+    --rga-red: #a8430f;
+    --rga-red-wash: #fdeee4;
+    --rga-blue: #153a9a;
+    --rga-blue-wash: #e7ecfa;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--rga-line);
+    border-radius: 14px;
+    background: var(--rga-paper);
+    color: var(--rga-ink);
+    box-shadow:
+        0 1px 2px rgba(23, 23, 20, 0.04),
+        0 18px 48px -28px rgba(23, 23, 20, 0.28);
+    font-family: var(--font-sans);
+    text-align: left;
+}
+
+/* ==========================================================================
+   01. FRAME AND CHROME
+   ========================================================================== */
+
+.rga__chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rga-line);
+    background: linear-gradient(180deg, #fffefb, var(--rga-paper-sink));
+}
+
+.rga__ident {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+}
+
+.rga__glyph {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: var(--rga-ink);
+    color: var(--rga-gold-soft);
+}
+
+.rga__ident-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rga__name {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.rga__path {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--rga-ink-faint);
+    line-height: 1.3;
+}
+
+.rga__meta {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+}
+
+.rga__meta-item {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.rga__meta-key {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+}
+
+.rga__meta-val {
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.rga__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.6rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 999px;
+    background: var(--rga-paper);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--rga-ink-mute);
+    white-space: nowrap;
+}
+
+.rga__live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--rga-gold);
+    box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.5);
+}
+
+.rga[data-state='running'] .rga__live-dot {
+    animation: rga-ping 1.8s ease-out infinite;
+}
+
+@keyframes rga-ping {
+    0%   { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.55); }
+    70%  { box-shadow: 0 0 0 7px rgba(201, 162, 39, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+}
+
+/* ==========================================================================
+   02. STATUS RAIL
+   ========================================================================== */
+
+.rga__rail {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--rga-line-soft);
+    background: var(--rga-paper);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    flex-wrap: wrap;
+}
+
+.rga__rail-state {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rga-ink);
+    white-space: nowrap;
+}
+
+.rga__rail-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--rga-ink-faint);
+    flex-shrink: 0;
+}
+
+.rga__rail-detail {
+    color: var(--rga-ink-mute);
+    min-width: 0;
+}
+
+.rga__rail-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--rga-ink-faint);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   03. WORKFLOW GRAPH
+   ========================================================================== */
+
+.rga__body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: stretch;
+    border-bottom: 1px solid var(--rga-line);
+    min-height: 0;
+}
+
+.rga__flow {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.85rem;
+    border-right: 1px solid var(--rga-line);
+    background:
+        radial-gradient(circle at 1px 1px, rgba(23, 23, 20, 0.07) 1px, transparent 0)
+        0 0 / 14px 14px,
+        var(--rga-paper-sink);
+}
+
+.rga__wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.rga__wires path {
+    fill: none;
+    stroke: rgba(23, 23, 20, 0.16);
+    stroke-width: 1.4;
+}
+
+.rga__wires path[data-lit='1'] {
+    stroke: var(--rga-gold);
+    stroke-width: 1.8;
+}
+
+.rga-node {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.55rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 8px;
+    background: var(--rga-paper);
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.rga-node:hover {
+    border-color: rgba(23, 23, 20, 0.28);
+}
+
+.rga-node:focus-visible {
+    outline: 2px solid var(--rga-blue);
+    outline-offset: 2px;
+}
+
+.rga-node__icon {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--rga-paper-sink);
+    color: var(--rga-ink-mute);
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.rga-node__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.rga-node__label {
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rga-node__desc {
+    font-size: 0.66rem;
+    color: var(--rga-ink-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rga-node__status {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+    white-space: nowrap;
+}
+
+/* --- Node status --- */
+
+.rga-node[data-status='processing'] {
+    border-color: var(--rga-gold);
+    background: #fffdf3;
+    box-shadow: 0 0 0 3px rgba(243, 201, 79, 0.16);
+}
+
+.rga-node[data-status='processing'] .rga-node__icon {
+    background: var(--rga-gold-wash);
+    color: #8a6410;
+}
+
+.rga-node[data-status='processing'] .rga-node__status {
+    color: #8a6410;
+}
+
+.rga-node[data-status='completed'] .rga-node__icon {
+    background: var(--rga-green-wash);
+    color: var(--rga-green);
+}
+
+.rga-node[data-status='completed'] .rga-node__status {
+    color: var(--rga-green);
+}
+
+.rga-node[data-status='approval'] {
+    border-color: var(--rga-blue);
+    background: #f7f9ff;
+}
+
+.rga-node[data-status='approval'] .rga-node__icon {
+    background: var(--rga-blue-wash);
+    color: var(--rga-blue);
+}
+
+.rga-node[data-status='approval'] .rga-node__status {
+    color: var(--rga-blue);
+}
+
+.rga-node[data-status='rejected'] .rga-node__icon {
+    background: var(--rga-red-wash);
+    color: var(--rga-red);
+}
+
+.rga-node[data-status='rejected'] .rga-node__status {
+    color: var(--rga-red);
+}
+
+.rga-node[aria-current='true'] {
+    box-shadow: 0 0 0 2px var(--rga-ink) inset;
+}
+
+/* ==========================================================================
+   04. STAGE PANEL SHELL
+   ========================================================================== */
+
+.rga__stage {
+    display: flex;
+    flex-direction: column;
+    padding: 0.85rem 1rem 1rem;
+    background: var(--rga-paper);
+    min-width: 0;
+}
+
+.rga-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    animation: rga-panel-in 0.24s ease both;
+}
+
+.rga-panel[hidden] {
+    display: none;
+}
+
+@keyframes rga-panel-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.rga-panel__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.rga-panel__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--rga-gold);
+}
+
+.rga-panel__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.rga-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--rga-line-soft);
+    border-left: 2px solid var(--rga-line);
+    border-radius: 0 6px 6px 0;
+    background: var(--rga-paper-sink);
+    font-size: 0.68rem;
+    line-height: 1.5;
+    color: var(--rga-ink-mute);
+}
+
+.rga-note svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    opacity: 0.6;
+}
+
+.rga-note--warn {
+    border-left-color: var(--rga-gold);
+}
+
+/* ==========================================================================
+   05. QR MENU
+   ========================================================================== */
+
+.rga-menu__search {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.55rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 7px;
+    background: var(--rga-paper-sink);
+    color: var(--rga-ink-faint);
+}
+
+.rga-menu__search input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.76rem;
+    color: var(--rga-ink);
+    outline: none;
+}
+
+.rga-menu__cats {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.rga-chip {
+    padding: 0.24rem 0.55rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 999px;
+    background: var(--rga-paper);
+    font: inherit;
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--rga-ink-mute);
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    white-space: nowrap;
+}
+
+.rga-chip:hover {
+    border-color: rgba(23, 23, 20, 0.3);
+    color: var(--rga-ink);
+}
+
+.rga-chip[aria-pressed='true'] {
+    background: var(--rga-ink);
+    border-color: var(--rga-ink);
+    color: var(--rga-paper);
+}
+
+.rga-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-height: 15.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.rga-dish {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.45rem;
+    border: 1px solid var(--rga-line-soft);
+    border-radius: 8px;
+    background: var(--rga-paper);
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.rga-dish[hidden] {
+    display: none;
+}
+
+.rga-dish[data-highlight='1'] {
+    border-color: var(--rga-gold);
+    background: #fffdf3;
+}
+
+/* Dish art is drawn, not photographed — no stock imagery, no invented photos. */
+.rga-dish__plate,
+.rga-combo__art {
+    position: relative;
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(23, 23, 20, 0.1);
+    background:
+        radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.9), transparent 46%),
+        var(--plate-a, #e8c79a);
+    box-shadow: inset 0 -6px 12px -8px rgba(23, 23, 20, 0.5);
+    overflow: hidden;
+}
+
+.rga-dish__plate::after,
+.rga-combo__art::after {
+    content: '';
+    position: absolute;
+    inset: 26%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 40% 35%, var(--plate-b, #c8552b), transparent 68%),
+        var(--plate-c, #8f3b1c);
+    opacity: 0.92;
+}
+
+.rga-dish__plate[data-tone='chilli'],
+.rga-combo__art[data-tone='chilli'] { --plate-a: #f0d9b5; --plate-b: #cf4a22; --plate-c: #9c3216; }
+
+.rga-dish__plate[data-tone='butter'],
+.rga-combo__art[data-tone='butter'] { --plate-a: #f4e3c4; --plate-b: #e08c3a; --plate-c: #b4631f; }
+
+.rga-dish__plate[data-tone='smoke'],
+.rga-combo__art[data-tone='smoke'] { --plate-a: #e8dcc8; --plate-b: #a85c2e; --plate-c: #74401f; }
+
+.rga-dish__plate[data-tone='gold'],
+.rga-combo__art[data-tone='gold'] { --plate-a: #f6e6bd; --plate-b: #d8a63a; --plate-c: #a87c22; }
+
+.rga-dish__plate[data-tone='cool'],
+.rga-combo__art[data-tone='cool'] { --plate-a: #e4efe6; --plate-b: #6ea87b; --plate-c: #3f7350; }
+
+.rga-dish__plate[data-tone='cream'],
+.rga-combo__art[data-tone='cream'] { --plate-a: #f7edd6; --plate-b: #e3c268; --plate-c: #b99638; }
+
+.rga-dish__plate[data-tone='cocoa'],
+.rga-combo__art[data-tone='cocoa'] { --plate-a: #e7d8c8; --plate-b: #6b4230; --plate-c: #432619; }
+
+.rga-dish__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    flex: 1;
+}
+
+.rga-dish__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.rga-dish__name {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: -0.005em;
+}
+
+.rga-dish__price {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rga-dish__desc {
+    font-size: 0.66rem;
+    line-height: 1.45;
+    color: var(--rga-ink-mute);
+}
+
+.rga-dish__tags {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    margin-top: 0.1rem;
+}
+
+.rga-dish__tags span {
+    padding: 0.06rem 0.34rem;
+    border-radius: 3px;
+    background: var(--rga-paper-sink);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+}
+
+.rga-menu__empty {
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px dashed var(--rga-line);
+    border-radius: 7px;
+    font-size: 0.72rem;
+    color: var(--rga-ink-mute);
+    text-align: center;
+}
+
+.rga-menu__empty[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   06. CONVERSATIONAL MENU
+   ========================================================================== */
+
+.rga-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-height: 13rem;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+    scrollbar-width: thin;
+}
+
+.rga-chat__row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+}
+
+.rga-chat__row--me {
+    flex-direction: row-reverse;
+}
+
+.rga-chat__avatar {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--rga-ink);
+    color: var(--rga-gold-soft);
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 700;
+}
+
+.rga-chat__bubble {
+    margin: 0;
+    padding: 0.45rem 0.65rem;
+    border-radius: 10px 10px 10px 3px;
+    background: var(--rga-paper-sink);
+    font-size: 0.73rem;
+    line-height: 1.5;
+    max-width: 88%;
+}
+
+.rga-chat__row--me .rga-chat__bubble {
+    border-radius: 10px 10px 3px 10px;
+    background: var(--rga-ink);
+    color: var(--rga-paper);
+}
+
+.rga-chat__typing {
+    display: inline-flex;
+    gap: 3px;
+    align-items: center;
+    padding: 0.5rem 0.65rem;
+}
+
+.rga-chat__typing span {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rga-ink-faint);
+    animation: rga-typing 1.1s ease-in-out infinite;
+}
+
+.rga-chat__typing span:nth-child(2) { animation-delay: 0.15s; }
+.rga-chat__typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes rga-typing {
+    0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+    30%           { opacity: 1;   transform: translateY(-2px); }
+}
+
+.rga-chat__prompts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.rga-chip--ask {
+    text-align: left;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+.rga-chat__form {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.3rem 0.3rem 0.6rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 999px;
+    background: var(--rga-paper-sink);
+}
+
+.rga-chat__form input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.75rem;
+    color: var(--rga-ink);
+    outline: none;
+}
+
+.rga-chat__send {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--rga-ink);
+    color: var(--rga-paper);
+    cursor: pointer;
+}
+
+.rga-chat__send:hover {
+    background: var(--rga-gold);
+    color: var(--rga-ink);
+}
+
+/* ==========================================================================
+   07. INTELLIGENCE, TRENDS, PROPOSALS
+   ========================================================================== */
+
+.rga-insights {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rga-line-soft);
+}
+
+.rga-insight {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--rga-line-soft);
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.rga-insight__label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+    padding-top: 0.1rem;
+}
+
+.rga-insight__value {
+    color: var(--rga-ink);
+}
+
+.rga-trends {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rga-trend {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+}
+
+.rga-trend__name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rga-trend__bar {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--rga-paper-sink);
+    overflow: hidden;
+}
+
+.rga-trend__bar > span {
+    display: block;
+    height: 100%;
+    width: var(--w, 50%);
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rga-gold-soft), var(--rga-gold));
+}
+
+.rga-trend__dir {
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rga-green);
+    white-space: nowrap;
+}
+
+.rga-proposal {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.7rem;
+    border: 1px solid var(--rga-gold);
+    border-radius: 9px;
+    background: linear-gradient(180deg, #fffdf3, var(--rga-paper));
+}
+
+.rga-proposal__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #8a6410;
+}
+
+.rga-proposal__text {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.rga-combo {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem;
+    border: 1px solid var(--rga-line-soft);
+    border-radius: 8px;
+    background: var(--rga-paper);
+}
+
+.rga-combo__art {
+    width: 30px;
+    height: 30px;
+}
+
+.rga-combo__plus {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--rga-ink-faint);
+}
+
+.rga-combo__meta {
+    display: flex;
+    flex-direction: column;
+    margin-left: auto;
+    text-align: right;
+    line-height: 1.3;
+}
+
+.rga-combo__name {
+    font-size: 0.7rem;
+    font-weight: 650;
+}
+
+.rga-combo__price {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--rga-ink-mute);
+}
+
+.rga-combo__price s {
+    color: var(--rga-ink-faint);
+}
+
+.rga-proposal__actions {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.rga-btn {
+    padding: 0.36rem 0.8rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 999px;
+    background: var(--rga-paper);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--rga-ink-mute);
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.rga-btn:hover {
+    border-color: rgba(23, 23, 20, 0.3);
+    color: var(--rga-ink);
+}
+
+.rga-btn--go {
+    background: var(--rga-ink);
+    border-color: var(--rga-ink);
+    color: var(--rga-paper);
+}
+
+.rga-btn--go:hover {
+    background: var(--rga-gold);
+    border-color: var(--rga-gold);
+    color: var(--rga-ink);
+}
+
+.rga-btn[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.rga-proposal__verdict {
+    margin: 0;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.rga-proposal__verdict[hidden] {
+    display: none;
+}
+
+.rga-proposal__verdict[data-tone='ok'] {
+    background: var(--rga-green-wash);
+    color: var(--rga-green);
+}
+
+.rga-proposal__verdict[data-tone='no'] {
+    background: var(--rga-red-wash);
+    color: var(--rga-red);
+}
+
+.rga-facts {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    border-top: 1px solid var(--rga-line-soft);
+}
+
+.rga-facts > div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid var(--rga-line-soft);
+    font-size: 0.7rem;
+    line-height: 1.45;
+}
+
+.rga-facts dt {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+    padding-top: 0.15rem;
+}
+
+.rga-facts dd {
+    margin: 0;
+}
+
+/* ==========================================================================
+   08. WHATSAPP PREVIEW AND DELIVERY TRACK
+   ========================================================================== */
+
+.rga-wa {
+    border: 1px solid var(--rga-line);
+    border-radius: 9px;
+    overflow: hidden;
+    background: #ece5dd;
+}
+
+.rga-wa__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.6rem;
+    background: #075e54;
+    color: #fff;
+}
+
+.rga-wa__avatar {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 700;
+}
+
+.rga-wa__who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.rga-wa__name {
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+.rga-wa__sub {
+    font-size: 0.58rem;
+    opacity: 0.8;
+}
+
+.rga-wa__thread {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    padding: 0.6rem;
+}
+
+.rga-wa__bubble {
+    margin: 0;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px 8px 2px 8px;
+    background: #dcf8c6;
+    font-size: 0.71rem;
+    line-height: 1.5;
+    color: #1a1a17;
+    max-width: 92%;
+    box-shadow: 0 1px 1px rgba(23, 23, 20, 0.12);
+}
+
+.rga-wa__time {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5f6b63;
+}
+
+.rga-track {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rga-track__step {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0;
+    font-size: 0.71rem;
+    color: var(--rga-ink-faint);
+    transition: color 0.2s ease;
+}
+
+.rga-track__dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--rga-line);
+    border-radius: 50%;
+    background: var(--rga-paper);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rga-track__step[data-done='1'] {
+    color: var(--rga-ink);
+}
+
+.rga-track__step[data-done='1'] .rga-track__dot {
+    background: var(--rga-green);
+    border-color: var(--rga-green);
+}
+
+.rga-queue {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rga-line-soft);
+}
+
+.rga-queue__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--rga-line-soft);
+    font-size: 0.72rem;
+}
+
+.rga-queue__state {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+}
+
+.rga-queue__state[data-tone='ok'] { color: var(--rga-green); }
+.rga-queue__state[data-tone='no'] { color: var(--rga-red); }
+
+/* ==========================================================================
+   09. ANALYTICS
+   ========================================================================== */
+
+.rga-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+    border-top: 1px solid var(--rga-line-soft);
+    border-left: 1px solid var(--rga-line-soft);
+}
+
+.rga-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.55rem 0.6rem;
+    border-right: 1px solid var(--rga-line-soft);
+    border-bottom: 1px solid var(--rga-line-soft);
+}
+
+.rga-metric__val {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+}
+
+.rga-metric__label {
+    font-size: 0.6rem;
+    line-height: 1.35;
+    color: var(--rga-ink-faint);
+}
+
+/* ==========================================================================
+   10. EXECUTION CONSOLE
+   ========================================================================== */
+
+.rga__console {
+    display: flex;
+    flex-direction: column;
+    background: #14150f;
+    color: #d9d6c8;
+    border-bottom: 1px solid var(--rga-line);
+}
+
+.rga__console-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: 0.4rem 0.85rem;
+    border-bottom: 1px solid rgba(247, 240, 223, 0.1);
+    flex-wrap: wrap;
+}
+
+.rga__console-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #f3c94f;
+}
+
+.rga__console-pulse {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f3c94f;
+}
+
+.rga[data-state='running'] .rga__console-pulse {
+    animation: rga-blink 1.1s steps(2, end) infinite;
+}
+
+@keyframes rga-blink {
+    50% { opacity: 0.25; }
+}
+
+.rga__console-tag {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(247, 240, 223, 0.42);
+}
+
+.rga-log {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0.5rem 0.85rem 0.6rem;
+    list-style: none;
+    height: 9.5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    font-family: var(--font-mono);
+    font-size: 0.635rem;
+    line-height: 1.65;
+}
+
+.rga-log__line {
+    display: flex;
+    gap: 0.45rem;
+    animation: rga-log-in 0.2s ease both;
+}
+
+@keyframes rga-log-in {
+    from { opacity: 0; transform: translateY(2px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.rga-log__tag {
+    flex-shrink: 0;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #8d8d84;
+    min-width: 5.6rem;
+}
+
+.rga-log__text {
+    color: #c9c6b8;
+    min-width: 0;
+}
+
+/* Agent colours, one per workflow step. Kept low-saturation so the console
+   stays legible on a dark field. */
+.rga-log__line[data-kind='system']       .rga-log__tag { color: #7f8078; }
+.rga-log__line[data-kind='qr']           .rga-log__tag { color: #d9a928; }
+.rga-log__line[data-kind='menu-ai']      .rga-log__tag { color: #e0a35f; }
+.rga-log__line[data-kind='customer']     .rga-log__tag { color: #c9a3e8; }
+.rga-log__line[data-kind='intel']        .rga-log__tag { color: #6fc2d8; }
+.rga-log__line[data-kind='trend']        .rga-log__tag { color: #8ed17a; }
+.rga-log__line[data-kind='campaign']     .rga-log__tag { color: #f0b8c8; }
+.rga-log__line[data-kind='approval']     .rga-log__tag { color: #8fa9f0; }
+.rga-log__line[data-kind='whatsapp']     .rga-log__tag { color: #62d2a2; }
+.rga-log__line[data-kind='analytics']    .rga-log__tag { color: #e8cf72; }
+.rga-log__line[data-kind='halt']         .rga-log__tag { color: #e0855a; }
+
+.rga-log__line[data-kind='halt'] .rga-log__text {
+    color: #f0b8a8;
+}
+
+/* ==========================================================================
+   11. CONTROLS
+   ========================================================================== */
+
+.rga__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+    padding: 0.6rem 0.85rem;
+    background: var(--rga-paper-sink);
+}
+
+.rga-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.36rem 0.72rem;
+    border: 1px solid var(--rga-line);
+    border-radius: 999px;
+    background: var(--rga-paper);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--rga-ink-mute);
+    cursor: pointer;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.rga-ctrl:hover {
+    border-color: rgba(23, 23, 20, 0.3);
+    color: var(--rga-ink);
+}
+
+.rga-ctrl:focus-visible {
+    outline: 2px solid var(--rga-blue);
+    outline-offset: 2px;
+}
+
+.rga-ctrl--play {
+    background: var(--rga-ink);
+    border-color: var(--rga-ink);
+    color: var(--rga-paper);
+}
+
+.rga-ctrl--play:hover {
+    background: var(--rga-gold);
+    border-color: var(--rga-gold);
+    color: var(--rga-ink);
+}
+
+.rga-ctrl[disabled] {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.rga-ctrl[aria-pressed='true'] {
+    background: var(--rga-ink);
+    border-color: var(--rga-ink);
+    color: var(--rga-paper);
+}
+
+.rga__controls-spacer {
+    flex: 1;
+}
+
+.rga__controls-note {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--rga-ink-faint);
+}
+
+.rga-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   12. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+    .rga__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rga__flow {
+        border-right: 0;
+        border-bottom: 1px solid var(--rga-line);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.35rem;
+    }
+
+    /* Horizontal connectors are drawn from live positions, so the wire layer
+       is hidden once the graph wraps — a wrapped grid has no single spine. */
+    .rga__wires {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .rga__chrome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.6rem;
+    }
+
+    .rga__meta {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.6rem;
+    }
+
+    .rga__flow {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rga__rail {
+        gap: 0.4rem;
+        padding: 0.5rem 0.8rem;
+    }
+
+    .rga__rail-count {
+        margin-left: 0;
+    }
+
+    .rga__stage {
+        padding: 0.75rem 0.8rem 0.9rem;
+    }
+
+    .rga-menu__list {
+        max-height: 17rem;
+    }
+
+    .rga-log {
+        height: 11rem;
+        font-size: 0.6rem;
+        padding: 0.5rem 0.7rem;
+    }
+
+    .rga-log__tag {
+        min-width: 4.8rem;
+    }
+
+    .rga-insight,
+    .rga-facts > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.1rem;
+    }
+
+    .rga-trend {
+        grid-template-columns: minmax(0, 1fr) auto;
+        row-gap: 0.2rem;
+    }
+
+    .rga-trend__bar {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .rga__controls {
+        gap: 0.3rem;
+    }
+
+    .rga-ctrl {
+        flex: 1 1 auto;
+        justify-content: center;
+        min-height: 34px;
+    }
+
+    .rga__controls-spacer {
+        display: none;
+    }
+
+    .rga__controls-note {
+        width: 100%;
+        text-align: center;
+        padding-top: 0.2rem;
+    }
+}
+
+/* ==========================================================================
+   13. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .rga *,
+    .rga *::before,
+    .rga *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+
+    .rga-panel {
+        animation: none;
+    }
+
+    .rga-log__line {
+        animation: none;
+    }
+}

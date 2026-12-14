@@ -1,0 +1,1415 @@
+/* ==========================================================================
+   HUMISENSE — Page heroes
+   A distinct animated composition per page, sharing one type scale, one
+   spacing rhythm and one palette. Loaded on every public template.
+
+   Structure
+   01. Palette additions
+   02. Shared frame, type and motion primitives
+   03. Variants: kinetic  — home
+   04. Variants: lattice  — services
+   05. Variants: showcase — products
+   06. Variants: flow     — solutions / automation
+   07. Variants: grid     — academy
+   08. Variants: data     — research
+   09. Variants: story    — about
+   10. Variants: signal   — contact
+   11. Detail pages: slate, course
+   12. Responsive
+   13. Reduced motion
+   ========================================================================== */
+
+/* ==========================================================================
+   01. PALETTE BRIDGE
+   The warm palette is defined once, in humi.css :root, and is now the
+   brand's primary accent set. This file only aliases hero-local names so
+   hero styles stay readable; it must not redefine the palette, or the two
+   definitions drift apart in dark mode.
+   ========================================================================== */
+
+:root {
+    --sun: #f6cf5c;
+    --cream: #f7f1e4;
+    --charcoal: #14161c;
+
+    --hero-ink: var(--ink);
+    --hero-mute: var(--ink-mute);
+    --hero-hair: var(--line-strong);
+}
+
+.dark {
+    --sun: #ffd97a;
+    --cream: #22201c;
+    --charcoal: #f3ede0;
+
+    --hero-ink: var(--ink);
+    --hero-mute: var(--ink-mute);
+    --hero-hair: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   02. SHARED FRAME
+   ========================================================================== */
+
+.page-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(34rem, 78svh, 52rem);
+    padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 4.5rem));
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+    overflow: hidden;
+    isolation: isolate;
+    border-bottom: 1px solid var(--hero-hair);
+}
+
+.page-hero__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--shell-wide);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+/* Two-column compositions put copy beside the visual; single-column ones
+   centre the copy and let the visual run behind it. */
+.page-hero--split .page-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.page-hero__col { min-width: 0; }
+
+.page-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+    margin: 0 0 var(--sp-4);
+}
+
+.page-hero__eyebrow::before {
+    content: '';
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+/* Oversized display type. Fluid, but never so large that a long word in a
+   translated string can widen the page — wrapping is always allowed. */
+.page-hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6.6vw, 5.4rem);
+    font-weight: 600;
+    /* 1.02 keeps ascenders and descenders clear of the line above at 86px.
+       0.98 looked cramped once the title wrapped to three lines. Tracking is
+       eased to -0.03em: -0.04em closed the counters in Sora's lowercase. */
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--sp-5);
+    max-width: 20ch;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    color: var(--hero-ink);
+}
+
+/* The emphasised phrase in the H1 is set in the deep warm tones. The bright
+   enamel versions of these hues measure 2.9:1 against warm white, which fails
+   even the 3:1 large-text threshold; the -ink tones hold 5.8:1 and read richer
+   at display size anyway. */
+.page-hero__title em,
+.page-hero__title .is-accent {
+    font-style: normal;
+    background: linear-gradient(
+        96deg,
+        var(--orange-ink) 0%,
+        var(--magenta-ink) 56%,
+        var(--blue-deep) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.page-hero--warm .page-hero__title em,
+.page-hero--warm .page-hero__title .is-accent {
+    background: linear-gradient(
+        96deg,
+        var(--mustard-ink) 0%,
+        var(--orange-ink) 50%,
+        var(--magenta-ink) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.page-hero__lead {
+    font-size: var(--t-lg);
+    line-height: 1.6;
+    color: var(--hero-mute);
+    max-width: 46ch;
+    margin: 0 0 var(--sp-6);
+}
+
+.page-hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: var(--sp-6);
+}
+
+.page-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-5);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--hero-hair);
+    margin: 0;
+}
+
+.page-hero__meta > div { min-width: 0; }
+
+.page-hero__meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+    margin-bottom: 0.3rem;
+}
+
+.page-hero__meta dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--t-sm);
+    font-weight: 500;
+    color: var(--hero-ink);
+}
+
+/* --- Optional banner backdrop ------------------------------------------
+   A page that supplies its own photography keeps it, dimmed hard enough that
+   the type still passes contrast. The scrim is not optional: an undimmed
+   photo behind display type fails readability more often than not. */
+.page-hero__banner {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.page-hero__banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.page-hero__banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(100deg, var(--hero-bg) 6%, rgba(8, 12, 28, 0.86) 46%, rgba(8, 12, 28, 0.55) 100%);
+}
+
+/* --- Caller block -------------------------------------------------------
+   Escape hatch for a page with real, page-specific furniture (an instructor
+   card, a seat counter). The page owns the markup; the frame owns position. */
+.page-hero__caller {
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--hero-hair);
+}
+
+.page-hero__caller :is(h2, h3, p) { margin-top: 0; }
+
+.page-hero__caller :is(a, button) { font-size: var(--t-sm); }
+
+/* --- Word-mask reveal ---------------------------------------------------
+   The headline is split into word spans. Each sits in an overflow-clipped
+   box, so the entrance reads as type rising out of an edge rather than
+   simply fading in. Unwrapped text stays visible if JS never runs. */
+
+.hero-split { display: block; }
+
+.hero-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    /* descenders (g, y, p) must not be clipped by the mask */
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+}
+
+.hero-word > span {
+    display: inline-block;
+    transform: translate3d(0, 110%, 0) rotate(2.5deg);
+    opacity: 0;
+    transition:
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+    will-change: transform;
+}
+
+.hero-word > span > em { font-style: normal; }
+
+.js .page-hero.is-in .hero-word > span,
+.js .hero-word.is-revealed > span {
+    transform: none;
+    opacity: 1;
+}
+
+.page-hero__fade {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+        opacity 800ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 800ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.js .page-hero.is-in .page-hero__fade { opacity: 1; transform: none; }
+
+/* Without JS the type must already be in place. */
+html:not(.js) .hero-word > span,
+html:not(.js) .page-hero__fade { opacity: 1; transform: none; }
+
+/* --- Ambient motion ------------------------------------------------------ */
+
+@keyframes hero-drift {
+    0%   { transform: translate3d(0, 0, 0) scale(1); }
+    50%  { transform: translate3d(2.5%, -3%, 0) scale(1.06); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes hero-pulse {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    50%      { opacity: 0.9;  transform: scale(1.12); }
+}
+
+@keyframes hero-sweep {
+    0%   { transform: translateX(-120%) skewX(-14deg); }
+    100% { transform: translateX(320%) skewX(-14deg); }
+}
+
+@keyframes hero-marquee {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes hero-dash {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes hero-bar {
+    0%, 100% { transform: scaleY(0.35); }
+    50%      { transform: scaleY(1); }
+}
+
+/* ==========================================================================
+   03. KINETIC — home
+   Oversized layered wordmark: three offset colour plates behind a solid
+   word, drifting slowly and shearing apart on scroll.
+   ========================================================================== */
+
+.hero-kinetic__stage {
+    position: relative;
+    margin: 0 0 clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 0.8;
+}
+
+.hero-kinetic__word {
+    position: relative;
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3.4rem, 13.2vw, 12rem);
+    letter-spacing: -0.055em;
+    line-height: 0.82;
+    color: var(--hero-ink);
+}
+
+/* The three offset plates. The word inside is duplicated so each plate can
+   paint its own gradient. Each plate keeps its own base offset inside the
+   keyframes, so the idle drift preserves the stack. Scroll parallax is
+   applied to .hero-kinetic__stage instead, which carries no animation of
+   its own - a transform on the plate would lose to the animation. */
+.hero-kinetic__plate {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    opacity: 0.85;
+    will-change: transform;
+}
+
+.hero-kinetic__plate--a {
+    background-image: linear-gradient(120deg, var(--mustard), var(--sun));
+    animation: plate-drift-a 13s ease-in-out infinite;
+}
+
+.hero-kinetic__plate--b {
+    background-image: linear-gradient(120deg, var(--orange), var(--mustard-deep));
+    animation: plate-drift-b 16s ease-in-out infinite reverse;
+}
+
+.hero-kinetic__plate--c {
+    background-image: linear-gradient(120deg, var(--magenta), var(--violet));
+    animation: plate-drift-c 19s ease-in-out infinite;
+}
+
+@keyframes plate-drift-a {
+    0%, 100% { transform: translate3d(-0.022em, 0.012em, 0) scale(1); }
+    50%      { transform: translate3d(-0.012em, 0.004em, 0) scale(1.012); }
+}
+
+@keyframes plate-drift-b {
+    0%, 100% { transform: translate3d(0.018em, -0.01em, 0) scale(1); }
+    50%      { transform: translate3d(0.028em, -0.018em, 0) scale(1.012); }
+}
+
+@keyframes plate-drift-c {
+    0%, 100% { transform: translate3d(0.03em, 0.02em, 0) scale(1); }
+    50%      { transform: translate3d(0.04em, 0.028em, 0) scale(1.014); }
+}
+
+.hero-kinetic__rule {
+    position: relative;
+    height: 3px;
+    margin-top: 0.4rem;
+    background: linear-gradient(90deg, var(--mustard), var(--orange), var(--magenta), transparent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 420ms;
+}
+
+.page-hero.is-in .hero-kinetic__rule { transform: scaleX(1); }
+
+/* Floating instrument panels, drifting over the composition. */
+.hero-kinetic__float {
+    position: absolute;
+    z-index: 1;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: var(--shadow-md);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--hero-mute);
+    animation: hero-drift 11s ease-in-out infinite;
+}
+
+.hero-kinetic__float strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--hero-ink);
+    margin-bottom: 0.3rem;
+}
+
+.hero-kinetic__float--a { top: 16%; right: 4%; }
+.hero-kinetic__float--b { bottom: 18%; right: 12%; animation-delay: -4s; }
+
+/* ==========================================================================
+   04. LATTICE — services
+   A node lattice: connections draw themselves in, nodes pulse in sequence,
+   tying engineering, AI and automation together.
+   ========================================================================== */
+
+.hero-lattice {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+}
+
+.hero-lattice svg { width: 100%; height: 100%; overflow: visible; }
+
+.hero-lattice__link {
+    fill: none;
+    stroke: var(--hero-hair);
+    stroke-width: 1;
+    stroke-dasharray: 260;
+    stroke-dashoffset: 260;
+}
+
+.page-hero.is-in .hero-lattice__link {
+    animation: hero-dash 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--d, 0ms);
+}
+
+.hero-lattice__node {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    opacity: 0;
+    transition:
+        transform 720ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 500ms ease;
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-lattice__node { transform: scale(1); opacity: 1; }
+
+.hero-lattice__halo {
+    animation: hero-pulse 4.2s ease-in-out infinite;
+    animation-delay: var(--d, 0ms);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.hero-lattice__label {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    fill: var(--hero-mute);
+}
+
+/* Service words stacked beside the lattice, each with its own accent. */
+.hero-lattice__legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-lattice__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+    font-weight: 500;
+    color: var(--hero-ink);
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+    transition:
+        opacity 600ms ease,
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-lattice__legend li { opacity: 1; transform: none; }
+
+.hero-lattice__swatch {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 3px;
+    flex: 0 0 auto;
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   05. SHOWCASE — products
+   A stack of interface cards that fan, tilt and cycle, each carrying its own
+   colour identity — the product range in one object.
+   ========================================================================== */
+
+.hero-showcase {
+    position: relative;
+    height: clamp(22rem, 46vh, 30rem);
+    perspective: 1400px;
+}
+
+.hero-showcase__card {
+    position: absolute;
+    inset: auto 0 auto 0;
+    top: 50%;
+    width: min(23rem, 86%);
+    margin-inline: auto;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--hero-hair);
+    background: var(--surface-solid);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform: translateY(-50%) rotate(var(--rot, 0deg)) translate3d(var(--tx, 0), var(--ty, 0), 0);
+    transition:
+        transform 900ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 700ms ease;
+    transition-delay: var(--d, 0ms);
+    opacity: 0;
+}
+
+.page-hero.is-in .hero-showcase__card {
+    opacity: 1;
+    transform: translateY(-50%) rotate(var(--rot, 0deg)) translate3d(var(--tx, 0), var(--ty, 0), 0);
+}
+
+.hero-showcase__card--1 { --rot: -7deg; --tx: -8%; --ty: -6%; z-index: 1; }
+.hero-showcase__card--2 { --rot: 3deg;  --tx: 6%;  --ty: 2%;  z-index: 3; }
+.hero-showcase__card--3 { --rot: 11deg; --tx: 16%; --ty: 9%;  z-index: 2; }
+
+.hero-showcase__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--hero-hair);
+}
+
+.hero-showcase__dot {
+    width: 0.44rem;
+    height: 0.44rem;
+    border-radius: 50%;
+    background: var(--hero-hair);
+}
+
+.hero-showcase__body { padding: 0.9rem 1rem 1.1rem; }
+
+.hero-showcase__accent {
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 0.7rem;
+}
+
+.hero-showcase__line {
+    height: 0.44rem;
+    border-radius: 2px;
+    background: var(--hero-hair);
+    margin-bottom: 0.42rem;
+    transform-origin: left center;
+}
+
+.hero-showcase__line:nth-child(3) { width: 82%; }
+.hero-showcase__line:nth-child(4) { width: 64%; }
+.hero-showcase__line:nth-child(5) { width: 74%; }
+
+.hero-showcase__pill {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--r-sm);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hero-ink);
+    background: var(--bg-sink);
+}
+
+/* ==========================================================================
+   06. FLOW — solutions / automation
+   A pipeline diagram: manual steps on the left feed a processing core and
+   emerge as an automated run on the right.
+   ========================================================================== */
+
+.hero-flow {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: clamp(0.8rem, 2vw, 1.6rem);
+    width: 100%;
+}
+
+.hero-flow__col { min-width: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.hero-flow__chip {
+    position: relative;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--hero-mute);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+        opacity 560ms ease,
+        transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-flow__chip { opacity: 1; transform: none; }
+
+.hero-flow__chip--manual { border-style: dashed; }
+
+.hero-flow__chip--auto {
+    border-color: color-mix(in srgb, var(--violet) 46%, transparent);
+    background: color-mix(in srgb, var(--violet) 8%, var(--surface));
+    color: var(--hero-ink);
+}
+
+.hero-flow__core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 5.5rem;
+    padding: 0.8rem 0.5rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--hero-hair);
+    background: linear-gradient(160deg, var(--charcoal), color-mix(in srgb, var(--violet) 40%, var(--charcoal)));
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    overflow: hidden;
+}
+
+.dark .hero-flow__core {
+    background: linear-gradient(160deg, color-mix(in srgb, var(--violet) 30%, #0a0b10), #0a0b10);
+}
+
+.hero-flow__core::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    animation: hero-sweep 3.4s ease-in-out infinite;
+}
+
+.hero-flow__lane {
+    position: relative;
+    height: 2px;
+    margin: 0.35rem 0;
+    border-radius: 1px;
+    background: var(--hero-hair);
+    overflow: hidden;
+}
+
+.hero-flow__lane::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, var(--violet), transparent);
+    animation: hero-sweep 2.6s linear infinite;
+}
+
+/* ==========================================================================
+   07. GRID — academy
+   A learning lattice: module tiles snap into a grid, hairline rails connect
+   them, and a progress spine fills.
+   ========================================================================== */
+
+.hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 0.55rem;
+    width: 100%;
+    max-width: 32rem;
+}
+
+.hero-grid__tile {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hero-hair);
+    background: var(--surface);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+    opacity: 0;
+    transform: scale(0.82) translate3d(0, 12px, 0);
+    transition:
+        opacity 520ms ease,
+        transform 640ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-grid__tile { opacity: 1; transform: none; }
+
+.hero-grid__tile--accent {
+    background: linear-gradient(150deg, color-mix(in srgb, var(--mustard) 30%, var(--surface)), var(--surface));
+    border-color: color-mix(in srgb, var(--mustard) 44%, transparent);
+}
+
+.hero-grid__tile--wide { grid-column: span 2; aspect-ratio: auto; }
+
+.hero-grid__tile--tall { grid-row: span 2; aspect-ratio: auto; }
+
+.hero-grid__tile--solid {
+    /* Rich Purple to Deep Blue keeps the tile vivid while giving white ink a
+       guaranteed floor (7.34:1 and 8.79:1). The previous magenta-to-violet
+       gradient left white at 3.3:1 on the violet end. */
+    background: linear-gradient(150deg, var(--c-purple, #5429c7), var(--c-deep-blue, #153a9a));
+    border-color: transparent;
+    color: #fff;
+}
+
+/* ==========================================================================
+   08. DATA — research
+   Editorial data composition: an animated column chart, a scatter trace and
+   ruled baseline, with a caption that reads like a figure.
+   ========================================================================== */
+
+.hero-data {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 1.1rem 1.2rem 1.4rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-data__chart {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 0.42rem;
+    height: clamp(9rem, 20vh, 13rem);
+    margin-bottom: 0.9rem;
+    border-bottom: 1px solid var(--hero-hair);
+}
+
+.hero-data__bar {
+    flex: 1 1 0;
+    min-width: 0;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(180deg, var(--magenta), var(--orange));
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-data__bar { transform: scaleY(1); }
+
+.hero-data__bar--cool {
+    background: linear-gradient(180deg, var(--blue), var(--cyan));
+}
+
+.hero-data__bar--gold {
+    background: linear-gradient(180deg, var(--sun), var(--mustard-deep));
+}
+
+.hero-data__caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+}
+
+.hero-data__trace {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.hero-data__trace path {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+}
+
+.page-hero.is-in .hero-data__trace path {
+    animation: hero-dash 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: 500ms;
+}
+
+/* ==========================================================================
+   09. STORY — about
+   Layered editorial columns: a large numeral, stacked reveals and a caption
+   column that reads like a spread.
+   ========================================================================== */
+
+.hero-story {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: start;
+    width: 100%;
+}
+
+/* The chapter numeral is a solid mustard plate with dark ink, not gradient
+   type. At 8.5rem a mustard-on-orange gradient is both hard to read and the
+   most generic "AI landing page" gesture available; the plate reads as an
+   editorial folio instead. */
+.hero-story__numeral {
+    display: grid;
+    place-items: center;
+    min-width: clamp(3.4rem, 7vw, 5.2rem);
+    padding: 0.6rem 0.5rem 0.7rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #16130a;
+    background: var(--mustard);
+    border-radius: var(--r-sm);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    transition: opacity 800ms ease, transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-hero.is-in .hero-story__numeral { opacity: 1; transform: none; }
+
+.hero-story__stack { display: flex; flex-direction: column; min-width: 0; }
+
+.hero-story__row {
+    display: grid;
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--hero-hair);
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition:
+        opacity 620ms ease,
+        transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-story__row { opacity: 1; transform: none; }
+
+.hero-story__row dt {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+}
+
+.hero-story__row dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--hero-ink);
+}
+
+/* ==========================================================================
+   10. SIGNAL — contact
+   Concentric signal rings radiating from a contact spine, with a prominent
+   reply-time promise. The rings pulse continuously.
+   ========================================================================== */
+
+.hero-signal {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+}
+
+.hero-signal__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid var(--hero-hair);
+    opacity: 0;
+    transform: scale(0.6);
+    transition:
+        opacity 800ms ease,
+        transform 1000ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-signal__ring { opacity: 1; transform: none; }
+
+.hero-signal__ring--1 { width: 100%; height: 100%; }
+.hero-signal__ring--2 { width: 74%;  height: 74%; }
+.hero-signal__ring--3 { width: 50%;  height: 50%; border-style: dashed; }
+
+.hero-signal__pulse {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+    border: 1px solid var(--orange);
+    animation: hero-pulse 3.6s ease-in-out infinite;
+}
+
+.hero-signal__core {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    width: 38%;
+    height: 38%;
+    border-radius: 50%;
+    /* Runs between two deep stops so white copy keeps 4.8:1 across the whole
+       arc. The bright magenta is used elsewhere as a fill, not behind text. */
+    /* Three stops, all deep, so no point on the arc drops below 4.5:1 for the
+       white label — a two-stop run was touching 4.41:1 near the lighter end. */
+    background: linear-gradient(150deg,
+        var(--magenta-deep) 0%,
+        #8a2f7a 52%,
+        #6b3fd4 100%);
+    color: #fff;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    padding: 0.5rem;
+}
+
+.hero-signal__core small {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.82;
+}
+
+/* Contact channels listed beside the rings. */
+.hero-signal__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: var(--sp-5) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero-signal__list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: var(--t-sm);
+    color: var(--hero-mute);
+}
+
+.hero-signal__list b {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--hero-ink);
+    font-weight: 500;
+    min-width: 4.5rem;
+}
+
+/* ==========================================================================
+   11. DETAIL PAGES — slate, course
+   ========================================================================== */
+
+/* Slate: the specification ledger. Each row is a capability drawn from the
+   page's own data, so the column carries information rather than texture.
+   The marquee underneath stays as a quiet footer rule. */
+.hero-ledger {
+    width: 100%;
+    max-width: 34rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-ledger__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--hero-hair);
+    background: linear-gradient(100deg, var(--mustard-wash), transparent 62%);
+}
+
+.hero-ledger__tag {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+}
+
+.hero-ledger__live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--orange-ink);
+}
+
+.hero-ledger__live i {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--orange);
+    animation: hero-pulse 2.4s var(--ease-in-out) infinite;
+}
+
+.hero-ledger__body {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-ledger__row {
+    display: grid;
+    grid-template-columns: 2.1rem 1fr auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.78rem 1.1rem;
+    border-bottom: 1px solid var(--hero-hair);
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition:
+        opacity 560ms var(--ease-out),
+        transform 560ms var(--ease-out);
+    transition-delay: var(--d, 0ms);
+}
+
+.page-hero.is-in .hero-ledger__row { opacity: 1; transform: none; }
+
+.hero-ledger__row:nth-child(odd) {
+    background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+
+.hero-ledger__row:last-child { border-bottom: 0; }
+
+.hero-ledger__idx {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-meta);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-ledger__name {
+    font-size: var(--t-sm);
+    color: var(--ink);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* A tally mark, not a checkbox: it reads as a count of what is covered. */
+.hero-ledger__mark {
+    width: 1.6rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--mustard), var(--orange));
+}
+
+.hero-ledger__foot {
+    padding: 0.85rem 1.1rem;
+    border-top: 1px solid var(--hero-hair);
+}
+
+.hero-ledger__bar {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background:
+        linear-gradient(90deg,
+            var(--mustard) 0%, var(--mustard) 34%,
+            var(--orange) 34%, var(--orange) 67%,
+            var(--magenta) 67%, var(--magenta) 100%);
+    opacity: 0.9;
+}
+
+/* Slate: a horizontal marquee of the subject's keywords under a condensed
+   title. Used for individual services, industries and products, where the
+   H1 has to stay prominent and long. */
+.hero-slate__marquee {
+    position: relative;
+    margin-top: clamp(1.5rem, 3vw, 2.4rem);
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--hero-hair);
+    border-bottom: 1px solid var(--hero-hair);
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.hero-slate__track {
+    display: flex;
+    width: max-content;
+    gap: 2.2rem;
+    animation: hero-marquee 32s linear infinite;
+}
+
+.hero-slate__track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+    white-space: nowrap;
+}
+
+.hero-slate__track span::after {
+    content: '';
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+/* Course: a curriculum spine. Modules stack downward with a progress rail
+   that fills as the hero enters. */
+.hero-course {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 26rem;
+    padding-left: 1.1rem;
+}
+
+.hero-course::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--hero-hair);
+}
+
+.hero-course__fill {
+    position: absolute;
+    left: 0;
+    top: 0.4rem;
+    width: 2px;
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--mustard), var(--magenta));
+    height: 0;
+    transition: height 1.5s cubic-bezier(0.22, 1, 0.36, 1) 300ms;
+}
+
+.page-hero.is-in .hero-course__fill { height: calc(100% - 0.8rem); }
+
+.hero-course__step {
+    position: relative;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: var(--r-sm);
+    background: var(--surface);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    color: var(--hero-mute);
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+    transition:
+        opacity 560ms ease,
+        transform 660ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--d, 0ms);
+}
+
+.hero-course__step::before {
+    content: '';
+    position: absolute;
+    left: -1.1rem;
+    top: 50%;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: var(--surface-solid);
+    border: 2px solid var(--mustard);
+}
+
+.hero-course__step--done::before {
+    background: var(--magenta);
+    border-color: var(--magenta);
+}
+
+.page-hero.is-in .hero-course__step { opacity: 1; transform: none; }
+
+/* ==========================================================================
+   12. RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 1000px) {
+    .page-hero--split .page-hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        gap: clamp(1.6rem, 4vw, 2.6rem);
+    }
+
+    .page-hero__title { max-width: 22ch; }
+
+    /* The visual moves below the copy and shrinks, so the message still
+       arrives first on a phone. */
+    .page-hero__visual { order: 2; max-width: 30rem; }
+    .page-hero__col { order: 1; }
+
+    .hero-lattice,
+    .hero-signal { max-width: 22rem; }
+
+    .hero-showcase { height: 20rem; }
+}
+
+@media (max-width: 620px) {
+    .page-hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h) + 2.2rem);
+        padding-bottom: clamp(2.5rem, 8vw, 4rem);
+    }
+
+    .page-hero__title {
+        font-size: clamp(2rem, 8.6vw, 2.7rem);
+        max-width: none;
+        margin-bottom: var(--sp-4);
+    }
+
+    .page-hero__lead {
+        font-size: var(--t-base);
+        margin-bottom: var(--sp-5);
+    }
+
+    .page-hero__cta { margin-bottom: var(--sp-5); }
+    .page-hero__cta .btn { width: 100%; justify-content: center; }
+    .page-hero__meta { gap: var(--sp-4); padding-top: var(--sp-4); }
+
+    /* Supplementary lists repeat what the headline already says; on a phone
+       they push the section past a screen and a half, so they go. */
+    .hero-lattice__legend,
+    .hero-signal__list { display: none; }
+
+    .hero-lattice,
+    .hero-signal { max-width: 13rem; }
+
+    .hero-data { max-width: 100%; padding: 0.9rem 0.9rem 1.1rem; }
+    .hero-data__chart { height: 8rem; }
+
+    .hero-course { max-width: 100%; }
+    .hero-story__numeral { font-size: 3.4rem; }
+
+    .hero-kinetic__word { font-size: clamp(2.6rem, 15vw, 4.4rem); }
+    .hero-kinetic__float { display: none; }
+
+    .hero-flow { grid-template-columns: minmax(0, 1fr); }
+    .hero-flow__core { flex-direction: row; min-width: 0; padding: 0.7rem; }
+    .hero-flow__col--auto { order: 3; }
+
+    .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 20rem; }
+    .hero-grid__tile--wide { grid-column: span 2; }
+    .hero-grid__tile--tall { grid-row: span 1; }
+
+    .hero-story { grid-template-columns: minmax(0, 1fr); }
+    .hero-story__row { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+
+    /* The desktop fan pushes the outer cards past the container edge. On a
+       phone that reads as a clipped card, so the fan flattens. */
+    .hero-showcase { height: 15rem; }
+    .hero-showcase__card { width: 84%; }
+    .hero-showcase__card--1 { --rot: -4deg; --tx: -3%; --ty: -3%; }
+    .hero-showcase__card--2 { --rot: 2deg;  --tx: 2%;  --ty: 1%; }
+    .hero-showcase__card--3 { --rot: 6deg;  --tx: 6%;  --ty: 4%; }
+
+    .hero-slate__marquee { margin-top: var(--sp-5); }
+}
+
+/* ==========================================================================
+   13. REDUCED MOTION
+   Everything resolves to its final state; nothing loops.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-word > span,
+    .page-hero__fade,
+    .hero-lattice__node,
+    .hero-lattice__legend li,
+    .hero-flow__chip,
+    .hero-grid__tile,
+    .hero-data__bar,
+    .hero-story__numeral,
+    .hero-story__row,
+    .hero-signal__ring,
+    .hero-course__step,
+    .hero-showcase__card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .hero-lattice__link,
+    .hero-data__trace path { stroke-dashoffset: 0 !important; animation: none !important; }
+
+    .hero-course__fill { height: calc(100% - 0.8rem) !important; transition: none !important; }
+    .hero-kinetic__rule { transform: scaleX(1) !important; transition: none !important; }
+
+    .hero-kinetic__plate,
+    .hero-kinetic__stage,
+    .hero-kinetic__float,
+    .hero-lattice__halo,
+    .hero-signal__pulse,
+    .hero-flow__core::after,
+    .hero-flow__lane::after,
+    .hero-slate__track {
+        animation: none !important;
+    }
+
+    .hero-showcase__card--1 { --rot: -5deg; --tx: -6%; --ty: -4%; }
+    .hero-showcase__card--3 { --rot: 9deg; --tx: 12%; --ty: 7%; }
+}
+
+/* A primary CTA with no destination (registration closed, event expired)
+   renders as a status chip so it never looks clickable. */
+.page-hero__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hero-hair);
+    background: color-mix(in srgb, var(--hero-ink) 5%, transparent);
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--hero-mute);
+}

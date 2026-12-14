@@ -1,0 +1,872 @@
+/* ==========================================================================
+   intelligence — homepage visualisations
+
+   Styles for the animated sections driven by static/js/intelligence.js.
+
+   Everything here is built from the existing design tokens in humi.css
+   (--ink*, --bg*, --line*, --r-*, --sp-*, --t-*) and the existing env--*
+   section themes. No new palette, no new type scale, no new radii.
+
+   Naming: every block is prefixed so it cannot collide with the site's
+   existing classes. `.flow__*`, `.agents__*`, `.demo__*`, `.eco__*`,
+   `.transform__*`, `.net__*`.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero intelligence network
+
+   Sits behind the hero text as a full-bleed layer. The hero already
+   isolates its stacking context, so z-index 1 puts this above the hero's
+   own gradient and below .hero__inner (z-index 2).
+   -------------------------------------------------------------------------- */
+
+.net {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.net canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0.9;
+}
+
+/* The network is atmosphere. On a phone the sculpture and the type already
+   fill the screen, so the layer is dropped rather than thinned. */
+@media (max-width: 720px) {
+    .net { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Shared section furniture for the new blocks
+
+   Each new section is a normal .section inside the shell, so spacing and
+   rhythm come from the existing grid. These helpers only describe the
+   visualisations themselves.
+   -------------------------------------------------------------------------- */
+
+.viz {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* A framed stage for the visualisations. Reuses the glass language already
+   used by .glass on the homepage, at a lower intensity so it does not
+   compete with the content cards. */
+.viz__stage {
+    position: relative;
+    border: 1px solid var(--env-line, var(--line));
+    border-radius: var(--r-xl);
+    background: color-mix(in srgb, var(--env-card, var(--surface)) 72%, transparent);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    overflow: hidden;
+}
+
+.viz__label {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-xs);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--env-ink-mute, var(--ink-meta));
+    margin-bottom: var(--sp-5);
+}
+
+.viz__label::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--env-accent, var(--orange));
+    flex: none;
+}
+
+/* The honest-simulation note. Deliberately quiet: it is a caveat, not a
+   feature, but it must be legible. */
+.viz__note {
+    margin-top: var(--sp-5);
+    font-size: var(--t-sm);
+    color: var(--env-ink-mute, var(--ink-meta));
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    line-height: 1.5;
+}
+
+.viz__note::before {
+    content: "○";
+    flex: none;
+    opacity: 0.7;
+    font-size: 0.7em;
+    line-height: 2;
+}
+
+/* --------------------------------------------------------------------------
+   Workflow
+
+   Horizontal on wide screens: seven stages on a track, each with a node and
+   a caption. The track fills as the section scrolls.
+
+   On narrow screens the same markup becomes a vertical list with a rail on
+   the left. The order and the semantics are identical; only the axis
+   changes.
+   -------------------------------------------------------------------------- */
+
+.flow {
+    --flow-fill: 0%;
+}
+
+.flow__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-6);
+}
+
+.flow__counter {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-sm);
+    color: var(--env-ink-mute, var(--ink-meta));
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+.flow__track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--sp-3);
+    padding-top: 2.35rem;
+}
+
+/* The rail: a hairline behind the nodes, with a filled portion that tracks
+   scroll progress. */
+.flow__rail {
+    position: absolute;
+    top: 2.35rem;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--env-line, var(--line));
+}
+
+.flow__rail::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--flow-fill, 0%);
+    background: linear-gradient(90deg,
+        var(--mustard), var(--orange) 42%, var(--magenta) 78%, var(--violet));
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flow__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    color: inherit;
+    cursor: default;
+    outline: none;
+}
+
+.flow__stage:focus-visible {
+    outline: 2px solid var(--env-accent, var(--orange));
+    outline-offset: 6px;
+    border-radius: var(--r-xs);
+}
+
+.flow__node {
+    position: relative;
+    width: 13px;
+    height: 13px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--env-line, var(--line-strong));
+    background: var(--env-bg, var(--bg));
+    margin-top: -2.35rem;
+    margin-bottom: calc(2.35rem - 13px);
+    transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    z-index: 1;
+}
+
+.flow__stage.is-on .flow__node {
+    background: var(--env-accent, var(--orange));
+    border-color: var(--env-accent, var(--orange));
+}
+
+.flow__stage.is-current .flow__node {
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--env-accent, var(--orange)) 22%, transparent);
+}
+
+.flow__index {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-xs);
+    color: var(--env-ink-mute, var(--ink-meta));
+    letter-spacing: 0.1em;
+    transition: color 0.35s ease;
+}
+
+.flow__stage.is-on .flow__index {
+    color: var(--env-ink, var(--ink));
+}
+
+.flow__name {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--env-ink-mute, var(--ink-mute));
+    transition: color 0.35s ease;
+}
+
+.flow__stage.is-on .flow__name,
+.flow__stage.is-focus .flow__name {
+    color: var(--env-ink, var(--ink));
+}
+
+.flow__detail {
+    font-size: var(--t-xs);
+    line-height: 1.5;
+    color: var(--env-ink-mute, var(--ink-meta));
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+    /* Kept in the DOM and readable by screen readers regardless of state. */
+    max-height: 0;
+    overflow: hidden;
+}
+
+.flow__stage.is-on .flow__detail,
+.flow__stage.is-focus .flow__detail {
+    opacity: 1;
+    transform: none;
+    max-height: 12rem;
+}
+
+/* Vertical on narrow screens: the rail moves to the left edge and the
+   stages stack. Same markup, same order. */
+@media (max-width: 900px) {
+    .flow__track {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding-top: 0;
+        padding-left: 1.85rem;
+    }
+
+    .flow__rail {
+        top: 0;
+        bottom: 0;
+        left: 6px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+
+    .flow__rail::after {
+        inset: 0 0 auto 0;
+        width: 1px;
+        height: var(--flow-fill, 0%);
+        background: linear-gradient(180deg,
+            var(--mustard), var(--orange) 42%, var(--magenta) 78%, var(--violet));
+        transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flow__stage {
+        padding: var(--sp-4) 0;
+        border-bottom: 1px solid var(--env-line, var(--line));
+    }
+
+    .flow__stage:last-child { border-bottom: 0; }
+
+    .flow__node {
+        position: absolute;
+        left: calc(-1.85rem + 0px);
+        top: calc(var(--sp-4) + 4px);
+        margin: 0;
+    }
+
+    .flow__detail { max-height: 12rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Multi-agent orchestration
+
+   Agents on a ring around a central task marker, with the active agent
+   lifted and a packet that travels to it. The caption underneath always
+   states what is happening.
+   -------------------------------------------------------------------------- */
+
+.agents {
+    position: relative;
+}
+
+.agents__ring {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+}
+
+.agents__agent {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding: var(--sp-4);
+    border: 1px solid var(--env-line, var(--line));
+    border-radius: var(--r-lg);
+    background: var(--env-card, var(--surface));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
+}
+
+.agents__agent.is-active {
+    transform: translateY(-6px);
+    border-color: var(--env-accent, var(--orange));
+    box-shadow: var(--shadow-md);
+    background: color-mix(in srgb, var(--env-card, #fff) 88%, var(--env-accent, var(--orange)) 12%);
+}
+
+.agents__agent.is-done {
+    border-color: color-mix(in srgb, var(--env-accent, var(--orange)) 40%, var(--env-line, var(--line)));
+}
+
+.agents__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--r-pill);
+    background: var(--env-line, var(--line-strong));
+    transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.agents__agent.is-active .agents__dot {
+    background: var(--env-accent, var(--orange));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--env-accent, var(--orange)) 20%, transparent);
+}
+
+.agents__agent.is-done .agents__dot {
+    background: color-mix(in srgb, var(--env-accent, var(--orange)) 60%, transparent);
+}
+
+.agents__name {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.agents__role {
+    font-size: var(--t-xs);
+    line-height: 1.45;
+    color: var(--env-ink-mute, var(--ink-meta));
+}
+
+/* The travelling record. Positioned from the root's box by JS. */
+.agents__packet {
+    position: absolute;
+    left: var(--px, 50%);
+    top: var(--py, 0);
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: var(--r-pill);
+    background: var(--env-accent, var(--orange));
+    opacity: 0;
+    pointer-events: none;
+}
+
+.agents__packet.is-moving {
+    animation: agent-packet 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes agent-packet {
+    0%   { opacity: 0; transform: scale(0.5); }
+    30%  { opacity: 1; transform: scale(1.15); }
+    100% { opacity: 0; transform: scale(0.6); }
+}
+
+.agents__caption {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    min-height: 2.6rem;
+    padding: var(--sp-3) var(--sp-4);
+    border-left: 2px solid var(--env-accent, var(--orange));
+    background: color-mix(in srgb, var(--env-card, #fff) 70%, transparent);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+
+.agents__stage {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--env-accent, var(--orange));
+    flex: none;
+}
+
+.agents__say {
+    font-size: var(--t-sm);
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .agents__ring {
+        grid-template-columns: 1fr;
+        gap: var(--sp-2);
+    }
+
+    .agents__agent {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--sp-3);
+        padding: var(--sp-3) var(--sp-4);
+    }
+
+    .agents__agent.is-active { transform: translateX(4px); }
+
+    .agents__role { margin-left: auto; text-align: right; }
+    .agents__packet { display: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Solution demonstrations
+
+   A grid of demo cards. Each has a step list that advances, a record strip
+   that names the current artefact, and its own controls.
+   -------------------------------------------------------------------------- */
+
+.demos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--sp-5);
+}
+
+.demo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: clamp(1.1rem, 2.2vw, 1.6rem);
+    border: 1px solid var(--env-line, var(--line));
+    border-radius: var(--r-lg);
+    background: var(--env-card, var(--surface));
+}
+
+.demo__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--sp-3);
+}
+
+.demo__title {
+    font-size: var(--t-lg);
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+}
+
+/* The title is a link to the service page. It keeps the heading colour so
+   the card does not turn into a wall of accent-coloured text, and shows the
+   affordance on hover instead. */
+.demo__title a {
+    color: inherit;
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size 0.3s ease;
+}
+
+.demo__title a:hover,
+.demo__title a:focus-visible {
+    background-size: 100% 1px;
+}
+
+.demo__title a:focus-visible {
+    outline: 2px solid var(--env-accent, var(--orange));
+    outline-offset: 3px;
+    border-radius: var(--r-xs);
+}
+
+.demo__tag {
+    flex: none;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--env-line, var(--line));
+    color: var(--env-ink-mute, var(--ink-meta));
+    white-space: nowrap;
+}
+
+.demo__steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    position: relative;
+}
+
+.demo__step {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    padding: 0.4rem 0 0.4rem var(--sp-5);
+    font-size: var(--t-sm);
+    line-height: 1.4;
+    color: var(--env-ink-mute, var(--ink-meta));
+    transition: color 0.35s ease;
+}
+
+/* The vertical progress rail for the demo steps. */
+.demo__step::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--env-line, var(--line));
+}
+
+.demo__step::after {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.85rem;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--r-pill);
+    background: var(--env-bg, var(--bg));
+    border: 1px solid var(--env-line, var(--line-strong));
+    transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.demo__step.is-on { color: var(--env-ink, var(--ink)); }
+.demo__step.is-on::after {
+    background: var(--env-accent, var(--orange));
+    border-color: var(--env-accent, var(--orange));
+}
+
+.demo__step.is-current {
+    color: var(--env-ink, var(--ink));
+    font-weight: 600;
+}
+
+.demo__step.is-current::after {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--env-accent, var(--orange)) 20%, transparent);
+}
+
+.demo__record {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--env-bg, #fff) 70%, transparent);
+    border: 1px solid var(--env-line, var(--line));
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-xs);
+    min-height: 2.5rem;
+    color: var(--env-ink, var(--ink));
+}
+
+.demo__record::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: var(--r-pill);
+    background: var(--env-accent, var(--orange));
+    flex: none;
+    animation: demo-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes demo-blink {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+.demo__controls {
+    display: flex;
+    gap: var(--sp-2);
+    margin-top: auto;
+}
+
+.demo__btn {
+    font: inherit;
+    font-size: var(--t-xs);
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--env-line, var(--line-strong));
+    background: transparent;
+    color: var(--env-ink, var(--ink));
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.demo__btn:hover {
+    background: color-mix(in srgb, var(--env-ink, var(--ink)) 7%, transparent);
+    border-color: var(--env-ink-mute, var(--ink-mute));
+}
+
+.demo__btn:focus-visible {
+    outline: 2px solid var(--env-accent, var(--orange));
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Technology ecosystem
+
+   An SVG diagram: systems on the outside, agents in the middle, curves
+   between them. The curves are authored, not generated, so they can be
+   tuned to avoid crossings.
+   -------------------------------------------------------------------------- */
+
+.eco {
+    position: relative;
+}
+
+.eco__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.eco__path {
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    opacity: 0.55;
+}
+
+.eco__link.is-live .eco__path { opacity: 0.75; }
+
+.eco__dot { pointer-events: none; }
+
+.eco__node-label {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    fill: var(--env-ink-mute, var(--ink-meta));
+}
+
+.eco__node-box {
+    fill: var(--env-card, #fff);
+    stroke: var(--env-line, var(--line));
+    stroke-width: 1;
+}
+
+.eco__hub {
+    fill: var(--env-accent, var(--orange));
+}
+
+.eco__hub-label {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    fill: var(--env-ink, var(--ink));
+    font-weight: 600;
+}
+
+/* On a phone the diagram is unreadable at scale, so the same information is
+   presented as a plain two-column list. */
+.eco__list {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: var(--sp-2);
+}
+
+.eco__list li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    border: 1px solid var(--env-line, var(--line));
+    border-radius: var(--r-md);
+    font-size: var(--t-sm);
+}
+
+.eco__list li::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: var(--r-pill);
+    background: var(--env-accent, var(--orange));
+    flex: none;
+}
+
+@media (max-width: 720px) {
+    .eco__svg { display: none; }
+    .eco__list { display: flex; flex-direction: column; }
+}
+
+/* --------------------------------------------------------------------------
+   Before / after transformation
+   -------------------------------------------------------------------------- */
+
+.transform {
+    position: relative;
+}
+
+.transform__switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-5);
+    padding: 0.35rem;
+    border: 1px solid var(--env-line, var(--line));
+    border-radius: var(--r-pill);
+    background: color-mix(in srgb, var(--env-card, #fff) 70%, transparent);
+}
+
+.transform__toggle {
+    font: inherit;
+    font-size: var(--t-sm);
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--r-pill);
+    border: 0;
+    background: transparent;
+    color: var(--env-ink-mute, var(--ink-meta));
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.transform__toggle[aria-pressed="true"] {
+    background: var(--env-accent, var(--orange));
+    color: var(--env-btn-ink, #fff);
+}
+
+.transform__toggle:focus-visible {
+    outline: 2px solid var(--env-accent, var(--orange));
+    outline-offset: 3px;
+}
+
+.transform__panes {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-5);
+    align-items: start;
+}
+
+.transform__pane {
+    padding: var(--sp-5);
+    border-radius: var(--r-lg);
+    border: 1px solid var(--env-line, var(--line));
+    background: var(--env-card, var(--surface));
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.5s ease;
+}
+
+/* Both panes stay in the DOM and in the accessibility tree. The state only
+   changes which one is emphasised, never which one exists — a visitor with
+   no JavaScript sees both. */
+.transform[data-transform-state="before"] [data-transform-after],
+.transform[data-transform-state="after"] [data-transform-before] {
+    opacity: 0.42;
+    transform: scale(0.985);
+}
+
+.transform[data-transform-state="after"] [data-transform-after] {
+    border-color: var(--env-accent, var(--orange));
+    box-shadow: var(--shadow-md);
+}
+
+.transform__kicker {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: var(--t-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--env-ink-mute, var(--ink-meta));
+    margin-bottom: var(--sp-4);
+    display: block;
+}
+
+.transform__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+}
+
+.transform__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+}
+
+.transform__list li::before {
+    content: "";
+    flex: none;
+    width: 16px;
+    height: 16px;
+    margin-top: 0.15rem;
+    border-radius: var(--r-xs);
+    border: 1px solid var(--env-line, var(--line-strong));
+}
+
+.transform [data-transform-after] .transform__list li::before {
+    background: var(--env-accent, var(--orange));
+    border-color: var(--env-accent, var(--orange));
+}
+
+@media (max-width: 820px) {
+    .transform__panes { grid-template-columns: 1fr; }
+    .transform[data-transform-state="before"] [data-transform-after],
+    .transform[data-transform-state="after"] [data-transform-before] {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+
+   Every visualisation is set to its finished state. Nothing is hidden and
+   nothing moves. The JS also short-circuits, but the CSS guarantees the
+   resting state even if a script never runs.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .flow__rail::after { transition: none; }
+    .flow__detail,
+    .flow__name,
+    .flow__index,
+    .flow__node,
+    .agents__agent,
+    .agents__dot,
+    .demo__step,
+    .demo__step::after,
+    .transform__pane,
+    .transform__toggle {
+        transition: none !important;
+    }
+
+    .agents__packet { display: none; }
+    .demo__record::before { animation: none; opacity: 1; }
+    .flow__detail { opacity: 1; transform: none; max-height: none; }
+}

@@ -1,0 +1,1368 @@
+/* ==========================================================================
+   HUMISENSE — page composition layer
+   Structure and rhythm borrowed from the NenoTechnology inner pages, rendered
+   entirely in Humisense's own tokens. Nothing here restyles an existing
+   selector: every rule is scoped under .neno-* so no page outside the
+   transformation can be affected, and the homepage loads none of this file.
+
+   01. Section head (eyebrow / title / lead)
+   02. Numbered section spine
+   03. Alternating feature row
+   04. Interface preview (illustrative product mockup)
+   05. Spec list (numbered capability rows)
+   06. Integration chips
+   07. Duration chip + meta chip
+   08. Deliverables
+   09. Ideal-for list
+   10. Closing CTA band
+   11. Industry block
+   12. Phase timeline
+   13. Next-steps list
+   14. Responsive
+   15. Reduced motion
+   ========================================================================== */
+
+/* --- 01. Section head ---------------------------------------------------- */
+
+.neno-head {
+    max-width: 62ch;
+    margin-bottom: var(--sp-7);
+}
+
+.neno-head--center {
+    margin-inline: auto;
+    text-align: center;
+}
+
+.neno-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    margin: 0 0 var(--sp-3);
+}
+
+.neno-eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.neno-title {
+    font-family: var(--font-display);
+    font-size: var(--t-2xl);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    margin: 0 0 var(--sp-4);
+    text-wrap: balance;
+}
+
+.neno-lead {
+    font-size: var(--t-base);
+    line-height: 1.65;
+    color: var(--ink-mute);
+    margin: 0;
+}
+
+/* --- 02. Numbered section spine ------------------------------------------ */
+
+.neno-section {
+    padding-block: var(--section-y);
+}
+
+.neno-section + .neno-section {
+    padding-top: 0;
+}
+
+.neno-num {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: var(--sp-2);
+}
+
+/* A two-column spine: number rail on the left, content on the right.
+   Collapses to a single column under 900px. */
+.neno-spine {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    gap: var(--sp-7) var(--sp-8);
+    align-items: start;
+    padding-block: var(--sp-7);
+    border-top: 1px solid var(--line);
+}
+
+.neno-spine:last-of-type {
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-spine__rail {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--sp-5));
+}
+
+.neno-spine__index {
+    font-family: var(--font-mono);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    color: var(--ink-faint);
+    line-height: 1;
+    display: block;
+    margin-bottom: var(--sp-3);
+}
+
+.neno-spine__label {
+    font-family: var(--font-display);
+    font-size: var(--t-base);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--ink);
+}
+
+.neno-spine__body > :first-child {
+    margin-top: 0;
+}
+
+.neno-spine__body p {
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+/* --- 03. Alternating feature row ----------------------------------------- */
+
+.neno-rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-9);
+}
+
+.neno-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-8);
+    align-items: center;
+}
+
+.neno-row--flip .neno-row__text {
+    order: 2;
+}
+
+.neno-row__text {
+    max-width: 52ch;
+}
+
+.neno-row__eyebrow {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    margin-bottom: var(--sp-3);
+}
+
+.neno-row__title {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--sp-3);
+    text-wrap: balance;
+}
+
+.neno-row__body {
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin: 0 0 var(--sp-5);
+}
+
+.neno-row__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-weight: 600;
+    font-size: var(--t-sm);
+    color: var(--ink);
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 1px solid var(--line-strong);
+    transition: gap var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out);
+}
+
+.neno-row__link:hover {
+    gap: var(--sp-3);
+    border-color: var(--ink);
+}
+
+.neno-row__link:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: var(--r-2xs);
+}
+
+/* --- 04. Interface preview ----------------------------------------------- */
+
+.neno-preview {
+    background: var(--surface-solid);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.neno-preview__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-deep);
+}
+
+.neno-preview__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--r-pill);
+    background: var(--line-strong);
+    flex: none;
+}
+
+.neno-preview__dot:nth-child(1) { background: var(--mustard); }
+.neno-preview__dot:nth-child(2) { background: var(--orange); }
+.neno-preview__dot:nth-child(3) { background: var(--magenta); }
+
+.neno-preview__name {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.neno-preview__body {
+    padding: var(--sp-5);
+}
+
+/* The label is not decoration. A mockup that could be mistaken for a live
+   system is a claim we cannot support. */
+.neno-preview__note {
+    margin: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid var(--line);
+    background: var(--bg-deep);
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--ink-meta);
+}
+
+/* Inbox-style rows inside a preview */
+.neno-inbox {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--line);
+    border-radius: var(--r-sm);
+    overflow: hidden;
+}
+
+.neno-inbox__row {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3);
+    background: var(--surface-solid);
+    font-size: var(--t-sm);
+    transition: background var(--dur-fast) var(--ease-out);
+}
+
+.neno-inbox__row--active {
+    background: var(--mustard-wash);
+}
+
+.neno-inbox__avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: var(--r-pill);
+    background: var(--bg-sink);
+    color: var(--ink-soft);
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    flex: none;
+}
+
+.neno-inbox__name {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.neno-inbox__text {
+    color: var(--ink-mute);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.neno-inbox__tag {
+    margin-left: auto;
+    flex: none;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mustard-ink);
+    background: var(--mustard-wash);
+    border-radius: var(--r-pill);
+    padding: 2px 8px;
+}
+
+/* Chat bubbles inside a preview */
+.neno-chat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.neno-chat__bubble {
+    max-width: 85%;
+    padding: var(--sp-3);
+    border-radius: var(--r-md);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+}
+
+.neno-chat__bubble--in {
+    align-self: flex-start;
+    background: var(--bg-sink);
+    color: var(--ink-soft);
+    border-bottom-left-radius: var(--r-2xs);
+}
+
+.neno-chat__bubble--out {
+    align-self: flex-end;
+    background: var(--mustard-wash);
+    color: var(--ink);
+    border-bottom-right-radius: var(--r-2xs);
+}
+
+.neno-chat__who {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 3px;
+}
+
+/* Pipeline strip */
+.neno-pipe {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-4);
+    flex-wrap: wrap;
+}
+
+.neno-pipe__stage {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    background: var(--bg-sink);
+    color: var(--ink-meta);
+}
+
+.neno-pipe__stage--done {
+    background: var(--mustard-wash);
+    color: var(--mustard-ink);
+}
+
+.neno-pipe__arrow {
+    color: var(--ink-faint);
+    font-size: 0.75rem;
+}
+
+/* --- 05. Spec list ------------------------------------------------------- */
+
+.neno-spec {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+}
+
+.neno-spec__row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    align-items: baseline;
+    padding-block: var(--sp-4);
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-spec__idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-faint);
+}
+
+.neno-spec__text {
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.neno-spec__text b {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* --- 06. Integration chips ----------------------------------------------- */
+
+.neno-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+}
+
+.neno-chip {
+    background: var(--surface-solid);
+    padding: var(--sp-4);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.neno-chip__name {
+    font-weight: 600;
+    font-size: var(--t-sm);
+    color: var(--ink);
+}
+
+.neno-chip__desc {
+    font-size: 0.75rem;
+    line-height: 1.45;
+    color: var(--ink-meta);
+}
+
+/* --- 07. Meta chips ------------------------------------------------------ */
+
+.neno-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    padding: 4px 11px;
+}
+
+.neno-tag--live {
+    color: var(--mustard-ink);
+    background: var(--mustard-wash);
+    border-color: transparent;
+}
+
+.neno-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2);
+}
+
+/* --- 08. Deliverables ---------------------------------------------------- */
+
+.neno-deliverables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: var(--sp-4);
+}
+
+.neno-deliverable {
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: var(--sp-5);
+    background: var(--surface-solid);
+}
+
+.neno-deliverable__idx {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: var(--sp-2);
+}
+
+.neno-deliverable__title {
+    font-family: var(--font-display);
+    font-size: var(--t-base);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--sp-2);
+}
+
+.neno-deliverable__text {
+    font-size: var(--t-sm);
+    line-height: 1.6;
+    color: var(--ink-mute);
+    margin: 0;
+}
+
+/* --- 09. Ideal-for list -------------------------------------------------- */
+
+.neno-ideal {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-3);
+}
+
+.neno-ideal li {
+    position: relative;
+    padding-left: var(--sp-5);
+    color: var(--ink-soft);
+    line-height: 1.6;
+    font-size: var(--t-sm);
+}
+
+.neno-ideal li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 7px;
+    height: 7px;
+    border-radius: var(--r-pill);
+    background: var(--mustard);
+}
+
+/* --- 10. Closing CTA band ------------------------------------------------ */
+
+.neno-cta {
+    border-top: 1px solid var(--line);
+    background: var(--bg-deep);
+}
+
+.neno-cta__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-6);
+    flex-wrap: wrap;
+    padding-block: var(--sp-8);
+}
+
+.neno-cta__title {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--sp-2);
+    text-wrap: balance;
+}
+
+.neno-cta__text {
+    color: var(--ink-mute);
+    margin: 0;
+    max-width: 46ch;
+    line-height: 1.6;
+}
+
+.neno-cta__actions {
+    display: flex;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    flex: none;
+}
+
+/* --- 11. Industry block -------------------------------------------------- */
+
+.neno-industry {
+    padding-block: var(--sp-8);
+    border-top: 1px solid var(--line);
+}
+
+.neno-industry__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-4);
+    flex-wrap: wrap;
+}
+
+.neno-industry__idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.neno-industry__name {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.neno-industry__summary {
+    color: var(--ink-soft);
+    max-width: 68ch;
+    line-height: 1.65;
+    margin: 0 0 var(--sp-6);
+}
+
+.neno-industry__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--sp-6);
+    margin-bottom: var(--sp-5);
+}
+
+.neno-industry__col-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    margin: 0 0 var(--sp-3);
+}
+
+.neno-industry__challenge {
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin: 0;
+    font-size: var(--t-sm);
+}
+
+/* --- 12. Phase timeline -------------------------------------------------- */
+
+.neno-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+}
+
+.neno-phase {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding-block: var(--sp-5);
+    border-top: 1px solid var(--line);
+}
+
+.neno-phase:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-phase__idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--ink-faint);
+}
+
+.neno-phase__label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    display: block;
+    margin-bottom: var(--sp-1);
+}
+
+.neno-phase__title {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-2);
+}
+
+.neno-phase__text {
+    color: var(--ink-mute);
+    line-height: 1.65;
+    margin: 0;
+    font-size: var(--t-sm);
+    max-width: 66ch;
+}
+
+/* --- 13. Next steps ------------------------------------------------------ */
+
+.neno-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    counter-reset: neno-step;
+}
+
+.neno-step {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--line);
+}
+
+.neno-step:last-child {
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-step__idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-faint);
+}
+
+.neno-step__kicker {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 var(--sp-1);
+}
+
+.neno-step__title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-2);
+    color: var(--ink);
+}
+
+.neno-step__text {
+    color: var(--ink-mute);
+    font-size: var(--t-sm);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* --- 13b. Workflow stepper ------------------------------------------------ */
+
+.neno-wf {
+    display: grid;
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: start;
+}
+
+.neno-wf__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid var(--line);
+}
+
+.neno-wf__step {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    background: none;
+    border: none;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: var(--ink-mute);
+    transition: color var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                background var(--dur-fast) var(--ease-out);
+}
+
+.neno-wf__step:hover {
+    color: var(--ink);
+    background: var(--bg-deep);
+}
+
+.neno-wf__step.is-active {
+    color: var(--ink);
+    border-left-color: var(--mustard);
+    background: var(--bg-deep);
+}
+
+.neno-wf__step:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: -2px;
+}
+
+.neno-wf__num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-faint);
+    flex: none;
+}
+
+.neno-wf__step.is-active .neno-wf__num {
+    color: var(--mustard-ink);
+}
+
+.neno-wf__name {
+    font-size: var(--t-sm);
+    font-weight: 600;
+}
+
+.neno-wf__panel {
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: var(--sp-5);
+    min-height: 9rem;
+}
+
+.neno-wf__panel[hidden] {
+    display: none;
+}
+
+.neno-wf__title {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-2);
+}
+
+.neno-wf__text {
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* --- 13c. Index list (hub pages) ------------------------------------------ */
+
+.neno-hub-group + .neno-hub-group {
+    margin-top: var(--sp-12);
+}
+
+.neno-index-list {
+    border-top: 1px solid var(--line);
+}
+
+.neno-index-item {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 2rem;
+    gap: var(--sp-4);
+    align-items: start;
+    padding: var(--sp-5) 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    transition: background var(--dur-fast) var(--ease-out),
+                padding-left var(--dur-fast) var(--ease-out);
+}
+
+.neno-index-item:hover {
+    background: var(--bg-deep);
+    padding-left: var(--sp-4);
+}
+
+.neno-index-item:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.neno-index-item__num {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-faint);
+    padding-top: 0.35rem;
+    letter-spacing: 0.04em;
+}
+
+.neno-article-cat {
+    display: inline-block;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: var(--sp-2);
+}
+
+.neno-index-item__title {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-2);
+    transition: color var(--dur-fast) var(--ease-out);
+}
+
+.neno-index-item:hover .neno-index-item__title {
+    color: var(--blue);
+}
+
+.neno-index-item__text {
+    color: var(--ink-mute);
+    line-height: 1.65;
+    margin: 0;
+    max-width: 62ch;
+}
+
+.neno-index-item__go {
+    color: var(--ink-faint);
+    padding-top: 0.5rem;
+    justify-self: end;
+    transition: transform var(--dur-fast) var(--ease-out),
+                color var(--dur-fast) var(--ease-out);
+}
+
+.neno-index-item:hover .neno-index-item__go {
+    transform: translateX(3px);
+    color: var(--blue);
+}
+
+/* --- 13d. Learning paths -------------------------------------------------- */
+
+.neno-paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--sp-5);
+}
+
+.neno-path {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-3);
+    padding: var(--sp-6);
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--dur-fast) var(--ease-out),
+                border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.neno-path:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: var(--elev-2);
+}
+
+.neno-path:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.neno-path__num {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.neno-path__title {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.neno-path__text {
+    color: var(--ink-mute);
+    line-height: 1.65;
+    margin: 0;
+    flex: 1;
+}
+
+.neno-path__cta {
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--blue);
+    margin-top: auto;
+    padding-top: var(--sp-3);
+}
+
+/* --- 13e. Case studies ---------------------------------------------------- */
+
+.neno-studies {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.neno-study {
+    padding: var(--sp-6);
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+}
+
+.neno-study__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--sp-4);
+}
+
+.neno-study__idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+}
+
+.neno-study__meta {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+.neno-study__title {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0 0 var(--sp-5);
+}
+
+.neno-study__body {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--sp-5);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--line);
+}
+
+.neno-study__label {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 var(--sp-2);
+}
+
+.neno-study__text {
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.neno-study__components {
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--line);
+}
+
+.neno-study__note {
+    margin: var(--sp-4) 0 0;
+    padding-left: var(--sp-4);
+    border-left: 2px solid var(--line-strong);
+    font-size: var(--t-sm);
+    color: var(--ink-faint);
+    line-height: 1.65;
+}
+
+/* --- 13f. Plate (text panel in a row) ------------------------------------- */
+
+.neno-plate {
+    padding: var(--sp-7);
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    position: relative;
+}
+
+.neno-plate::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--blue);
+    border-radius: var(--r-md) 0 0 var(--r-md);
+}
+
+.neno-plate__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: var(--sp-4);
+}
+
+.neno-plate__text {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-5);
+    text-wrap: balance;
+}
+
+.neno-plate__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--sp-3);
+}
+
+.neno-plate__list li {
+    position: relative;
+    padding-left: var(--sp-5);
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.5;
+}
+
+.neno-plate__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: 0.6;
+}
+
+/* --- 13g. Team ------------------------------------------------------------ */
+
+.neno-team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--sp-5);
+}
+
+.neno-member {
+    padding: var(--sp-6);
+    background: var(--surface-solid);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    text-align: center;
+}
+
+.neno-member__initials {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin: 0 auto var(--sp-4);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--bg-deep);
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+}
+
+.neno-member__name {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--sp-1);
+}
+
+.neno-member__role {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 var(--sp-3);
+}
+
+.neno-member__bio {
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* --- 13h. Stat strip ------------------------------------------------------ */
+
+.neno-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+}
+
+.neno-stat {
+    padding: var(--sp-5);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-stat__value {
+    font-family: var(--font-display);
+    font-size: var(--t-lg);
+    letter-spacing: -0.02em;
+    margin: 0 0 var(--sp-2);
+}
+
+.neno-stat__label {
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* --- 13i. Contact detail list --------------------------------------------- */
+
+.neno-contact-list {
+    border-top: 1px solid var(--line);
+}
+
+.neno-contact-item {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: var(--sp-4);
+    padding: var(--sp-4) 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.neno-contact-item__label {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0;
+    padding-top: 0.15rem;
+}
+
+.neno-contact-item__value {
+    color: var(--ink-mute);
+    line-height: 1.7;
+}
+
+.neno-contact-item__value a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.neno-contact-item__value a:hover {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+}
+
+/* --- 14. Responsive ------------------------------------------------------ */
+
+@media (max-width: 900px) {
+    .neno-spine {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-3);
+    }
+
+    .neno-spine__rail {
+        position: static;
+    }
+
+    .neno-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-5);
+    }
+
+    .neno-wf {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .neno-index-item {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        gap: var(--sp-3);
+    }
+
+    .neno-index-item__go {
+        display: none;
+    }
+
+    .neno-contact-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-1);
+    }
+
+    /* Flipped rows must keep text first on narrow screens, or the reader
+       meets a mockup before knowing what it is. */
+    .neno-row--flip .neno-row__text {
+        order: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .neno-cta__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: var(--sp-7);
+    }
+
+    .neno-cta__actions {
+        width: 100%;
+    }
+
+    .neno-cta__actions .btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .neno-industry__head {
+        gap: var(--sp-2);
+    }
+
+    .neno-spec__row {
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        gap: var(--sp-3);
+    }
+}
+
+/* --- 15. Reduced motion -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .neno-row__link {
+        transition: none;
+    }
+}

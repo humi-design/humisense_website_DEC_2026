@@ -1,0 +1,321 @@
+[
+  {
+    "id": "web-development",
+    "name": "Web Development",
+    "icon": "globe",
+    "color": "#3B82F6",
+    "short_description": "Apps and portals that connect to your existing systems.",
+    "description": "Custom web applications for business operations: enquiry portals, customer self-service, internal dashboards and admin tools. We build the parts that connect to your existing systems, and we handle the integration work rather than handing you an API and wishing you luck.",
+    "features": [
+      "Custom web application development",
+      "Progressive Web Apps (PWA)",
+      "AI chatbot integration",
+      "Real-time features and WebSocket",
+      "API development and integration",
+      "Performance optimization",
+      "SEO and accessibility compliance",
+      "Ongoing maintenance and support"
+    ],
+    "technologies": [
+      "React",
+      "Next.js",
+      "Vue.js",
+      "Flask",
+      "Django",
+      "Node.js",
+      "Tailwind CSS"
+    ],
+    "starting_price": "Starting at $15,000"
+  },
+  {
+    "id": "mobile-development",
+    "name": "Mobile App Development",
+    "icon": "smartphone",
+    "color": "#10B981",
+    "short_description": "Field and customer apps that work away from a desk.",
+    "description": "iOS and Android apps for field teams, customers and internal workflows. Typically worth building when staff need to capture or look up information away from a desk — inspections, order entry, approvals, site surveys — and the existing web tool is not usable on a phone.",
+    "features": [
+      "Native iOS and Android development",
+      "Cross-platform with React Native/Flutter",
+      "AI-powered features and personalization",
+      "Offline-first architecture",
+      "Push notifications and messaging",
+      "Camera and voice integration",
+      "App Store optimization",
+      "Enterprise mobility solutions"
+    ],
+    "technologies": [
+      "Swift",
+      "Kotlin",
+      "React Native",
+      "Flutter",
+      "Firebase",
+      "GraphQL"
+    ],
+    "starting_price": "Starting at $25,000"
+  },
+  {
+    "id": "ai-automation",
+    "name": "AI Automation",
+    "icon": "cpu",
+    "color": "#8B5CF6",
+    "short_description": "One measurable process automated at a time.",
+    "description": "AI automation applied to one measurable process at a time: document intake, enquiry routing, data entry, reconciliation or reporting. We map the current flow, build the automated step against your real data, and keep a human review point wherever the output carries commercial risk.",
+    "features": [
+      "Process analysis and optimization",
+      "Intelligent document processing",
+      "Workflow automation",
+      "AI-powered data entry",
+      "Decision support systems",
+      "Integration with existing systems",
+      "Continuous learning and improvement",
+      "ROI tracking and reporting"
+    ],
+    "technologies": [
+      "Python",
+      "LangChain",
+      "GPT APIs",
+      "Computer Vision",
+      "RPA"
+    ],
+    "starting_price": "Starting at $20,000"
+  },
+  {
+    "id": "agentic-ai",
+    "name": "Agentic AI",
+    "icon": "bot",
+    "color": "#F59E0B",
+    "short_description": "Model-planned systems for work whose steps genuinely vary.",
+    "description": "Multi-step systems where a model plans and calls tools rather than following a fixed script. Appropriate when the steps genuinely vary between cases. We scope these narrowly, because open-ended agents fail in ways that are hard to observe and harder to recover from.",
+    "features": [
+      "Multi-agent system design",
+      "Autonomous decision making",
+      "Tool use and API integration",
+      "Memory and context management",
+      "Safety guardrails and compliance",
+      "Real-time monitoring",
+      "Human-in-the-loop capabilities",
+      "Custom agent training"
+    ],
+    "technologies": [
+      "LangChain",
+      "AutoGPT",
+      "Custom LLMs",
+      "Vector Databases",
+      "Agent Frameworks"
+    ],
+    "starting_price": "Starting at $50,000"
+  },
+  {
+    "id": "ai-agents",
+    "name": "AI Agents",
+    "icon": "users",
+    "color": "#EC4899",
+    "short_description": "A single-purpose agent for one defined task.",
+    "description": "A single-purpose agent that handles a defined task end to end: answering questions over your own documents, triaging inbound requests, drafting a response for review, or looking up records across systems. Deployed with logging and a fallback path, not as a black box.",
+    "features": [
+      "Domain-specific agent training",
+      "Custom knowledge base integration",
+      "Multi-channel deployment",
+      "Personalization capabilities",
+      "Analytics and insights",
+      "Continuous improvement",
+      "Seamless human handoff",
+      "Compliance and auditing"
+    ],
+    "technologies": [
+      "GPT-4",
+      "Fine-tuning",
+      "RAG",
+      "Vector Search",
+      "Prompt Engineering"
+    ],
+    "starting_price": "Starting at $30,000"
+  },
+  {
+    "id": "machine-learning",
+    "name": "Machine Learning",
+    "icon": "brain",
+    "color": "#06B6D4",
+    "short_description": "Custom models with a baseline you can measure against.",
+    "description": "Custom models for prediction, classification, ranking and anomaly detection, built when a rule-based approach has stopped working. We start with a baseline and a held-out test set, so the gain is measurable before anything goes to production.",
+    "features": [
+      "Predictive modeling",
+      "Classification and clustering",
+      "Recommendation systems",
+      "Anomaly detection",
+      "Time series forecasting",
+      "Natural language processing",
+      "Computer vision solutions",
+      "MLOps and model monitoring"
+    ],
+    "technologies": [
+      "Python",
+      "scikit-learn",
+      "TensorFlow",
+      "PyTorch",
+      "XGBoost",
+      "MLflow"
+    ],
+    "starting_price": "Starting at $35,000"
+  },
+  {
+    "id": "data-science",
+    "name": "Data Science",
+    "icon": "database",
+    "color": "#14B8A6",
+    "short_description": "Analysis aimed at a decision, not a dashboard.",
+    "description": "Analysis aimed at a decision: which products lose margin, where a process actually breaks, what drives churn. We work from your operational data, state the assumptions, and report what the data does not support as clearly as what it does.",
+    "features": [
+      "Data exploration and analysis",
+      "Statistical modeling",
+      "Exploratory data analysis",
+      "Data visualization and dashboards",
+      "A/B testing and experimentation",
+      "Customer segmentation",
+      "Trend analysis and forecasting",
+      "Data storytelling"
+    ],
+    "technologies": [
+      "Python",
+      "R",
+      "Pandas",
+      "NumPy",
+      "Tableau",
+      "Power BI",
+      "SQL"
+    ],
+    "starting_price": "Starting at $20,000"
+  },
+  {
+    "id": "power-bi",
+    "name": "Power BI",
+    "icon": "pie-chart",
+    "color": "#F97316",
+    "short_description": "Reports you act on, with defined measures.",
+    "description": "Power BI reports and dashboards built on your existing data sources, with defined measures and a documented refresh model. The goal is a report someone opens on a Monday morning and acts on, not a wall of charts nobody trusts.",
+    "features": [
+      "Custom report and dashboard development",
+      "Data modeling and DAX optimization",
+      "Power BI administration",
+      "Embedded analytics integration",
+      "Real-time data visualization",
+      "Mobile report optimization",
+      "Performance tuning",
+      "Training and documentation"
+    ],
+    "technologies": [
+      "Power BI",
+      "DAX",
+      "Power Query",
+      "SQL Server",
+      "Azure Synapse"
+    ],
+    "starting_price": "Starting at $10,000"
+  },
+  {
+    "id": "analytics-reporting",
+    "name": "Analytics & Reporting",
+    "icon": "bar-chart",
+    "color": "#84CC16",
+    "short_description": "Recurring reports assembled automatically.",
+    "description": "Reporting pipelines and recurring analysis where the output is currently assembled by hand each week or month. We automate the assembly and keep the definitions of each measure written down, so two reports cannot quietly disagree.",
+    "features": [
+      "KPI definition and tracking",
+      "Automated reporting systems",
+      "Self-service analytics",
+      "Custom dashboard development",
+      "Data warehouse implementation",
+      "ETL pipeline development",
+      "Real-time analytics",
+      "Executive reporting"
+    ],
+    "technologies": [
+      "Looker",
+      "Metabase",
+      "Apache Superset",
+      "BigQuery",
+      "Snowflake",
+      "dbt"
+    ],
+    "starting_price": "Starting at $15,000"
+  },
+  {
+    "id": "ai-consulting",
+    "name": "AI Consulting",
+    "icon": "lightbulb",
+    "color": "#A855F7",
+    "short_description": "A fixed-scope assessment of what is worth automating.",
+    "description": "A short, fixed-scope assessment: which processes are worth automating, what data exists, what the constraints are, and what it would take. You get a prioritised plan with effort and risk per item. We will tell you when the answer is not to use AI.",
+    "features": [
+      "AI readiness assessment",
+      "Use case identification",
+      "Technology stack recommendations",
+      "Implementation roadmap",
+      "Proof of concept development",
+      "Team training and enablement",
+      "Vendor selection support",
+      "AI ethics and governance"
+    ],
+    "technologies": [
+      "Industry Best Practices",
+      "Custom Frameworks",
+      "Assessment Tools"
+    ],
+    "starting_price": "Starting at $5,000"
+  },
+  {
+    "id": "cloud-deployment",
+    "name": "Cloud Deployment",
+    "icon": "cloud",
+    "color": "#0EA5E9",
+    "short_description": "Infrastructure sized to what the app actually uses.",
+    "description": "Deployment for the systems we build: containerised services, managed databases, secret handling, backups and monitoring. Scoped to what the application actually needs, so you are not paying for infrastructure the workload does not use.",
+    "features": [
+      "Cloud architecture design",
+      "AI workload optimization",
+      "Auto-scaling implementations",
+      "Security and compliance",
+      "Cost optimization",
+      "Disaster recovery planning",
+      "CI/CD for ML pipelines",
+      "Monitoring and alerting"
+    ],
+    "technologies": [
+      "AWS",
+      "Azure",
+      "Google Cloud",
+      "Kubernetes",
+      "Docker",
+      "Terraform"
+    ],
+    "starting_price": "Starting at $25,000"
+  },
+  {
+    "id": "mlops",
+    "name": "MLOps",
+    "icon": "settings",
+    "color": "#EF4444",
+    "short_description": "Evaluation, monitoring and rollback for a model in production.",
+    "description": "The operational layer around a model in production: versioned prompts and artefacts, evaluation runs, drift and failure monitoring, and a rollback path. Needed once a model is load-bearing and a silent regression would reach customers.",
+    "features": [
+      "ML pipeline automation",
+      "Model versioning and registry",
+      "Automated model training",
+      "Model serving and inference",
+      "Performance monitoring",
+      "A/B testing infrastructure",
+      "Feature stores",
+      "Model drift detection"
+    ],
+    "technologies": [
+      "MLflow",
+      "Kubeflow",
+      "DVC",
+      "Airflow",
+      "Seldon",
+      "Weights & Biases"
+    ],
+    "starting_price": "Starting at $40,000"
+  }
+]

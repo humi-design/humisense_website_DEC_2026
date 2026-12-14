@@ -1,0 +1,241 @@
+[
+  {
+    "id": "voice-api",
+    "name": "Humisense API",
+    "tagline": "A voice and language layer for your own product",
+    "description": "An integration layer that lets a website or application accept spoken input and respond with speech. You keep your interface and your data; the API handles transcription, intent routing and synthesis.",
+    "category": "API",
+    "stage": "prototype",
+    "icon": "mic",
+    "color": "#4f46e5",
+    "features": [
+      "Streaming speech-to-text over WebSocket",
+      "Text-to-speech with selectable voice profiles",
+      "Intent routing to your own endpoints",
+      "Server-side key handling so credentials never reach the browser",
+      "Request logging with configurable retention",
+      "REST and WebSocket interfaces"
+    ],
+    "benefits": [
+      "Adds a voice interface without rebuilding your front end",
+      "Keeps your existing backend as the source of truth",
+      "Fits inside your own access controls"
+    ],
+    "use_cases": [
+      {
+        "title": "Support sites",
+        "description": "Spoken questions routed to the same knowledge base that serves written answers."
+      },
+      {
+        "title": "Internal tools",
+        "description": "Hands-free data entry for staff working away from a keyboard."
+      },
+      {
+        "title": "Field applications",
+        "description": "Voice capture in environments where typing is impractical."
+      }
+    ],
+    "api_example": {
+      "endpoint": "/v1/speech/transcribe",
+      "method": "POST",
+      "code": "import requests\n\nresponse = requests.post(\n    'https://api.humisense.com/v1/speech/transcribe',\n    headers={'Authorization': 'Bearer <your-server-side-key>'},\n    files={'audio': open('clip.wav', 'rb')},\n    data={'language': 'en'}\n)\nprint(response.json()['text'])"
+    },
+    "pricing": "Pricing is agreed per engagement. This API is in prototype and is not sold as a self-serve subscription.",
+    "short_description": "Speech-to-text and text-to-speech API for your own product. Add spoken input and voice replies while keeping your interface and your data."
+  },
+  {
+    "id": "sentinel-chat",
+    "name": "Sentinel Chat",
+    "tagline": "A support assistant that answers from your own documents",
+    "description": "A retrieval-based chat assistant for support and internal help desks. Answers are grounded in documents you supply, with citations back to the source passage and a fallback to a human when confidence is low.",
+    "category": "Product",
+    "stage": "prototype",
+    "icon": "message-square",
+    "color": "#7b4dff",
+    "features": [
+      "Retrieval over your own document set",
+      "Source citation on every answer",
+      "Confidence threshold with human handover",
+      "Conversation transcripts retained under your policy",
+      "No training on your data"
+    ],
+    "benefits": [
+      "Answers stay traceable to a source",
+      "Reduces repeated questions to the support team",
+      "Deployable inside your existing help centre"
+    ],
+    "use_cases": [
+      {
+        "title": "Product support",
+        "description": "Answers drawn from manuals, release notes and known-issue lists."
+      },
+      {
+        "title": "Internal help desk",
+        "description": "Policy and process questions answered from internal documentation."
+      },
+      {
+        "title": "Onboarding",
+        "description": "New staff ask questions in plain language instead of searching a wiki."
+      }
+    ],
+    "api_example": null,
+    "pricing": "Pricing is agreed per engagement. This product is in prototype.",
+    "short_description": "A retrieval-based support assistant that answers from documents you supply, cites the source passage and hands off to a person when confidence is low."
+  },
+  {
+    "id": "agent-studio",
+    "name": "Humisense Agent Studio",
+    "tagline": "Design, test and audit tool-using agents",
+    "description": "A workbench for building agents that call your tools. Each run records the plan, the tool calls and the inputs, so behaviour can be reviewed rather than guessed at.",
+    "category": "Platform",
+    "stage": "development",
+    "icon": "boxes",
+    "color": "#12b5c9",
+    "features": [
+      "Task definition with an explicit tool allowlist",
+      "Step-by-step run traces",
+      "Replay of a past run against new inputs",
+      "Evaluation sets for regression checking",
+      "Human approval gates on sensitive tools"
+    ],
+    "benefits": [
+      "Agent behaviour becomes reviewable",
+      "Failures are reproducible instead of anecdotal",
+      "Changes can be regression-tested before release"
+    ],
+    "use_cases": [
+      {
+        "title": "Document workflows",
+        "description": "Agents that read, classify and route incoming files."
+      },
+      {
+        "title": "Research assistance",
+        "description": "Multi-step retrieval with a recorded reasoning trail."
+      },
+      {
+        "title": "Operations",
+        "description": "Recurring tasks that touch several internal systems."
+      }
+    ],
+    "api_example": null,
+    "pricing": "In development. Not available for purchase.",
+    "short_description": "A workbench for building agents that call your tools. Every run records the plan, the tool calls and the inputs so behaviour can be reviewed."
+  },
+  {
+    "id": "social-automation",
+    "name": "AI Social Automation",
+    "tagline": "Drafting and scheduling with a human in the loop",
+    "description": "A drafting assistant for social and content workflows. It proposes copy and schedules it, but nothing publishes without review. Built for teams who want volume without losing editorial control.",
+    "category": "Product",
+    "stage": "development",
+    "icon": "share-2",
+    "color": "#2f5cff",
+    "features": [
+      "Draft generation from a brief or an existing article",
+      "Channel-specific length and tone rules",
+      "Approval queue before publishing",
+      "Scheduling with a content calendar",
+      "Performance capture for review"
+    ],
+    "benefits": [
+      "Keeps a human decision on every published post",
+      "Cuts the blank-page problem on routine content",
+      "Keeps channel conventions consistent"
+    ],
+    "use_cases": [
+      {
+        "title": "B2B content",
+        "description": "Turning long-form articles into channel-appropriate posts."
+      },
+      {
+        "title": "Recruitment",
+        "description": "Consistent role announcements across channels."
+      },
+      {
+        "title": "Product updates",
+        "description": "Release notes drafted into customer-facing copy."
+      }
+    ],
+    "api_example": null,
+    "pricing": "In development. Not available for purchase.",
+    "short_description": "A drafting assistant for social and content workflows. It proposes copy and schedules posts, but nothing publishes without human review."
+  },
+  {
+    "id": "custom-agents",
+    "name": "Custom AI Agents",
+    "tagline": "Purpose-built agents for a single defined job",
+    "description": "Engagement-built agents scoped to one task with a measurable definition of done. Delivered with the tooling, logs and handover documentation needed to run them internally.",
+    "category": "Service",
+    "stage": "live",
+    "icon": "bot",
+    "color": "#8b5cf6",
+    "features": [
+      "Task boundary defined before build",
+      "Explicit tool allowlist",
+      "Structured logging of every decision",
+      "Review path for low-confidence output",
+      "Handover documentation and training"
+    ],
+    "benefits": [
+      "Scoped to a job you can measure",
+      "Operable by your team after handover",
+      "Behaviour is auditable"
+    ],
+    "use_cases": [
+      {
+        "title": "Intake triage",
+        "description": "Classifying and routing inbound requests."
+      },
+      {
+        "title": "Document processing",
+        "description": "Extraction with validation against your records."
+      },
+      {
+        "title": "Quotation support",
+        "description": "Assembling pricing inputs for review."
+      }
+    ],
+    "api_example": null,
+    "pricing": "Scoped per engagement after a discovery call.",
+    "short_description": "Purpose-built AI agents scoped to one task with a measurable definition of done, delivered with tooling, logs and handover documentation."
+  },
+  {
+    "id": "business-automation",
+    "name": "Intelligent Business Automation",
+    "tagline": "End-to-end workflow automation, delivered",
+    "description": "Full workflow automation for operations teams: intake, validation, routing, approval and reporting. Delivered against a measured baseline so the effect is visible.",
+    "category": "Service",
+    "stage": "live",
+    "icon": "workflow",
+    "color": "#06b6d4",
+    "features": [
+      "Process mapping and baseline measurement",
+      "Rule-based logic where rules are sufficient",
+      "Model-assisted steps where judgement is needed",
+      "Exception handling and review queues",
+      "Operational reporting"
+    ],
+    "benefits": [
+      "Improvement is measured against a baseline",
+      "Exceptions are handled rather than hidden",
+      "Your team keeps operational control"
+    ],
+    "use_cases": [
+      {
+        "title": "RFQ handling",
+        "description": "Intake through to priced response."
+      },
+      {
+        "title": "Order administration",
+        "description": "Validation and entry against your ERP."
+      },
+      {
+        "title": "Supplier communication",
+        "description": "Acknowledgement tracking and follow-up."
+      }
+    ],
+    "api_example": null,
+    "pricing": "Scoped per engagement after a discovery call.",
+    "short_description": "End-to-end workflow automation for operations teams: intake, validation, routing, approval and reporting, measured against a baseline."
+  }
+]

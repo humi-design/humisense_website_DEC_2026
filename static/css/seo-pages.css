@@ -1,0 +1,781 @@
+/* ==========================================================================
+   HUMISENSE — editorial content pages
+   Service, industry, hub, article, FAQ, legal and case-study layouts.
+   Builds on the tokens in humi.css; no new colours or fonts are introduced.
+   ========================================================================== */
+
+/* Shared primitives (.page-header, .section-container, .breadcrumbs,
+   .hero-tagline, .faq-*, .cta-*) live in humi.css section 04. */
+
+
+
+.seo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+}
+
+.seo-main { min-width: 0; }
+
+.seo-main > h2 {
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    margin: clamp(2.25rem, 4vw, 3.25rem) 0 var(--sp-4);
+    letter-spacing: -0.025em;
+}
+
+.seo-main > h2:first-child { margin-top: 0; }
+
+.seo-main > p,
+.seo-main > ul,
+.seo-main > ol {
+    color: var(--ink-soft);
+    max-width: 68ch;
+}
+
+.seo-main > p { margin: 0 0 1.1em; }
+
+/* --- Answer box (AEO) --------------------------------------------------- */
+
+.seo-answer {
+    padding: clamp(1.25rem, 2.4vw, 1.9rem);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--blue);
+    background: var(--surface);
+    margin-bottom: var(--sp-6);
+}
+
+.seo-answer-heading {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0 0 0.6rem;
+}
+
+.seo-answer p {
+    margin: 0;
+    font-size: var(--t-base);
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+/* --- Lists -------------------------------------------------------------- */
+
+.seo-list,
+.seo-grid-list,
+.seo-steps {
+    list-style: none;
+    margin: 0 0 var(--sp-5);
+    padding: 0;
+}
+
+.seo-list li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.65rem;
+    color: var(--ink-soft);
+    line-height: 1.65;
+}
+
+.seo-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    opacity: 0.55;
+}
+
+.seo-grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    overflow: hidden;
+}
+
+.seo-grid-list li {
+    padding: 1rem 1.15rem;
+    background: var(--bg);
+    font-size: var(--t-sm);
+    line-height: 1.55;
+    color: var(--ink-soft);
+}
+
+.seo-steps {
+    counter-reset: step;
+    border-top: 1px solid var(--line);
+}
+
+.seo-steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 1.25rem 0 1.25rem 3.25rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.seo-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 1.3rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-meta);
+    letter-spacing: 0.06em;
+}
+
+.seo-steps h3 {
+    font-size: 1rem;
+    margin: 0 0 0.3rem;
+    letter-spacing: -0.015em;
+}
+
+.seo-steps p {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.6;
+}
+
+/* --- Cards -------------------------------------------------------------- */
+
+.seo-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+    margin-bottom: var(--sp-5);
+}
+
+.seo-cards--wide {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+
+.seo-card {
+    padding: clamp(1.15rem, 2vw, 1.6rem);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    transition: border-color var(--dur-base), box-shadow var(--dur-base),
+                transform var(--dur-base) var(--ease-out);
+}
+
+.seo-card:hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.seo-card h3 {
+    font-size: 0.98rem;
+    margin: 0 0 0.4rem;
+    letter-spacing: -0.012em;
+}
+
+.seo-card p {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.6;
+}
+
+.seo-card-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+}
+
+.seo-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-meta);
+    margin-top: 0.85rem;
+}
+
+.seo-card-category {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+a.seo-card { color: inherit; }
+
+/* --- Hub grids ---------------------------------------------------------- */
+
+.seo-hub-section { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+.seo-hub-heading {
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    margin: 0 0 var(--sp-3);
+    letter-spacing: -0.025em;
+}
+
+.seo-hub-intro {
+    color: var(--ink-mute);
+    font-size: var(--t-sm);
+    max-width: 62ch;
+    margin: 0 0 var(--sp-5);
+}
+
+.seo-hub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+}
+
+.seo-hub-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: clamp(1.35rem, 2.4vw, 1.9rem);
+    background: var(--bg);
+    color: inherit;
+    transition: background-color var(--dur-base);
+}
+
+.seo-hub-card:hover { background: var(--bg-deep); }
+
+.seo-hub-card h3 {
+    font-size: 1.02rem;
+    margin: 0;
+    letter-spacing: -0.015em;
+}
+
+.seo-hub-card p {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.6;
+}
+
+.seo-hub-more {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: var(--t-xs);
+    font-weight: 600;
+    color: var(--blue);
+}
+
+/* --- Prose -------------------------------------------------------------- */
+
+.seo-prose { max-width: 68ch; }
+
+.seo-prose h2 {
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    margin: clamp(2rem, 4vw, 3rem) 0 var(--sp-3);
+    letter-spacing: -0.025em;
+}
+
+.seo-prose h3 {
+    font-size: 1.1rem;
+    margin: var(--sp-6) 0 var(--sp-3);
+}
+
+.seo-prose p {
+    color: var(--ink-soft);
+    line-height: 1.72;
+    margin: 0 0 1.15em;
+}
+
+.seo-prose ul,
+.seo-prose ol {
+    color: var(--ink-soft);
+    line-height: 1.72;
+    padding-left: 1.35rem;
+    margin: 0 0 1.15em;
+}
+
+.seo-prose li { margin-bottom: 0.5rem; }
+
+.seo-prose a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.seo-prose a:hover { text-decoration-thickness: 2px; }
+
+.seo-prose blockquote {
+    margin: var(--sp-5) 0;
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--line-strong);
+    color: var(--ink-mute);
+    font-style: italic;
+}
+
+.seo-prose code {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.12em 0.4em;
+    border-radius: 4px;
+    background: var(--bg-sink);
+    border: 1px solid var(--line);
+}
+
+.seo-prose pre {
+    padding: 1.15rem;
+    border-radius: var(--r-sm);
+    background: var(--bg-sink);
+    border: 1px solid var(--line);
+    overflow-x: auto;
+    font-size: var(--t-sm);
+}
+
+.seo-prose pre code {
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.seo-prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-sm);
+    margin: 0 0 var(--sp-5);
+}
+
+.seo-prose th,
+.seo-prose td {
+    padding: 0.7rem 0.85rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+}
+
+.seo-prose th {
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg-deep);
+}
+
+.seo-table-wrap { overflow-x: auto; margin-bottom: var(--sp-5); }
+
+/* --- Aside -------------------------------------------------------------- */
+
+.seo-aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.seo-aside-card {
+    padding: 1.35rem;
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+
+.seo-aside-card h2 {
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-meta);
+    margin: 0 0 0.75rem;
+}
+
+.seo-aside-card p {
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.6;
+    margin: 0 0 1rem;
+}
+
+.seo-aside-card .btn { width: 100%; }
+
+.seo-aside-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.seo-aside-links a {
+    font-size: var(--t-sm);
+    color: var(--ink-soft);
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+}
+
+.seo-aside-links a::before {
+    content: '\2192';
+    color: var(--ink-meta);
+    font-size: 0.8em;
+}
+
+.seo-aside-links a:hover { color: var(--blue); }
+
+.seo-aside-note {
+    font-size: var(--t-xs) !important;
+    color: var(--ink-meta) !important;
+    margin: 0.85rem 0 0 !important;
+}
+
+/* --- Tags --------------------------------------------------------------- */
+
+.seo-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 var(--sp-5);
+    padding: 0;
+}
+
+.seo-tags li {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    color: var(--ink-mute);
+    padding: 0.28rem 0.65rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    background: var(--bg-deep);
+}
+
+/* --- Inline links ------------------------------------------------------- */
+
+.seo-inline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    list-style: none;
+    margin: 0 0 var(--sp-5);
+    padding: 0;
+}
+
+.seo-inline-links a {
+    font-size: var(--t-sm);
+    color: var(--blue);
+    font-weight: 500;
+    border-bottom: 1px solid color-mix(in srgb, var(--blue) 30%, transparent);
+    padding-bottom: 1px;
+    transition: border-color var(--dur-fast);
+}
+
+.seo-inline-links a:hover {
+    border-bottom-color: var(--blue);
+}
+
+/* --- Article ------------------------------------------------------------ */
+
+.seo-article { max-width: 70ch; }
+
+.seo-article h2 {
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    margin: clamp(2.25rem, 4vw, 3rem) 0 var(--sp-3);
+    letter-spacing: -0.025em;
+}
+
+.seo-article h3 {
+    font-size: 1.08rem;
+    margin: var(--sp-6) 0 var(--sp-2);
+}
+
+.seo-article p {
+    color: var(--ink-soft);
+    line-height: 1.75;
+    margin: 0 0 1.2em;
+}
+
+.seo-article ul,
+.seo-article ol {
+    color: var(--ink-soft);
+    line-height: 1.75;
+    padding-left: 1.35rem;
+    margin: 0 0 1.2em;
+}
+
+.seo-article li { margin-bottom: 0.5rem; }
+
+.seo-article a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+}
+
+.seo-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--t-xs);
+    color: var(--ink-meta);
+    padding-bottom: var(--sp-5);
+    margin-bottom: var(--sp-6);
+    border-bottom: 1px solid var(--line);
+}
+
+.seo-byline-sep { opacity: 0.5; }
+
+.seo-updated {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-meta);
+}
+
+/* --- Callout ------------------------------------------------------------ */
+
+.seo-callout {
+    padding: 1.15rem 1.35rem;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--violet);
+    background: var(--surface);
+    margin: var(--sp-5) 0;
+    font-size: var(--t-sm);
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+/* --- FAQ block on article pages ---------------------------------------- */
+
+.seo-faq-block {
+    margin-top: var(--sp-7);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--line);
+}
+
+.seo-faq-block h2 { margin-top: 0; }
+
+.seo-faq-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--blue);
+}
+
+/* --- Case study --------------------------------------------------------- */
+
+.seo-case-study {
+    padding: clamp(1.35rem, 2.6vw, 2rem);
+    border-radius: var(--r-md);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin-bottom: 1rem;
+}
+
+.seo-case-study-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.seo-case-study-head h2,
+.seo-case-study-head h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    letter-spacing: -0.015em;
+}
+
+.seo-case-study-type {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    /* Violet measures 4.25:1 on the warm cream, under the 4.5:1 small-text
+       floor. This darkened violet is the same hue at 5.6:1; on the dark ground
+       it inverts to the light violet, which clears 6.5:1. */
+    color: #6335c9;
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--r-pill);
+    border: 1px solid color-mix(in srgb, var(--violet) 28%, transparent);
+}
+
+.dark .seo-case-study-type { color: #b39bff; }
+
+.seo-case-study p {
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    line-height: 1.65;
+    margin: 0 0 0.6rem;
+}
+
+.seo-case-study-note {
+    font-size: var(--t-sm) !important;
+    color: var(--ink-meta) !important;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.75rem !important;
+}
+
+/* --- Cross links -------------------------------------------------------- */
+
+.seo-crosslinks {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--line);
+}
+
+.seo-crosslinks h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.6rem;
+}
+
+.seo-crosslinks p {
+    font-size: var(--t-sm);
+    color: var(--ink-mute);
+    max-width: 60ch;
+    margin: 0 0 1rem;
+}
+
+/* --- Legal -------------------------------------------------------------- */
+
+.seo-legal { max-width: 68ch; }
+
+.seo-legal h2 {
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    margin: clamp(2rem, 3.5vw, 2.75rem) 0 var(--sp-3);
+    letter-spacing: -0.02em;
+}
+
+.seo-legal h2:first-child { margin-top: 0; }
+
+.seo-legal p,
+.seo-legal li {
+    font-size: var(--t-sm);
+    line-height: 1.75;
+    color: var(--ink-soft);
+}
+
+.seo-legal p { margin: 0 0 1.1em; }
+
+.seo-legal ul,
+.seo-legal ol {
+    padding-left: 1.35rem;
+    margin: 0 0 1.1em;
+}
+
+.seo-legal li { margin-bottom: 0.45rem; }
+
+.seo-legal a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* --- Hero actions ------------------------------------------------------- */
+
+.seo-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: var(--sp-5);
+}
+
+/* --- Responsive --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+    .seo-layout { grid-template-columns: 1fr; }
+    .seo-aside {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    }
+}
+
+@media (max-width: 620px) {
+    .seo-hero-actions .btn { width: 100%; }
+    .seo-steps li { padding-left: 2.5rem; }
+}
+
+/* --- Masterclass hero extras --------------------------------------------
+   Instructor identity and live seat count. Both are real data from the
+   Masterclass record, so they sit with the hero facts rather than compete
+   with the headline. */
+
+.mc-hero-extras {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+}
+
+.mc-hero-instructor {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.mc-hero-instructor img,
+.mc-hero-instructor__initial {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--hero-hair);
+}
+
+.mc-hero-instructor__initial {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--hero-ink);
+    background: color-mix(in srgb, var(--mustard) 22%, transparent);
+}
+
+.mc-hero-instructor__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--hero-ink);
+}
+
+.mc-hero-instructor__role {
+    margin: 0.15rem 0 0;
+    font-size: var(--t-xs);
+    color: var(--hero-mute);
+}
+
+.mc-hero-seats {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    color: var(--hero-mute);
+    white-space: nowrap;
+}
+
+.mc-hero-seats span {
+    color: var(--orange);
+    font-weight: 700;
+}
